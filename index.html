@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/TheFavicon.png">
+    <title>Ultima Ratio</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">ULTIMA RATIO</div>
+        <div id="game-date" class="date"></div>
+        <div id="band" class="band"></div>
+        <div class="gauge" title="Your analysts' estimate of global tension. It can be wrong.">
+          <span class="gauge-label">Tension (est.)</span>
+          <div class="gauge-track"><div id="gauge-fill" class="gauge-fill"></div></div>
+          <span id="gauge-text" class="gauge-text"></span>
+        </div>
+        <div id="speeds" class="speeds">
+          <button data-speed="1">1×</button>
+          <button data-speed="0.5">½×</button>
+          <button data-speed="0.25">¼×</button>
+        </div>
+        <button id="pause" class="pause"></button>
+      </header>
+
+      <main id="main">
+        <aside id="feed">
+          <h2>Incoming</h2>
+          <ul id="feed-list"></ul>
+        </aside>
+        <section id="map-wrap">
+          <canvas id="map"></canvas>
+          <div id="card-layer"></div>
+          <div id="banner"></div>
+          <div id="pause-overlay" hidden>
+            <span>PAUSED</span>
+            <small>The world is waiting. It will not wait for a real president.</small>
+          </div>
+        </section>
+        <aside id="status">
+          <h2>Situation</h2>
+          <dl id="status-list"></dl>
+        </aside>
+      </main>
+
+      <div id="toast"></div>
+      <div id="screen"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
