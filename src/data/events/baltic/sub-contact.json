@@ -1,0 +1,113 @@
+{
+  "id": "baltic_sub_contact",
+  "title": "Unidentified submarine contact",
+  "region": "baltic",
+  "regionLabel": "Baltic Sea",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 40,
+  "briefing": "The Swedish Navy reports a submerged contact inside its territorial waters near Gotland, close to a power cable damaged last month. It is not answering signals. Stockholm wants to know whether NATO will back a forced surfacing.",
+  "source": "Ally (Sweden), hull sonar",
+  "confidence": 60,
+  "truthChance": 0.65,
+  "mapOverlay": "submarine-contact",
+  "infoActions": [
+    {
+      "id": "patrol",
+      "label": "Send a maritime patrol aircraft sweep",
+      "cost": 15,
+      "type": "sensor",
+      "accuracy": 0.85,
+      "confidence": 85,
+      "positive": "Patrol aircraft: magnetic anomaly consistent with a large submarine.",
+      "negative": "Patrol aircraft: no contact found. A false return, or the boat has gone deep."
+    },
+    {
+      "id": "sonar",
+      "label": "Ask Sweden for the raw sonar data",
+      "cost": 8,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 70,
+      "positive": "Analysts: the acoustic signature is consistent with a diesel-electric submarine.",
+      "negative": "Analysts: the signature is ambiguous. It could be biological, or a civilian vessel."
+    },
+    {
+      "id": "hotline",
+      "label": "Call Moscow on the hotline",
+      "cost": 10,
+      "type": "statement",
+      "outcome": {
+        "text": "Moscow: \"No Russian vessel is operating in Swedish waters. We regard these accusations as a provocation.\"",
+        "effects": { "tension": -3 }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "track",
+      "label": "Track and shadow",
+      "advice": "Secretary of State: \"Keep it quiet and keep watching.\"",
+      "ifTrue": {
+        "effects": { "tension": 2, "cohesion": 2 },
+        "text": "The contact slips away into the open Baltic after six hours. Stockholm is uneasy, but grateful for the support."
+      },
+      "ifFalse": {
+        "effects": { "tension": 2, "cohesion": 2 },
+        "text": "Contact lost. Analysts now think it was a false return. Stockholm thanks you for taking it seriously."
+      }
+    },
+    {
+      "id": "surface",
+      "label": "Back Sweden: force it to surface",
+      "advice": "Defence Secretary: \"Show resolve. Make them come up.\"",
+      "ifTrue": {
+        "effects": {
+          "tension": 14,
+          "support": 4,
+          "rung": 4,
+          "rivals": { "russia": 4 }
+        },
+        "setFlags": ["baltic_standoff"],
+        "text": "Swedish corvettes drop warning charges and a Russian submarine surfaces. Moscow calls it \"piracy\" and moves bombers to forward airfields."
+      },
+      "ifFalse": {
+        "effects": { "tension": 3, "cohesion": -4, "support": -3 },
+        "text": "Warning charges are dropped and nothing surfaces. The press wants to know what the Navy was chasing."
+      }
+    },
+    {
+      "id": "ignore",
+      "label": "Log it and take no action",
+      "advice": "Chief of Staff: \"Not our waters. Not our fight.\"",
+      "ifTrue": {
+        "effects": { "cohesion": -10, "tension": 4 },
+        "text": "Days later, Swedish divers find fresh damage to a second cable. Stockholm asks openly whether NATO guarantees mean anything."
+      },
+      "ifFalse": {
+        "effects": { "cohesion": -10, "tension": -2 },
+        "text": "The contact is never seen again. Sweden is quietly furious that you would not even look."
+      }
+    }
+  ],
+  "defaultOption": "track",
+  "defaultNote": "If you do not decide, the Navy will track and shadow under standing orders.",
+  "timeoutNote": "The Navy tracks and shadows the contact under standing orders.",
+  "after": {
+    "followUps": [
+      {
+        "event": "launch_warning",
+        "afterHours": 6,
+        "chance": { "scaleTension": [30, 60], "min": 0.15, "max": 0.9 }
+      }
+    ],
+    "otherwise": {
+      "feed": "quiet-baltic",
+      "endAfterHours": 18,
+      "endings": [
+        { "when": { "tension": [null, 35] }, "ending": "uneasy_calm" },
+        { "ending": "cold_peace_baltic" }
+      ]
+    }
+  }
+}

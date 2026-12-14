@@ -1,0 +1,19 @@
+{
+  "id": "quiet-baltic",
+  "items": [
+    {
+      "atHours": 6,
+      "text": "The Swedish Navy ends its search off Gotland.",
+      "src": "Ally (Sweden)",
+      "conf": "high",
+      "effects": { "tension": -4 }
+    },
+    {
+      "atHours": 12,
+      "text": "Moscow and Brussels agree to a meeting of military attachés.",
+      "src": "Open source",
+      "conf": "high",
+      "effects": { "tension": -3 }
+    }
+  ]
+}

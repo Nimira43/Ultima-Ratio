@@ -34,7 +34,8 @@ export const sound = {
     tone(660, 0.18, 'sine', 0.05, 0.3)
   },
   alarm() {
-    for (let i = 0; i < 8; i += 1) tone(i % 2 ? 880 : 620, 0.2, 'sawtooth', 0.035, i * 0.24)
+    for (let i = 0; i < 8; i += 1)
+      tone(i % 2 ? 880 : 620, 0.2, 'sawtooth', 0.035, i * 0.24)
   },
   pause() {
     tone(220, 0.25, 'sine', 0.04)

@@ -1,6 +1,8 @@
 // Schematic war-room display. Real coastlines (Natural Earth) arrive in milestone 2;
 // for now it is a lat/lon grid with capitals, flashpoints and live overlays.
 
+const MONO = "'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace"
+
 const VIEW = { lonMin: -130, lonMax: 150, latMin: 5, latMax: 80 }
 
 const COLOURS = {
@@ -88,7 +90,7 @@ export function createMap(canvas) {
     ctx.fill()
     ctx.restore()
     ctx.fillStyle = c.minor ? COLOURS.quiet : COLOURS.label
-    ctx.font = `${c.minor ? 10 : 12}px ui-monospace, Menlo, Consolas, monospace`
+    ctx.font = `${c.minor ? 10 : 12}px ${MONO}`
     ctx.fillText(c.label.toUpperCase(), x + r + 5, y + 4)
   }
 
@@ -113,7 +115,7 @@ export function createMap(canvas) {
       ctx.globalAlpha = 1
     }
     ctx.fillStyle = active ? COLOURS[active] : COLOURS.quiet
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace'
+    ctx.font = `10px ${MONO}`
     ctx.fillText(region.label.toUpperCase(), x + 9, y - 8)
   }
 
@@ -150,7 +152,10 @@ export function createMap(canvas) {
       const cy = Math.min(sy, ey) - h * 0.22
       ctx.beginPath()
       const steps = 40
-      const upto = Math.max(1, Math.floor(steps * Math.min(progress * 0.9 + 0.08, 1)))
+      const upto = Math.max(
+        1,
+        Math.floor(steps * Math.min(progress * 0.9 + 0.08, 1)),
+      )
       for (let i = 0; i <= upto; i += 1) {
         const k = i / steps
         const x = (1 - k) ** 2 * sx + 2 * (1 - k) * k * cx + k ** 2 * ex
@@ -176,11 +181,11 @@ export function createMap(canvas) {
     }
     for (const c of CAPITALS) drawCapital(c)
 
-    if (card?.def.id === 'baltic_sub_contact') drawSubContact(card, t)
-    if (card?.def.id === 'launch_warning') drawLaunchTracks(card, t)
+    if (card?.def.mapOverlay === 'submarine-contact') drawSubContact(card, t)
+    if (card?.def.mapOverlay === 'launch-tracks') drawLaunchTracks(card, t)
 
     ctx.fillStyle = COLOURS.quiet
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace'
+    ctx.font = `10px ${MONO}`
     ctx.fillText('SCHEMATIC DISPLAY · PROTOTYPE', 12, h - 12)
   }
 

@@ -1,3 +1,9 @@
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-400-italic.css'
+import '@fontsource/inter/latin-600.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '@fontsource/ibm-plex-mono/latin-600.css'
+import '@fontsource/ibm-plex-mono/latin-700.css'
 import './style.css'
 import {
   BANDS,
@@ -10,9 +16,15 @@ import {
   gameDate,
   minutesPerRealSecond,
 } from './clock.js'
-import { FEED_SCRIPT, QUIET_FEED, EVENTS, RUNGS } from './events.js'
+import { DATA } from './engine/loader.js'
+import { validate } from './engine/validate.js'
+import { resolveChance } from './engine/conditions.js'
+import { applyEffects, applyOutcome, outcomeFor } from './engine/effects.js'
+import { startScenario, afterCard, scheduledEnding } from './engine/director.js'
 import { createMap } from './map.js'
 import { sound } from './audio.js'
+
+const SCENARIO_ID = 'baltic-crisis'
 
 const $ = (sel) => document.querySelector(sel)
 
@@ -42,51 +54,51 @@ let toastTimer = 0
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 
+// ---------- data check (dev only) ----------
+
+const report = import.meta.env.DEV
+  ? validate(DATA)
+  : { errors: [], warnings: [] }
+for (const w of report.warnings) console.warn(`[data] ${w}`)
+for (const e of report.errors) console.error(`[data] ${e}`)
+if (import.meta.env.DEV) {
+  console.info(
+    `[data] ${Object.keys(DATA.events).length} events, ${Object.keys(DATA.feeds).length} feeds, ` +
+      `${report.errors.length} errors, ${report.warnings.length} warnings`,
+  )
+}
+
 // ---------- state ----------
 
 function newState(ironClock) {
+  const scenario = DATA.scenarios[SCENARIO_ID]
+  const power = DATA.powers[scenario.side]
   const start = new Date()
-  start.setHours(6, 0, 0, 0)
-  return {
+  start.setHours(scenario.startHour ?? 6, 0, 0, 0)
+  const s = {
     phase: 'playing', // playing | resolving | ended
     clock: createClock(start, ironClock),
-    tension: 18,
-    peakTension: 18,
-    estimate: 18,
+    side: scenario.side,
+    tension: scenario.startTension,
+    peakTension: scenario.startTension,
+    estimate: scenario.startTension,
     estimateAt: -Infinity,
-    rung: 1,
-    rivals: { russia: 1, china: 1 },
-    support: 52,
-    cohesion: 70,
-    economy: 100,
-    timed: FEED_SCRIPT.map((f) => ({ ...f, atMinutes: f.atHours * 60 })),
-    schedule: [{ id: 'baltic_sub_contact', atMinutes: 66 * 60 }],
+    ...power.start,
+    rivals: Object.fromEntries(
+      Object.keys(DATA.powers)
+        .filter((id) => id !== scenario.side)
+        .map((id) => [id, DATA.powers[id].start.rung]),
+    ),
+    flags: new Set(),
+    timed: [],
+    schedule: [],
     card: null,
     decisions: [],
     endAt: null,
+    endingChoices: null,
   }
-}
-
-// What event cards are allowed to change
-const api = {
-  tension: (d) => changeTension(d),
-  support: (d) => {
-    state.support = clamp(state.support + d, 0, 100)
-  },
-  cohesion: (d) => {
-    state.cohesion = clamp(state.cohesion + d, 0, 100)
-  },
-  rung: (n) => {
-    state.rung = Math.max(state.rung, n)
-  },
-  rival: (who, n) => {
-    state.rivals[who] = Math.max(state.rivals[who], n)
-  },
-}
-
-function changeTension(delta) {
-  state.tension = clamp(state.tension + delta, 0, 100)
-  state.peakTension = Math.max(state.peakTension, state.tension)
+  startScenario(s, scenario, DATA)
+  return s
 }
 
 // Analysts see tension through noise; refreshed every 6 game hours or after a decision
@@ -106,7 +118,7 @@ function update(realMs) {
   // Timed reports
   while (state.timed.length && now >= state.timed[0].atMinutes) {
     const item = state.timed.shift()
-    changeTension(item.tension)
+    applyEffects(state, item.effects)
     pushFeed({ text: item.text, src: item.src, conf: item.conf })
   }
 
@@ -119,66 +131,68 @@ function update(realMs) {
   // Card countdown: doing nothing is a decision
   if (state.card) {
     state.card.remaining -= dt
-    if (state.card.remaining <= 0) resolveCard(state.card.def.defaultOption, true)
+    if (state.card.remaining <= 0)
+      resolveCard(state.card.def.defaultOption, true)
   }
 
-  if (state.endAt !== null && now >= state.endAt) finish(quietEnding())
-  if (state.phase === 'playing' && now - state.estimateAt >= 360) refreshEstimate()
+  if (state.phase === 'playing' && state.endAt !== null && now >= state.endAt) {
+    finish(scheduledEnding(state, DATA))
+    return
+  }
+  if (state.phase === 'playing' && now - state.estimateAt >= 360)
+    refreshEstimate()
   updateBand()
 }
 
 function updateBand() {
   const fromTension = bandFromTension(state.tension)
-  const band = state.card ? slowerBand(state.card.def.band, fromTension) : fromTension
+  const band = state.card
+    ? slowerBand(state.card.def.band, fromTension)
+    : fromTension
   if (band === state.clock.band) return
-  const slowing = BAND_ORDER.indexOf(band) > BAND_ORDER.indexOf(state.clock.band)
+  const slowing =
+    BAND_ORDER.indexOf(band) > BAND_ORDER.indexOf(state.clock.band)
   state.clock.band = band
-  showBanner(`${slowing ? 'Clock slowing' : 'Clock speeding up'} · ${BANDS[band].label}`, band)
-}
-
-// The event director, prototype edition: one possible follow-up
-function director(resolvedId) {
-  if (resolvedId !== 'baltic_sub_contact') return
-  const chance = clamp((state.tension - 30) / 30, 0.15, 0.9)
-  if (Math.random() < chance) {
-    state.schedule.push({ id: 'launch_warning', atMinutes: state.clock.minutes + 6 * 60 })
-    return
-  }
-  const now = state.clock.minutes
-  state.timed.push(...QUIET_FEED.map((f) => ({ ...f, atMinutes: now + f.afterHours * 60 })))
-  state.endAt = now + 18 * 60
-}
-
-function quietEnding() {
-  if (state.tension < 35) {
-    return {
-      title: 'An uneasy calm',
-      text: 'The Baltic crisis faded without a shot fired. The attachés’ meeting became a standing channel, and for now the world steps back from the edge. In the full game the director would keep going, and the next crisis is already somewhere on the map.',
-    }
-  }
-  return {
-    title: 'Cold peace',
-    text: 'No shots were fired, but nothing was settled. Fleets stay at sea, cables stay guarded, and both sides remember how close it came. In the full game the director would keep going.',
-  }
+  showBanner(
+    `${slowing ? 'Clock slowing' : 'Clock speeding up'} · ${BANDS[band].label}`,
+    band,
+  )
 }
 
 // ---------- crisis cards ----------
 
 function openCard(id) {
-  const def = EVENTS[id]
+  const def = DATA.events[id]
   state.card = {
     def,
-    truth: Math.random() < def.truthChance(state),
+    truth: Math.random() < resolveChance(def.truthChance, state),
     remaining: def.deadlineMinutes,
     confidence: def.confidence,
     intel: [],
     used: new Set(),
   }
-  pushFeed({ kind: `alert ${def.band}`, text: def.title, src: def.source, conf: confidenceWord(def.confidence) })
+  pushFeed({
+    kind: `alert ${def.band}`,
+    text: def.title,
+    src: def.source,
+    conf: confidenceWord(def.confidence),
+  })
   if (def.band === 'critical') sound.alarm()
   else sound.alert()
   renderCard()
   updateBand()
+}
+
+function runInfoAction(card, action) {
+  if (action.type === 'sensor') {
+    const accurate = Math.random() < action.accuracy
+    const positive = accurate ? card.truth : !card.truth
+    card.confidence = Math.max(card.confidence, action.confidence)
+    return positive ? action.positive : action.negative
+  }
+  const outcome = outcomeFor(action, card.truth)
+  applyOutcome(state, outcome)
+  return outcome.text
 }
 
 function infoAction(id) {
@@ -189,7 +203,7 @@ function infoAction(id) {
   // Information costs time: the deadline shrinks and the world moves on
   card.remaining -= action.cost
   state.clock.minutes += action.cost
-  card.intel.push({ label: action.label, text: action.run(card, api) })
+  card.intel.push({ label: action.label, text: runInfoAction(card, action) })
   sound.click()
   renderCardIntel()
   if (card.remaining <= 0) resolveCard(card.def.defaultOption, true)
@@ -199,7 +213,8 @@ function resolveCard(optionId, timedOut) {
   const card = state.card
   if (!card || state.phase !== 'playing') return
   const option = card.def.options.find((o) => o.id === optionId)
-  const result = option.apply(card, api)
+  const outcome = outcomeFor(option, card.truth)
+  applyOutcome(state, outcome)
   state.decisions.push({
     when: gameDate(state.clock),
     title: card.def.title,
@@ -208,17 +223,21 @@ function resolveCard(optionId, timedOut) {
   })
   state.card = null
   el.cardLayer.innerHTML = ''
-  if (timedOut) pushFeed({ kind: 'system', text: `No decision in time. ${card.def.timeoutNote}` })
-  pushFeed({ kind: 'outcome', text: result.text })
-  showToast(result.text)
+  if (timedOut)
+    pushFeed({
+      kind: 'system',
+      text: `No decision in time. ${card.def.timeoutNote}`,
+    })
+  pushFeed({ kind: 'outcome', text: outcome.text })
+  showToast(outcome.text)
   refreshEstimate()
 
-  if (result.ending) {
+  if (outcome.ending) {
     state.phase = 'resolving'
-    setTimeout(() => finish(result.ending), 6000)
+    setTimeout(() => finish(DATA.endings[outcome.ending]), 6000)
     return
   }
-  director(card.def.id)
+  afterCard(state, card.def, DATA)
   updateBand()
 }
 
@@ -260,7 +279,9 @@ function fmtCountdown(minutes) {
 }
 
 function fmtCost(minutes) {
-  return Number.isInteger(minutes) ? `${minutes} min` : `${Math.round(minutes * 60)} s`
+  return Number.isInteger(minutes)
+    ? `${minutes} min`
+    : `${Math.round(minutes * 60)} s`
 }
 
 function fmtDuration(ms) {
@@ -277,7 +298,13 @@ function fmtGameSpan(minutes) {
 
 function pushFeed(entry) {
   const at = gameDate(state.clock)
-  const meta = [fmtDate(at), entry.src, entry.conf && `confidence ${entry.conf}`].filter(Boolean).join(' · ')
+  const meta = [
+    fmtDate(at),
+    entry.src,
+    entry.conf && `confidence ${entry.conf}`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
   const li = document.createElement('li')
   li.className = `feed-item ${entry.kind || 'report'}`
   li.innerHTML = `<div class="feed-meta">${meta}</div><div class="feed-text">${entry.text}</div>`
@@ -347,7 +374,8 @@ function renderCard() {
 function renderCardIntel() {
   const card = state.card
   if (!card) return
-  $('#card-confidence').textContent = `confidence ${confidenceWord(card.confidence)}`
+  $('#card-confidence').textContent =
+    `confidence ${confidenceWord(card.confidence)}`
   $('#card-intel').innerHTML = card.intel
     .map((i) => `<li><span>${i.label}</span>${i.text}</li>`)
     .join('')
@@ -362,7 +390,9 @@ function renderCardTimer() {
   const fraction = clamp(card.remaining / card.def.deadlineMinutes, 0, 1)
   $('#timer-fill').style.width = `${fraction * 100}%`
   $('#countdown').textContent = fmtCountdown(card.remaining)
-  const realSeconds = Math.ceil(card.remaining / minutesPerRealSecond(state.clock))
+  const realSeconds = Math.ceil(
+    card.remaining / minutesPerRealSecond(state.clock),
+  )
   $('#countdown-real').textContent = state.clock.paused
     ? 'paused'
     : `≈ ${realSeconds} s real time`
@@ -395,12 +425,14 @@ function renderTopbar() {
 function renderStatus() {
   const { clock } = state
   const rows = [
-    ['Your posture', RUNGS[state.rung - 1]],
+    ['Your posture', DATA.rungs[state.rung - 1]],
     ['Public support', `${Math.round(state.support)}%`],
     ['Alliance cohesion', `${Math.round(state.cohesion)}%`],
     ['Economy', `${state.economy}`],
-    ['Russia (assessed)', RUNGS[state.rivals.russia - 1]],
-    ['China (assessed)', RUNGS[state.rivals.china - 1]],
+    ...Object.entries(state.rivals).map(([id, rung]) => [
+      `${DATA.powers[id].name} (assessed)`,
+      DATA.rungs[rung - 1],
+    ]),
     ['Decisions taken', `${state.decisions.length}`],
     ['Pauses', clock.ironClock ? 'Iron Clock' : `${clock.pauseCount}`],
   ]
@@ -426,7 +458,14 @@ function frame(now) {
 
 // ---------- screens ----------
 
+function dataErrorsHtml() {
+  if (!report.errors.length) return ''
+  const items = report.errors.map((e) => `<li>${e}</li>`).join('')
+  return `<div class="data-errors"><strong>${report.errors.length} data ${report.errors.length === 1 ? 'error' : 'errors'}</strong> (dev only; also in the console)<ul>${items}</ul></div>`
+}
+
 function showIntro() {
+  const power = DATA.powers[DATA.scenarios[SCENARIO_ID].side]
   state = null
   el.feed.innerHTML = ''
   el.cardLayer.innerHTML = ''
@@ -434,9 +473,10 @@ function showIntro() {
   el.screen.hidden = false
   el.screen.innerHTML = `
     <div class="screen-inner">
+      ${dataErrorsHtml()}
       <h1>Ultima Ratio</h1>
       <p class="subtitle">A simulation of the Third World War · Prototype</p>
-      <p>You are the President of the United States, leading the NATO alliance. It is the present day.</p>
+      <p>You are the ${power.leaderTitle}, leading the ${power.name} alliance. It is the present day.</p>
       <p>The clock is running. When danger rises, time slows down. Every crisis has a deadline, and if you do not decide, your government will decide for you.</p>
       <p class="muted">Press Space to pause. Real presidents cannot.</p>
       <label class="iron"><input type="checkbox" id="iron" /> Iron Clock: play without a pause button</label>
@@ -455,7 +495,10 @@ function start(ironClock) {
   el.screen.hidden = true
   el.screen.innerHTML = ''
   refreshEstimate()
-  pushFeed({ kind: 'system', text: 'You take the oath of office. Your first intelligence briefing is waiting.' })
+  pushFeed({
+    kind: 'system',
+    text: 'You take the oath of office. Your first intelligence briefing is waiting.',
+  })
   last = performance.now()
 }
 
@@ -470,7 +513,8 @@ function finish(ending) {
 
   let pauses
   if (clock.ironClock) pauses = 'Iron Clock: you played without a pause button.'
-  else if (clock.pauseCount === 0) pauses = 'You never paused. Neither do real presidents.'
+  else if (clock.pauseCount === 0)
+    pauses = 'You never paused. Neither do real presidents.'
   else {
     const times = clock.pauseCount === 1 ? 'once' : `${clock.pauseCount} times`
     pauses = `Real presidents get no pause button. You used it ${times}, for ${fmtDuration(clock.pausedMs)} in total.`
@@ -484,7 +528,7 @@ function finish(ending) {
       <dl class="stats">
         <dt>Time in office</dt><dd>${fmtGameSpan(clock.minutes)}</dd>
         <dt>Peak tension</dt><dd>${Math.round(state.peakTension)} / 100</dd>
-        <dt>Your posture at the end</dt><dd>${RUNGS[state.rung - 1]}</dd>
+        <dt>Your posture at the end</dt><dd>${DATA.rungs[state.rung - 1]}</dd>
       </dl>
       <h3>Key decisions</h3>
       <ol class="decisions">

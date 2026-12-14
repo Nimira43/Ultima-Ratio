@@ -1,8 +1,9 @@
-# Ultima Ratio
+# Ultima Ratio — prototype
 
-## by Nick Rabone
+#by Nick Rabon
+e
 
-Milestone 1 from the design document: the elastic clock, pause tracking, and full crisis cards on a schematic war-room screen. You play the President of the United States.
+A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
 
 ## Run it
 
@@ -11,32 +12,98 @@ npm install
 npm run dev
 ```
 
-Build with `npm run build`; the output goes to `dist/`.
+- `npm run build` builds to `dist/`.
+- `npm run format` runs Prettier (single quotes, no semicolons).
 
-## What's in it
-
-- **Elastic clock** (`src/clock.js`): four bands (Calm, Rising, Crisis, Critical) that slow time as tension rises. An open card can force a slower band. You can slow time within a band (1×, ½×, ¼×) but never speed it up.
-- **Pause tracking**: Space or the button pauses. Pauses and total time paused are counted and shown on the ending screen. Iron Clock mode removes the pause button.
-- **Crisis cards** (`src/events.js`): countdowns in game time, information actions that cost time, adviser comments, and a default action when the timer runs out. Each card has a hidden truth that your intel can get wrong.
-- **Two cards**: *Unidentified submarine contact* (Crisis band, 40 game minutes) and *Launch warning* (Critical band, 4 game minutes, close to real time). The launch warning only comes if tension is high enough after the first card, so it won't appear every game.
-- **Analysts' estimate**: the tension gauge shows the true value plus noise, refreshed every 6 game hours and after each decision.
-- **Endings**: Détente, Cold peace, An uneasy calm, Limited nuclear war or Annihilation, with time in office, peak tension, your key decisions and your pause record.
-- **Map** (`src/map.js`): a schematic grid with capitals, flashpoints, an uncertainty ellipse for the sub contact and animated launch tracks. Real coastlines come in milestone 2.
-- **Sound** (`src/audio.js`): Web Audio teleprinter clicks, alerts and the launch alarm.
-
-## Files
+## Project layout
 
 ```
-index.html
 src/
-  main.js     game state, loop, director, UI rendering
-  clock.js    elastic clock and pause
-  events.js   feed script, crisis cards, endings
-  map.js      Canvas 2D war-room display
-  audio.js    sound cues
+  main.js          game state, loop, cards, rendering
+  clock.js         elastic clock and pause
+  map.js           Canvas 2D war-room display
+  audio.js         sound cues
   style.css
+  engine/
+    loader.js      finds and loads every data file
+    validate.js    checks the data at startup (dev only)
+    conditions.js  "when" conditions and chances
+    effects.js     applies effects and outcomes to the state
+    director.js    scenario start, follow-ups, scheduled endings
+  data/
+    events/        one JSON file per crisis, grouped by region
+      baltic/sub-contact.json
+      global/launch-warning.json
+    feeds/         timed background reports
+    scenarios/     starting setup: side, tension, feeds, scheduled events
+    schema/        JSON Schema for event files
+    endings.json
+    powers.json    NATO, Russia, China starting values
+    allies.json    every ally, with its groups (NATO, EU, CSTO, SCO…)
+    rungs.json     the escalation ladder
 ```
+
+## Adding an event
+
+1. Create a JSON file in `src/data/events/<region>/`. It is picked up automatically, so there's no list to update.
+2. VS Code gives autocomplete and underlines mistakes as you type, using the schema mapped in `.vscode/settings.json`.
+3. Reference it from a scenario's `schedule` or another event's `after.followUps`.
+4. Run `npm run dev`. Any data errors appear on the title screen and in the console.
+
+### Event file at a glance
+
+```jsonc
+{
+  "id": "baltic_sub_contact", // unique, snake_case
+  "band": "crisis", // calm | rising | crisis | critical
+  "deadlineMinutes": 40, // game minutes
+  "truthChance": 0.65, // is the report real?
+  "infoActions": [
+    // cost game minutes
+    { "type": "sensor", "accuracy": 0.85, "positive": "…", "negative": "…" },
+    {
+      "type": "statement",
+      "outcome": { "text": "…", "effects": { "tension": -3 } },
+    },
+  ],
+  "options": [
+    {
+      "id": "surface",
+      "ifTrue": {
+        "effects": { "tension": 14, "rung": 4 },
+        "setFlags": ["baltic_standoff"],
+        "text": "…",
+      },
+      "ifFalse": { "effects": { "cohesion": -4 }, "text": "…" },
+    },
+  ],
+  "defaultOption": "track", // fires when the timer runs out
+  "after": {
+    "followUps": [
+      {
+        "event": "launch_warning",
+        "afterHours": 6,
+        "chance": { "scaleTension": [30, 60], "min": 0.15, "max": 0.9 },
+      },
+    ],
+    "otherwise": {
+      "feed": "quiet-baltic",
+      "endAfterHours": 18,
+      "endings": [
+        { "when": { "tension": [null, 35] }, "ending": "uneasy_calm" },
+        { "ending": "cold_peace_baltic" },
+      ],
+    },
+  },
+}
+```
+
+- **Outcomes:** use `outcome` when the result is the same either way, or `ifTrue` and `ifFalse` when it depends on whether the report was real.
+- **Effects:** `tension`, `support`, `cohesion` and `economy` are changes, clamped to 0–100. `rung` and `rivals` raise a rung to at least the value given.
+- **Endings:** an outcome with `"ending": "<id>"` ends the game, using the text in `endings.json`.
+- **Chances:** a number, a list of `{ "when", "chance" }` where the first match wins, or `{ "scaleTension": [from, to], "min", "max" }`.
+- **Conditions:** `{ "tension": [min, max], "flags": [...], "notFlags": [...] }`. The minimum is inclusive, the maximum exclusive, and `null` leaves a range open-ended.
 
 ## Next (milestone 2)
 
-Natural Earth coastlines on the map, the event feed driven by JSON, and the first real event director.
+Natural Earth coastlines on the map, and a real event director that picks eligible events by `conditions` and `weight`.

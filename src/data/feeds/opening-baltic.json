@@ -1,0 +1,39 @@
+{
+  "id": "opening-baltic",
+  "items": [
+    {
+      "atHours": 10,
+      "text": "Moscow announces a snap readiness exercise in the Kaliningrad region.",
+      "src": "Open source",
+      "conf": "high",
+      "effects": { "tension": 5 }
+    },
+    {
+      "atHours": 30,
+      "text": "Finland reports damage to an undersea data cable in the Gulf of Finland. Cause unknown.",
+      "src": "Ally (Finland)",
+      "conf": "medium",
+      "effects": { "tension": 6 }
+    },
+    {
+      "atHours": 50,
+      "text": "Baltic air-policing jets scramble to intercept aircraft flying without transponders.",
+      "src": "Ally (Lithuania)",
+      "conf": "high",
+      "effects": { "tension": 4 }
+    },
+    {
+      "atHours": 56,
+      "text": "Beijing calls for \"restraint by all parties\" in Northern Europe and offers to host talks.",
+      "src": "Open source",
+      "conf": "high"
+    },
+    {
+      "atHours": 62,
+      "text": "Russian Baltic Fleet units leave port earlier than scheduled.",
+      "src": "Signals intelligence",
+      "conf": "medium",
+      "effects": { "tension": 6 }
+    }
+  ]
+}

@@ -10,7 +10,7 @@
   --rising: #8fb36b;
   --crisis: #e0a43a;
   --critical: #e0473a;
-  --mono: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
@@ -561,7 +561,11 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at center, rgba(10, 16, 25, 0.96), rgba(3, 5, 8, 0.99));
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 16, 25, 0.96),
+    rgba(3, 5, 8, 0.99)
+  );
   z-index: 10;
   overflow-y: auto;
   padding: 32px;
@@ -693,4 +697,22 @@ h2 {
   font-style: italic;
   color: var(--quiet);
   margin-bottom: 28px;
+}
+
+/* ---------- dev: data errors ---------- */
+
+.data-errors {
+  margin-bottom: 28px;
+  padding: 12px 16px;
+  border: 1px solid var(--critical);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--critical);
+}
+
+.data-errors ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ink);
 }

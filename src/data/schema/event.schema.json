@@ -1,0 +1,341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ultima Ratio crisis event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "region",
+    "regionLabel",
+    "band",
+    "deadlineMinutes",
+    "briefing",
+    "source",
+    "confidence",
+    "truthChance",
+    "infoActions",
+    "options",
+    "defaultOption",
+    "defaultNote",
+    "timeoutNote"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Unique id, snake_case. Other files refer to the event by this."
+    },
+    "title": {
+      "type": "string",
+      "description": "Card title, e.g. \"Launch warning\"."
+    },
+    "region": {
+      "type": "string",
+      "description": "Map region the card highlights, e.g. baltic, barents, taiwan."
+    },
+    "regionLabel": {
+      "type": "string",
+      "description": "Region name shown on the card."
+    },
+    "audience": {
+      "type": "array",
+      "items": { "enum": ["nato", "russia", "china"] },
+      "description": "Which sides can receive this event."
+    },
+    "band": {
+      "enum": ["calm", "rising", "crisis", "critical"],
+      "description": "Clock band while the card is open. The clock runs at this speed or slower."
+    },
+    "deadlineMinutes": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Countdown in game minutes."
+    },
+    "briefing": { "type": "string" },
+    "source": {
+      "type": "string",
+      "description": "Where the report came from."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Starting confidence. 80+ shows as high, 60+ medium, else low."
+    },
+    "truthChance": {
+      "$ref": "#/definitions/chance",
+      "description": "Probability that the report is true."
+    },
+    "mapOverlay": {
+      "enum": ["submarine-contact", "launch-tracks"],
+      "description": "Extra drawing on the map while the card is open."
+    },
+    "conditions": {
+      "$ref": "#/definitions/when",
+      "description": "When the director may pick this event (used from milestone 2)."
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Relative likelihood when several events are eligible (milestone 2)."
+    },
+    "infoActions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/infoAction" }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/option" }
+    },
+    "defaultOption": {
+      "type": "string",
+      "description": "Option id applied when the countdown runs out."
+    },
+    "defaultNote": {
+      "type": "string",
+      "description": "Shown on the card: what happens if you wait."
+    },
+    "timeoutNote": {
+      "type": "string",
+      "description": "Logged in the feed when the default fires."
+    },
+    "after": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What happens after the card is resolved without an ending.",
+      "properties": {
+        "followUps": {
+          "type": "array",
+          "description": "Tried in order; the first that passes its chance is scheduled.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["event", "afterHours"],
+            "properties": {
+              "event": { "type": "string" },
+              "afterHours": { "type": "number", "minimum": 0 },
+              "chance": { "$ref": "#/definitions/chance" }
+            }
+          }
+        },
+        "otherwise": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Used when no follow-up is scheduled.",
+          "properties": {
+            "feed": {
+              "type": "string",
+              "description": "Feed id from data/feeds."
+            },
+            "endAfterHours": { "type": "number", "minimum": 0 },
+            "endings": {
+              "type": "array",
+              "description": "First match wins; end with an entry that has no \"when\".",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ending"],
+                "properties": {
+                  "when": { "$ref": "#/definitions/when" },
+                  "ending": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": ["number", "null"] },
+      "description": "[min, max]: min inclusive, max exclusive, null for open-ended."
+    },
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tension": { "$ref": "#/definitions/range" },
+        "flags": { "type": "array", "items": { "type": "string" } },
+        "notFlags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "chance": {
+      "oneOf": [
+        { "type": "number", "minimum": 0, "maximum": 1 },
+        {
+          "type": "array",
+          "description": "First match wins; end with an entry that has no \"when\".",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["chance"],
+            "properties": {
+              "when": { "$ref": "#/definitions/when" },
+              "chance": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scaleTension"],
+          "description": "0 at the first tension value, 1 at the second, clamped to min/max.",
+          "properties": {
+            "scaleTension": { "$ref": "#/definitions/range" },
+            "min": { "type": "number", "minimum": 0, "maximum": 1 },
+            "max": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      ]
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tension": {
+          "type": "number",
+          "description": "Change, clamped to 0–100."
+        },
+        "support": {
+          "type": "number",
+          "description": "Change, clamped to 0–100."
+        },
+        "cohesion": {
+          "type": "number",
+          "description": "Change, clamped to 0–100."
+        },
+        "economy": {
+          "type": "number",
+          "description": "Change, clamped to 0–100."
+        },
+        "rung": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Raise your escalation rung to at least this."
+        },
+        "rivals": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Raise a rival's assessed rung to at least this.",
+          "properties": {
+            "nato": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "russia": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "china": { "type": "integer", "minimum": 1, "maximum": 10 }
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string" },
+        "effects": { "$ref": "#/definitions/effects" },
+        "setFlags": { "type": "array", "items": { "type": "string" } },
+        "ending": {
+          "type": "string",
+          "description": "Ending id from endings.json. Ends the game."
+        }
+      }
+    },
+    "branches": {
+      "oneOf": [
+        {
+          "required": ["outcome"],
+          "not": {
+            "anyOf": [{ "required": ["ifTrue"] }, { "required": ["ifFalse"] }]
+          }
+        },
+        {
+          "required": ["ifTrue", "ifFalse"],
+          "not": { "required": ["outcome"] }
+        }
+      ]
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "advice"],
+      "allOf": [{ "$ref": "#/definitions/branches" }],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "advice": {
+          "type": "string",
+          "description": "Adviser's comment, e.g. Defence Secretary: \"…\""
+        },
+        "outcome": { "$ref": "#/definitions/outcome" },
+        "ifTrue": { "$ref": "#/definitions/outcome" },
+        "ifFalse": { "$ref": "#/definitions/outcome" }
+      }
+    },
+    "infoAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "label",
+            "cost",
+            "type",
+            "accuracy",
+            "confidence",
+            "positive",
+            "negative"
+          ],
+          "description": "A sensor: reports the truth with the given accuracy.",
+          "properties": {
+            "id": { "type": "string" },
+            "label": { "type": "string" },
+            "cost": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Game minutes."
+            },
+            "type": { "const": "sensor" },
+            "accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 100 },
+            "positive": {
+              "type": "string",
+              "description": "Text if the sensor says the report is true."
+            },
+            "negative": {
+              "type": "string",
+              "description": "Text if the sensor says it is false."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "label", "cost", "type"],
+          "allOf": [{ "$ref": "#/definitions/branches" }],
+          "description": "A statement: a fixed reply, or one per hidden truth.",
+          "properties": {
+            "id": { "type": "string" },
+            "label": { "type": "string" },
+            "cost": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Game minutes."
+            },
+            "type": { "const": "statement" },
+            "outcome": { "$ref": "#/definitions/outcome" },
+            "ifTrue": { "$ref": "#/definitions/outcome" },
+            "ifFalse": { "$ref": "#/definitions/outcome" }
+          }
+        }
+      ]
+    }
+  }
+}

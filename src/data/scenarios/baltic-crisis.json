@@ -1,0 +1,9 @@
+{
+  "id": "baltic-crisis",
+  "title": "Baltic crisis",
+  "side": "nato",
+  "startHour": 6,
+  "startTension": 18,
+  "feeds": ["opening-baltic"],
+  "schedule": [{ "event": "baltic_sub_contact", "atHours": 66 }]
+}

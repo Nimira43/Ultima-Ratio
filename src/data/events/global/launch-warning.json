@@ -1,0 +1,102 @@
+{
+  "id": "launch_warning",
+  "title": "Launch warning",
+  "region": "barents",
+  "regionLabel": "Barents Sea",
+  "audience": ["nato"],
+  "band": "critical",
+  "deadlineMinutes": 4,
+  "briefing": "Early-warning radar reports three ballistic missile tracks rising from the Barents Sea. One satellite sensor agrees; the second has not reported. Flight time to the continental United States is short.",
+  "source": "Early-warning radar and one satellite sensor",
+  "confidence": 55,
+  "truthChance": [
+    { "when": { "tension": [85, null] }, "chance": 0.3 },
+    { "chance": 0.04 }
+  ],
+  "mapOverlay": "launch-tracks",
+  "infoActions": [
+    {
+      "id": "second_sensor",
+      "label": "Wait for the second satellite sensor",
+      "cost": 1.5,
+      "type": "sensor",
+      "accuracy": 0.95,
+      "confidence": 90,
+      "positive": "Second sensor confirms launch plumes.",
+      "negative": "Second sensor sees nothing. No launch plumes confirmed."
+    },
+    {
+      "id": "norad",
+      "label": "Ask NORAD for a track assessment",
+      "cost": 1,
+      "type": "sensor",
+      "accuracy": 0.8,
+      "confidence": 75,
+      "positive": "NORAD: the tracks are behaving like ballistic missiles.",
+      "negative": "NORAD: the tracks are inconsistent. Possible sensor fault or reflection."
+    },
+    {
+      "id": "hotline",
+      "label": "Hotline to Moscow",
+      "cost": 1,
+      "type": "statement",
+      "ifTrue": {
+        "text": "No answer. The line rings out."
+      },
+      "ifFalse": {
+        "text": "A duty officer answers: \"We have launched nothing. Repeat, nothing. Check your systems.\"",
+        "effects": { "tension": -5 }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "hold",
+      "label": "Hold. Treat it as a possible false alarm",
+      "advice": "National Security Adviser: \"A first strike would be hundreds of missiles, not three.\"",
+      "ifTrue": {
+        "effects": { "rung": 9 },
+        "text": "Three detonations reported over missile fields in the northern plains.",
+        "ending": "limited_war_unalerted"
+      },
+      "ifFalse": {
+        "effects": { "tension": -12 },
+        "text": "Engineers trace the tracks to a sensor fault. Nothing else happens.",
+        "ending": "detente_sensor_fault"
+      }
+    },
+    {
+      "id": "alert",
+      "label": "Raise forces to nuclear alert",
+      "advice": "Chairman of the Joint Chiefs: \"Get the bombers airborne. It buys us options.\"",
+      "ifTrue": {
+        "effects": { "rung": 8, "rivals": { "russia": 8 } },
+        "text": "Three detonations reported over missile fields in the northern plains. Your bombers are already airborne.",
+        "ending": "limited_war_alerted"
+      },
+      "ifFalse": {
+        "effects": { "rung": 8, "rivals": { "russia": 8 }, "tension": 18 },
+        "text": "Bombers launch. Hours later, engineers trace the tracks to a sensor fault.",
+        "ending": "cold_peace_alert"
+      }
+    },
+    {
+      "id": "launch",
+      "label": "Launch on warning",
+      "advice": "STRATCOM: \"If we wait and it is real, we lose part of our force.\"",
+      "ifTrue": {
+        "effects": { "rung": 10, "rivals": { "russia": 10 }, "tension": 100 },
+        "text": "Launch orders authenticated.",
+        "ending": "annihilation_real"
+      },
+      "ifFalse": {
+        "effects": { "rung": 10, "rivals": { "russia": 10 }, "tension": 100 },
+        "text": "Launch orders authenticated.",
+        "ending": "annihilation_false_alarm"
+      }
+    }
+  ],
+  "defaultOption": "alert",
+  "defaultNote": "If you do not decide, STRATCOM will raise forces to nuclear alert under standing doctrine.",
+  "timeoutNote": "STRATCOM raises forces to nuclear alert under standing doctrine."
+}

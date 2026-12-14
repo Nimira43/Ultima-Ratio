@@ -1,0 +1,34 @@
+{
+  "uneasy_calm": {
+    "title": "An uneasy calm",
+    "text": "The Baltic crisis faded without a shot fired. The attachés’ meeting became a standing channel, and for now the world steps back from the edge. In the full game the director would keep going, and the next crisis is already somewhere on the map."
+  },
+  "cold_peace_baltic": {
+    "title": "Cold peace",
+    "text": "No shots were fired, but nothing was settled. Fleets stay at sea, cables stay guarded, and both sides remember how close it came. In the full game the director would keep going."
+  },
+  "detente_sensor_fault": {
+    "title": "Détente",
+    "text": "The tracks were a sensor fault: sunlight on high cloud, much as in 1983. Because you waited, nothing else happened. A week later Moscow proposes a joint early-warning data centre, an idea agreed once before and never built. Your restraint is quietly famous inside the Pentagon, and nowhere else."
+  },
+  "cold_peace_alert": {
+    "title": "Cold peace",
+    "text": "The bombers were airborne for nine hours before engineers traced the fault. Moscow saw them go and raised its own alert, and for one night both arsenals stood ready. Both sides stood down, but the trust built over the past month is gone, and the press has the story."
+  },
+  "limited_war_unalerted": {
+    "title": "Limited nuclear war",
+    "text": "Three warheads detonated over remote missile fields. Your forces were not on alert, but most survived. Moscow claims an unauthorised launch by a single submarine crew. Whether you believe it is the next decision, and the full game will ask it of you."
+  },
+  "limited_war_alerted": {
+    "title": "Limited nuclear war",
+    "text": "Three warheads detonated over remote missile fields. Your bombers were already airborne and your forces are intact. Moscow is silent. The world waits on your next order."
+  },
+  "annihilation_real": {
+    "title": "Annihilation",
+    "text": "The attack was real, and so was your answer. Within the hour, every side had fired. There is no epilogue."
+  },
+  "annihilation_false_alarm": {
+    "title": "Annihilation",
+    "text": "The tracks were a sensor fault: sunlight on high cloud, much as in 1983. Your missiles were not. Moscow saw them coming, and its doctrine did the rest. There is no epilogue."
+  }
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "uk",
+    "name": "United Kingdom",
+    "bloc": "nato",
+    "groups": ["NATO", "G7"],
+    "stance": "firm",
+    "trust": 85
+  },
+  {
+    "id": "france",
+    "name": "France",
+    "bloc": "nato",
+    "groups": ["NATO", "EU", "G7"],
+    "stance": "independent",
+    "trust": 70
+  },
+  {
+    "id": "germany",
+    "name": "Germany",
+    "bloc": "nato",
+    "groups": ["NATO", "EU", "G7"],
+    "stance": "cautious",
+    "trust": 75
+  },
+  {
+    "id": "poland",
+    "name": "Poland",
+    "bloc": "nato",
+    "groups": ["NATO", "EU"],
+    "stance": "firm",
+    "trust": 80
+  },
+  {
+    "id": "sweden",
+    "name": "Sweden",
+    "bloc": "nato",
+    "groups": ["NATO", "EU"],
+    "stance": "firm",
+    "trust": 75
+  },
+  {
+    "id": "finland",
+    "name": "Finland",
+    "bloc": "nato",
+    "groups": ["NATO", "EU"],
+    "stance": "firm",
+    "trust": 75
+  },
+  {
+    "id": "norway",
+    "name": "Norway",
+    "bloc": "nato",
+    "groups": ["NATO"],
+    "stance": "cautious",
+    "trust": 75
+  },
+  {
+    "id": "denmark",
+    "name": "Denmark",
+    "bloc": "nato",
+    "groups": ["NATO", "EU"],
+    "stance": "firm",
+    "trust": 75
+  },
+  {
+    "id": "estonia",
+    "name": "Estonia",
+    "bloc": "nato",
+    "groups": ["NATO", "EU"],
+    "stance": "firm",
+    "trust": 80
+  },
+  {
+    "id": "latvia",
+    "name": "Latvia",
+    "bloc": "nato",
+    "groups": ["NATO", "EU"],
+    "stance": "firm",
+    "trust": 80
+  },
+  {
+    "id": "lithuania",
+    "name": "Lithuania",
+    "bloc": "nato",
+    "groups": ["NATO", "EU"],
+    "stance": "firm",
+    "trust": 80
+  },
+  {
+    "id": "turkey",
+    "name": "Turkey",
+    "bloc": "nato",
+    "groups": ["NATO"],
+    "stance": "independent",
+    "trust": 55
+  },
+  {
+    "id": "belarus",
+    "name": "Belarus",
+    "bloc": "russia",
+    "groups": ["CSTO", "SCO", "Union State"],
+    "stance": "firm",
+    "trust": 80
+  },
+  {
+    "id": "kazakhstan",
+    "name": "Kazakhstan",
+    "bloc": "russia",
+    "groups": ["CSTO", "SCO"],
+    "stance": "cautious",
+    "trust": 55
+  },
+  {
+    "id": "pakistan",
+    "name": "Pakistan",
+    "bloc": "china",
+    "groups": ["SCO"],
+    "stance": "cautious",
+    "trust": 65
+  },
+  {
+    "id": "india",
+    "name": "India",
+    "bloc": "neutral",
+    "groups": ["SCO", "BRICS", "Quad"],
+    "stance": "independent",
+    "trust": 50
+  }
+]

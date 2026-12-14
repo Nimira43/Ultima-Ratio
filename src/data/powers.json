@@ -1,0 +1,17 @@
+{
+  "nato": {
+    "name": "NATO",
+    "leaderTitle": "President of the United States",
+    "start": { "support": 52, "cohesion": 70, "economy": 100, "rung": 1 }
+  },
+  "russia": {
+    "name": "Russia",
+    "leaderTitle": "President of the Russian Federation",
+    "start": { "support": 60, "cohesion": 60, "economy": 100, "rung": 1 }
+  },
+  "china": {
+    "name": "China",
+    "leaderTitle": "President of the People's Republic of China",
+    "start": { "support": 65, "cohesion": 55, "economy": 100, "rung": 1 }
+  }
+}
