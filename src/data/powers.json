@@ -2,16 +2,25 @@
   "nato": {
     "name": "NATO",
     "leaderTitle": "President of the United States",
+    "country": "United States",
+    "iso": "840",
+    "groups": ["NATO", "G7"],
     "start": { "support": 52, "cohesion": 70, "economy": 100, "rung": 1 }
   },
   "russia": {
     "name": "Russia",
     "leaderTitle": "President of the Russian Federation",
+    "country": "Russia",
+    "iso": "643",
+    "groups": ["CSTO", "SCO", "BRICS", "Union State"],
     "start": { "support": 60, "cohesion": 60, "economy": 100, "rung": 1 }
   },
   "china": {
     "name": "China",
     "leaderTitle": "President of the People's Republic of China",
+    "country": "China",
+    "iso": "156",
+    "groups": ["SCO", "BRICS"],
     "start": { "support": 65, "cohesion": 55, "economy": 100, "rung": 1 }
   }
 }

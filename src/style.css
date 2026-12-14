@@ -271,7 +271,7 @@ h2 {
   inset: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   pointer-events: none;
   padding: 24px;
 }
@@ -306,9 +306,9 @@ h2 {
   inset: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-end;
-  padding-bottom: 36px;
+  padding: 0 22px 116px;
   gap: 6px;
   pointer-events: none;
   background: rgba(5, 8, 13, 0.25);
@@ -361,7 +361,7 @@ h2 {
   --accent: var(--crisis);
   color: var(--ink);
   pointer-events: auto;
-  width: min(600px, 100%);
+  width: min(480px, 100%);
   max-height: 100%;
   overflow-y: auto;
   background: rgba(10, 16, 25, 0.97);
@@ -715,4 +715,73 @@ h2 {
   margin: 8px 0 0;
   padding-left: 18px;
   color: var(--ink);
+}
+
+/* ---------- map tooltip ---------- */
+
+.map-tooltip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  background: rgba(10, 16, 25, 0.95);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.map-tooltip.show {
+  opacity: 1;
+}
+
+.map-tooltip strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.map-tooltip span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--quiet);
+}
+
+/* ---------- map zoom and pan ---------- */
+
+#map {
+  cursor: grab;
+  touch-action: none;
+}
+
+#map.dragging {
+  cursor: grabbing;
+}
+
+.map-controls {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-controls button {
+  width: 30px;
+  height: 30px;
+  background: rgba(10, 16, 25, 0.9);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.map-controls button:hover {
+  color: var(--ink);
+  border-color: var(--quiet);
 }

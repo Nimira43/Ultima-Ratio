@@ -45,7 +45,7 @@ const el = {
   canvas: $('#map'),
 }
 
-const map = createMap(el.canvas)
+const map = createMap(el.canvas, DATA)
 let state = null
 let last = performance.now()
 let lastStatusHtml = ''

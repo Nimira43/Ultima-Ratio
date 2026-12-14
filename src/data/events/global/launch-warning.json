@@ -10,10 +10,21 @@
   "source": "Early-warning radar and one satellite sensor",
   "confidence": 55,
   "truthChance": [
-    { "when": { "tension": [85, null] }, "chance": 0.3 },
-    { "chance": 0.04 }
+    {
+      "when": {
+        "tension": [85, null]
+      },
+      "chance": 0.3
+    },
+    {
+      "chance": 0.04
+    }
   ],
   "mapOverlay": "launch-tracks",
+  "mapView": {
+    "center": [-33, 38],
+    "zoom": 1
+  },
   "infoActions": [
     {
       "id": "second_sensor",
@@ -45,7 +56,9 @@
       },
       "ifFalse": {
         "text": "A duty officer answers: \"We have launched nothing. Repeat, nothing. Check your systems.\"",
-        "effects": { "tension": -5 }
+        "effects": {
+          "tension": -5
+        }
       }
     }
   ],
@@ -55,12 +68,16 @@
       "label": "Hold. Treat it as a possible false alarm",
       "advice": "National Security Adviser: \"A first strike would be hundreds of missiles, not three.\"",
       "ifTrue": {
-        "effects": { "rung": 9 },
+        "effects": {
+          "rung": 9
+        },
         "text": "Three detonations reported over missile fields in the northern plains.",
         "ending": "limited_war_unalerted"
       },
       "ifFalse": {
-        "effects": { "tension": -12 },
+        "effects": {
+          "tension": -12
+        },
         "text": "Engineers trace the tracks to a sensor fault. Nothing else happens.",
         "ending": "detente_sensor_fault"
       }
@@ -70,12 +87,23 @@
       "label": "Raise forces to nuclear alert",
       "advice": "Chairman of the Joint Chiefs: \"Get the bombers airborne. It buys us options.\"",
       "ifTrue": {
-        "effects": { "rung": 8, "rivals": { "russia": 8 } },
+        "effects": {
+          "rung": 8,
+          "rivals": {
+            "russia": 8
+          }
+        },
         "text": "Three detonations reported over missile fields in the northern plains. Your bombers are already airborne.",
         "ending": "limited_war_alerted"
       },
       "ifFalse": {
-        "effects": { "rung": 8, "rivals": { "russia": 8 }, "tension": 18 },
+        "effects": {
+          "rung": 8,
+          "rivals": {
+            "russia": 8
+          },
+          "tension": 18
+        },
         "text": "Bombers launch. Hours later, engineers trace the tracks to a sensor fault.",
         "ending": "cold_peace_alert"
       }
@@ -85,12 +113,24 @@
       "label": "Launch on warning",
       "advice": "STRATCOM: \"If we wait and it is real, we lose part of our force.\"",
       "ifTrue": {
-        "effects": { "rung": 10, "rivals": { "russia": 10 }, "tension": 100 },
+        "effects": {
+          "rung": 10,
+          "rivals": {
+            "russia": 10
+          },
+          "tension": 100
+        },
         "text": "Launch orders authenticated.",
         "ending": "annihilation_real"
       },
       "ifFalse": {
-        "effects": { "rung": 10, "rivals": { "russia": 10 }, "tension": 100 },
+        "effects": {
+          "rung": 10,
+          "rivals": {
+            "russia": 10
+          },
+          "tension": 100
+        },
         "text": "Launch orders authenticated.",
         "ending": "annihilation_false_alarm"
       }

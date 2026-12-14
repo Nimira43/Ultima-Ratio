@@ -1,7 +1,6 @@
 # Ultima Ratio — prototype
 
-#by Nick Rabon
-e
+## by Nick Rabone
 
 A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
 
@@ -21,7 +20,7 @@ npm run dev
 src/
   main.js          game state, loop, cards, rendering
   clock.js         elastic clock and pause
-  map.js           Canvas 2D war-room display
+  map.js           world map (d3-geo, Natural Earth via world-atlas)
   audio.js         sound cues
   style.css
   engine/
@@ -39,7 +38,7 @@ src/
     schema/        JSON Schema for event files
     endings.json
     powers.json    NATO, Russia, China starting values
-    allies.json    every ally, with its groups (NATO, EU, CSTO, SCO…)
+    allies.json    every ally: ISO code, bloc, member or partner, groups
     rungs.json     the escalation ladder
 ```
 
@@ -104,6 +103,16 @@ src/
 - **Chances:** a number, a list of `{ "when", "chance" }` where the first match wins, or `{ "scaleTension": [from, to], "min", "max" }`.
 - **Conditions:** `{ "tension": [min, max], "flags": [...], "notFlags": [...] }`. The minimum is inclusive, the maximum exclusive, and `null` leaves a range open-ended.
 
-## Next (milestone 2)
+## The map
 
-Natural Earth coastlines on the map, and a real event director that picks eligible events by `conditions` and `weight`.
+- **Equal Earth projection**, an equal-area map, so every country appears at its true relative size. It's centred on 11°E so the edge falls in the Bering Strait, and cropped from the North Pole to 45°S.
+- Countries come from Natural Earth (`world-atlas`, 1:50m), loaded as a separate chunk after the first frame.
+- Colours come from the data: each power's home country (`powers.json`) and every entry in `allies.json`, matched by ISO 3166 numeric code. Members get a full tint and partners a lighter one; anything unlisted is neutral.
+- Hover over a country to see its name and groups.
+- **Zoom and pan:** scroll to zoom at the cursor, drag to pan, double-click or ⟲ to reset, or use the + and − buttons. Minor capitals are labelled once you zoom in.
+- **Zoom to crisis:** an event's `mapView` (`{ "center": [lon, lat], "zoom": 1–10 }`) makes the map glide there when the card opens, framed beside the docked card. When the card closes, the map glides back, unless you moved it yourself in the meantime.
+- The static layer is rendered once per view and stretched while the view is moving, then redrawn sharp when it settles.
+
+## Next (milestone 3)
+
+The simulation layer: tension, escalation ladder, economy, public mood and alliance cohesion as real systems, with allies reacting to your decisions.

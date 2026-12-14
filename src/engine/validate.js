@@ -17,6 +17,7 @@ const EVENT_KEYS = [
   'confidence',
   'truthChance',
   'mapOverlay',
+  'mapView',
   'infoActions',
   'options',
   'defaultOption',
@@ -188,6 +189,20 @@ export function validate(data) {
         `${file}: mapOverlay "${e.mapOverlay}" must be one of ${MAP_OVERLAYS.join(', ')}`,
       )
     }
+    if (e.mapView) {
+      const [lon, lat] = e.mapView.center ?? []
+      if (
+        !isNum(lon) ||
+        !isNum(lat) ||
+        Math.abs(lon) > 180 ||
+        Math.abs(lat) > 90
+      ) {
+        errors.push(`${file}: mapView.center must be [longitude, latitude]`)
+      }
+      if (!isNum(e.mapView.zoom) || e.mapView.zoom < 1 || e.mapView.zoom > 10) {
+        errors.push(`${file}: mapView.zoom must be 1–10`)
+      }
+    }
     checkChance(e.truthChance, `${file}: truthChance`)
     checkWhen(e.conditions, `${file}: conditions`)
 
@@ -293,7 +308,26 @@ export function validate(data) {
       errors.push(`endings.json: "${id}" needs "title" and "text"`)
   }
   uniqueIds(data.allies, 'allies.json')
+  const isoSeen = new Map(
+    Object.entries(data.powers).map(([id, p]) => [
+      p.iso,
+      `powers.json "${id}"`,
+    ]),
+  )
+  for (const [id, p] of Object.entries(data.powers)) {
+    if (!/^\d{3}$/.test(p.iso ?? ''))
+      errors.push(`powers.json: "${id}" needs a 3-digit "iso" code`)
+  }
   for (const a of data.allies) {
+    if (!/^\d{3}$/.test(a.iso ?? ''))
+      errors.push(`allies.json: "${a.id}" needs a 3-digit "iso" code`)
+    else if (isoSeen.has(a.iso))
+      errors.push(
+        `allies.json: "${a.id}" iso ${a.iso} already used by ${isoSeen.get(a.iso)}`,
+      )
+    else isoSeen.set(a.iso, `allies.json "${a.id}"`)
+    if (!['member', 'partner'].includes(a.tie))
+      errors.push(`allies.json: "${a.id}" tie must be "member" or "partner"`)
     if (a.bloc !== 'neutral' && !powerIds.includes(a.bloc))
       errors.push(`allies.json: "${a.id}" has unknown bloc "${a.bloc}"`)
   }

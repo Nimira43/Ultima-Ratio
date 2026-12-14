@@ -1,20 +1,54 @@
-// Schematic war-room display. Real coastlines (Natural Earth) arrive in milestone 2;
-// for now it is a lat/lon grid with capitals, flashpoints and live overlays.
+// War-room world map on the Equal Earth projection: an equal-area map, so every
+// country is shown at its true relative size. Countries come from Natural Earth
+// (public domain) and are coloured by bloc from powers.json and allies.json.
+//
+// Two projections are kept:
+//   ref   the whole cropped world fitted to the canvas (zoom 1); hover and bounds use it
+//   view  ref scaled by zoom k and moved by pan (x, y): screen = ref * k + (x, y)
+// The static layer is rendered once per view and stretched while the view is moving,
+// then re-rendered sharp when it settles.
+
+import {
+  geoEqualEarth,
+  geoPath,
+  geoGraticule10,
+  geoInterpolate,
+  geoContains,
+} from 'd3-geo'
+import { feature, mesh } from 'topojson-client'
 
 const MONO = "'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace"
 
-const VIEW = { lonMin: -130, lonMax: 150, latMin: 5, latMax: 80 }
+// Centred on 11°E so the map's edge falls in the Bering Strait, between the
+// Diomede Islands, rather than cutting through Russia's far east
+const ROTATE = [-11, 0]
+// North reaches the pole so missile tracks over the Arctic stay on the map
+const CROP = { north: 90, south: -45 }
+
+const MIN_ZOOM = 1
+const MAX_ZOOM = 10
+// Width the docked crisis card takes from the map, including its margin
+const CARD_SPACE = 504
+
+const BLOC_RGB = {
+  nato: [91, 143, 201],
+  russia: [201, 139, 91],
+  china: [201, 184, 91],
+}
+const TIE_ALPHA = { leader: 0.36, member: 0.2, partner: 0.09 }
 
 const COLOURS = {
-  nato: '#5b8fc9',
-  russia: '#c98b5b',
-  china: '#c9b85b',
+  ocean: '#05080d',
+  sphere: '#070d16',
+  grid: 'rgba(91, 143, 201, 0.08)',
+  border: 'rgba(200, 214, 230, 0.13)',
+  coast: 'rgba(120, 170, 220, 0.5)',
+  neutral: 'rgba(200, 214, 230, 0.045)',
   crisis: '#e0a43a',
   critical: '#e0473a',
-  grid: 'rgba(91, 143, 201, 0.07)',
-  gridMajor: 'rgba(91, 143, 201, 0.16)',
-  label: 'rgba(200, 214, 230, 0.75)',
-  quiet: 'rgba(200, 214, 230, 0.35)',
+  label: 'rgba(200, 214, 230, 0.8)',
+  quiet: 'rgba(200, 214, 230, 0.4)',
+  hover: 'rgba(230, 238, 247, 0.9)',
 }
 
 const CAPITALS = [
@@ -28,73 +62,450 @@ const CAPITALS = [
 ]
 
 const REGIONS = {
-  baltic: { lon: 19.5, lat: 57.4, label: 'Baltic Sea' },
-  barents: { lon: 38, lat: 72, label: 'Barents Sea' },
-  taiwan: { lon: 119.5, lat: 24.5, label: 'Taiwan Strait' },
+  baltic: { lon: 19.5, lat: 57.4, label: 'Baltic Sea', dx: -30, dy: 22 },
+  barents: { lon: 38, lat: 72, label: 'Barents Sea', dx: 9, dy: 14 },
+  taiwan: { lon: 119.5, lat: 24.5, label: 'Taiwan Strait', dx: 9, dy: 14 },
 }
 
-export function createMap(canvas) {
+// Minor capitals get their names once the map is zoomed in this far
+const MINOR_LABEL_ZOOM = 3.5
+
+const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
+
+// iso code → { name, bloc, tie, groups }
+function buildIndex(data) {
+  const index = {}
+  for (const [bloc, p] of Object.entries(data.powers)) {
+    index[p.iso] = { name: p.country, bloc, tie: 'leader', groups: p.groups }
+  }
+  for (const a of data.allies) {
+    if (a.iso)
+      index[a.iso] = {
+        name: a.name,
+        bloc: a.bloc,
+        tie: a.tie,
+        groups: a.groups,
+      }
+  }
+  return index
+}
+
+// Points along the crop's edges; fitting to these frames the cropped world
+function cropOutline() {
+  const coordinates = []
+  for (let lon = -180; lon <= 180; lon += 5) {
+    coordinates.push([lon, CROP.north], [lon, CROP.south])
+  }
+  return { type: 'MultiPoint', coordinates }
+}
+
+export function createMap(canvas, data) {
+  const wrap = canvas.parentElement
   const ctx = canvas.getContext('2d')
+  const base = document.createElement('canvas')
+  const bctx = base.getContext('2d')
+
+  const tooltip = document.createElement('div')
+  tooltip.className = 'map-tooltip'
+  wrap.appendChild(tooltip)
+
+  const controls = document.createElement('div')
+  controls.className = 'map-controls'
+  controls.innerHTML = `
+    <button data-zoom="in" title="Zoom in">+</button>
+    <button data-zoom="out" title="Zoom out">−</button>
+    <button data-zoom="reset" title="Show the whole map (double-click)">⟲</button>`
+  wrap.appendChild(controls)
+
+  const index = buildIndex(data)
+  const ref = geoEqualEarth().rotate(ROTATE).precision(0.3)
+  const viewProjection = geoEqualEarth().rotate(ROTATE).precision(0.3)
+  const basePath = geoPath(viewProjection, bctx)
+  const livePath = geoPath(viewProjection, ctx)
+
   let w = 0
   let h = 0
+  let dpr = 1
+  let refScale = 1
+  let refTranslate = [0, 0]
+  let crop = { left: 0, right: 0, top: 0, bottom: 0 } // in ref pixels
+
+  let countries = null
+  let borders = null
+  let coast = null
+
+  // Current view, the target it is easing towards, and the view the bitmap was drawn at
+  const view = { k: 1, x: 0, y: 0 }
+  let target = null
+  let bitmapView = null
+  let lastChange = 0
+  let lastT = 0
+
+  // Auto-zoom bookkeeping for crisis cards
+  let lastCardId = null
+  let viewBeforeCard = null
+  let userMovedDuringCard = false
+
+  let pointer = null
+  let dragging = null
+  let hovered = null
+  let lastHoverKey = ''
+
+  // ---------- projections and view ----------
+
+  function applyView(p, v) {
+    p.scale(refScale * v.k).translate([
+      refTranslate[0] * v.k + v.x,
+      refTranslate[1] * v.k + v.y,
+    ])
+  }
+
+  function clampView(v) {
+    const k = clamp(v.k, MIN_ZOOM, MAX_ZOOM)
+    // A map larger than the view must cover it; a smaller one may slide up to
+    // half its size off an edge, so a crisis can be framed beside the docked card
+    const fit = (lo, hi, size, offset) => {
+      const span = (hi - lo) * k
+      if (span > size) return clamp(offset, size - hi * k, -lo * k)
+      return clamp(offset, -span / 2 - lo * k, size + span / 2 - hi * k)
+    }
+    return {
+      k,
+      x: fit(crop.left, crop.right, w, v.x),
+      y: fit(crop.top, crop.bottom, h, v.y),
+    }
+  }
+
+  // The whole map, centred
+  function homeView() {
+    return {
+      k: 1,
+      x: (w - (crop.right - crop.left)) / 2 - crop.left,
+      y: (h - (crop.bottom - crop.top)) / 2 - crop.top,
+    }
+  }
+
+  function setView(v) {
+    const c = clampView(v)
+    if (c.k === view.k && c.x === view.x && c.y === view.y) return
+    Object.assign(view, c)
+    lastChange = performance.now()
+  }
+
+  // Keep the point under (mx, my) fixed while zooming
+  function zoomAt(mx, my, factor, smooth = false) {
+    const from = target ?? view
+    const k = clamp(from.k * factor, MIN_ZOOM, MAX_ZOOM)
+    const px = (mx - from.x) / from.k
+    const py = (my - from.y) / from.k
+    const next = { k, x: mx - px * k, y: my - py * k }
+    if (smooth) target = clampView(next)
+    else {
+      target = null
+      setView(next)
+    }
+  }
+
+  // A view that puts (lon, lat) at the centre of the free area at zoom k
+  function focusView(lon, lat, k, cardOpen) {
+    const free = cardOpen && w - CARD_SPACE > 240 ? w - CARD_SPACE : w
+    const [px, py] = ref([lon, lat])
+    return clampView({ k, x: free / 2 - px * k, y: h / 2 - py * k })
+  }
+
+  // ---------- static layer ----------
+
+  function drawBase() {
+    applyView(viewProjection, view)
+    bitmapView = { ...view }
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    bctx.fillStyle = COLOURS.ocean
+    bctx.fillRect(0, 0, w, h)
+
+    // Equal Earth parallels are straight lines, so the crop is a horizontal band
+    const top = crop.top * view.k + view.y
+    const bottom = crop.bottom * view.k + view.y
+    bctx.save()
+    bctx.beginPath()
+    bctx.rect(0, top, w, bottom - top)
+    bctx.clip()
+
+    bctx.beginPath()
+    basePath({ type: 'Sphere' })
+    bctx.fillStyle = COLOURS.sphere
+    bctx.fill()
+
+    bctx.beginPath()
+    basePath(geoGraticule10())
+    bctx.strokeStyle = COLOURS.grid
+    bctx.lineWidth = 0.6
+    bctx.stroke()
+
+    if (countries) {
+      for (const f of countries) {
+        bctx.beginPath()
+        basePath(f)
+        bctx.fillStyle =
+          f.info && BLOC_RGB[f.info.bloc]
+            ? rgba(
+                BLOC_RGB[f.info.bloc],
+                TIE_ALPHA[f.info.tie] ?? TIE_ALPHA.member,
+              )
+            : COLOURS.neutral
+        bctx.fill()
+      }
+
+      bctx.beginPath()
+      basePath(borders)
+      bctx.strokeStyle = COLOURS.border
+      bctx.lineWidth = 0.5
+      bctx.stroke()
+
+      bctx.save()
+      bctx.beginPath()
+      basePath(coast)
+      bctx.strokeStyle = COLOURS.coast
+      bctx.shadowColor = 'rgba(91, 143, 201, 0.6)'
+      bctx.shadowBlur = 5
+      bctx.lineWidth = 0.7
+      bctx.stroke()
+      bctx.restore()
+    }
+
+    bctx.beginPath()
+    basePath({ type: 'Sphere' })
+    bctx.strokeStyle = 'rgba(91, 143, 201, 0.25)'
+    bctx.lineWidth = 1
+    bctx.stroke()
+    bctx.restore()
+
+    // Crop edges
+    bctx.strokeStyle = 'rgba(91, 143, 201, 0.18)'
+    bctx.beginPath()
+    bctx.moveTo(0, top)
+    bctx.lineTo(w, top)
+    bctx.moveTo(0, bottom)
+    bctx.lineTo(w, bottom)
+    bctx.stroke()
+  }
 
   function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect()
-    const dpr = window.devicePixelRatio || 1
+    const rect = wrap.getBoundingClientRect()
+    const relative = w
+      ? {
+          k: view.k,
+          cx: (w / 2 - view.x) / view.k,
+          cy: (h / 2 - view.y) / view.k,
+        }
+      : null
+    dpr = window.devicePixelRatio || 1
     w = rect.width
     h = rect.height
-    canvas.width = Math.round(w * dpr)
-    canvas.height = Math.round(h * dpr)
+    for (const c of [canvas, base]) {
+      c.width = Math.round(w * dpr)
+      c.height = Math.round(h * dpr)
+    }
     canvas.style.width = `${w}px`
     canvas.style.height = `${h}px`
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+    ref.fitExtent(
+      [
+        [16, 16],
+        [w - 16, h - 16],
+      ],
+      cropOutline(),
+    )
+    refScale = ref.scale()
+    refTranslate = ref.translate()
+    const [[left, topY], [right, bottomY]] = geoPath(ref).bounds(cropOutline())
+    crop = { left, right, top: topY, bottom: bottomY }
+
+    if (countries) for (const f of countries) f.bounds = geoPath(ref).bounds(f)
+
+    // Keep roughly the same centre and zoom across a resize
+    if (relative) {
+      Object.assign(
+        view,
+        clampView({
+          k: relative.k,
+          x: w / 2 - relative.cx * relative.k,
+          y: h / 2 - relative.cy * relative.k,
+        }),
+      )
+    } else Object.assign(view, homeView())
+    target = null
+    drawBase()
   }
 
   window.addEventListener('resize', resize)
   resize()
 
-  const project = (lon, lat) => [
-    ((lon - VIEW.lonMin) / (VIEW.lonMax - VIEW.lonMin)) * w,
-    ((VIEW.latMax - lat) / (VIEW.latMax - VIEW.latMin)) * h,
-  ]
+  // The country data is a separate chunk, loaded after the first frame
+  import('world-atlas/countries-50m.json').then(({ default: topo }) => {
+    const object = topo.objects.countries
+    countries = feature(topo, object).features.filter((f) => f.id !== '010') // no Antarctica
+    for (const f of countries) {
+      f.info = index[f.id] ?? null
+      f.label = f.info?.name ?? f.properties.name
+      f.bounds = geoPath(ref).bounds(f)
+    }
+    borders = mesh(topo, object, (a, b) => a !== b)
+    coast = mesh(topo, object, (a, b) => a === b)
+    drawBase()
+  })
 
-  function drawGrid() {
-    ctx.lineWidth = 1
-    for (let lon = -120; lon <= 150; lon += 10) {
-      const [x] = project(lon, 0)
-      ctx.strokeStyle = lon % 30 === 0 ? COLOURS.gridMajor : COLOURS.grid
-      ctx.beginPath()
-      ctx.moveTo(x, 0)
-      ctx.lineTo(x, h)
-      ctx.stroke()
-    }
-    for (let lat = 10; lat <= 80; lat += 10) {
-      const [, y] = project(0, lat)
-      ctx.strokeStyle = lat % 30 === 0 ? COLOURS.gridMajor : COLOURS.grid
-      ctx.beginPath()
-      ctx.moveTo(0, y)
-      ctx.lineTo(w, y)
-      ctx.stroke()
-    }
+  // ---------- input ----------
+
+  const local = (e) => {
+    const r = canvas.getBoundingClientRect()
+    return [e.clientX - r.left, e.clientY - r.top]
   }
+
+  function userMoved() {
+    target = null
+    if (lastCardId) userMovedDuringCard = true
+  }
+
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault()
+      const [mx, my] = local(e)
+      userMoved()
+      zoomAt(mx, my, Math.exp(-e.deltaY * 0.0015))
+    },
+    { passive: false },
+  )
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return
+    dragging = { start: local(e), view: { ...view }, moved: false }
+    canvas.setPointerCapture(e.pointerId)
+  })
+
+  canvas.addEventListener('pointermove', (e) => {
+    pointer = local(e)
+    if (!dragging) return
+    const dx = pointer[0] - dragging.start[0]
+    const dy = pointer[1] - dragging.start[1]
+    if (!dragging.moved && Math.hypot(dx, dy) < 3) return
+    if (!dragging.moved) userMoved()
+    dragging.moved = true
+    canvas.classList.add('dragging')
+    setView({
+      k: dragging.view.k,
+      x: dragging.view.x + dx,
+      y: dragging.view.y + dy,
+    })
+  })
+
+  const endDrag = () => {
+    dragging = null
+    canvas.classList.remove('dragging')
+  }
+  canvas.addEventListener('pointerup', endDrag)
+  canvas.addEventListener('pointercancel', endDrag)
+  canvas.addEventListener('pointerleave', () => {
+    pointer = null
+  })
+
+  canvas.addEventListener('dblclick', () => {
+    userMoved()
+    target = homeView()
+  })
+
+  controls.addEventListener('click', (e) => {
+    const action = e.target.closest('[data-zoom]')?.dataset.zoom
+    if (!action) return
+    userMoved()
+    if (action === 'reset') target = homeView()
+    else zoomAt(w / 2, h / 2, action === 'in' ? 1.6 : 1 / 1.6, true)
+  })
+
+  // ---------- crisis focus ----------
+
+  function followCard(card) {
+    const id = card?.def.id ?? null
+    if (id === lastCardId) return
+    if (id && card.def.mapView) {
+      if (!lastCardId) viewBeforeCard = { ...view }
+      userMovedDuringCard = false
+      const [lon, lat] = card.def.mapView.center
+      target = focusView(lon, lat, card.def.mapView.zoom, true)
+    } else if (!id && viewBeforeCard) {
+      // Card closed: glide back to where the player was, unless they moved the map
+      if (!userMovedDuringCard) target = clampView(viewBeforeCard)
+      viewBeforeCard = null
+    }
+    lastCardId = id
+  }
+
+  // ---------- hover ----------
+
+  function findCountry([mx, my]) {
+    const rx = (mx - view.x) / view.k
+    const ry = (my - view.y) / view.k
+    if (ry < crop.top || ry > crop.bottom) return null
+    const lonLat = ref.invert([rx, ry])
+    if (!lonLat || !Number.isFinite(lonLat[0])) return null
+    return (
+      countries.find(
+        (f) =>
+          rx >= f.bounds[0][0] &&
+          rx <= f.bounds[1][0] &&
+          ry >= f.bounds[0][1] &&
+          ry <= f.bounds[1][1] &&
+          geoContains(f, lonLat),
+      ) ?? null
+    )
+  }
+
+  function updateHover() {
+    const key =
+      pointer && !dragging ? `${pointer}|${view.k}|${view.x}|${view.y}` : ''
+    if (key === lastHoverKey) return
+    lastHoverKey = key
+    hovered = key && countries ? findCountry(pointer) : null
+    if (!hovered) {
+      tooltip.classList.remove('show')
+      return
+    }
+    const info = hovered.info
+    const groups = info?.groups?.length
+      ? info.groups.join(' · ')
+      : 'Outside the three blocs'
+    const you = info?.tie === 'leader' && info.bloc === 'nato' ? ' (you)' : ''
+    tooltip.innerHTML = `<strong>${hovered.label}${you}</strong><span>${groups}</span>`
+    const flip = pointer[0] > w - 220
+    tooltip.style.left = flip ? 'auto' : `${pointer[0] + 14}px`
+    tooltip.style.right = flip ? `${w - pointer[0] + 14}px` : 'auto'
+    tooltip.style.top = `${pointer[1] + 14}px`
+    tooltip.classList.add('show')
+  }
+
+  // ---------- live layer ----------
+
+  const project = (lon, lat) => viewProjection([lon, lat])
 
   function drawCapital(c) {
     const [x, y] = project(c.lon, c.lat)
-    const r = c.minor ? 2.5 : 5
+    const r = c.minor ? 2.5 : 4.5
     ctx.save()
-    ctx.shadowColor = COLOURS[c.bloc]
+    ctx.shadowColor = rgba(BLOC_RGB[c.bloc], 1)
     ctx.shadowBlur = c.minor ? 6 : 14
-    ctx.fillStyle = COLOURS[c.bloc]
+    ctx.fillStyle = rgba(BLOC_RGB[c.bloc], 1)
     ctx.beginPath()
     ctx.arc(x, y, r, 0, Math.PI * 2)
     ctx.fill()
     ctx.restore()
+    if (c.minor && view.k < MINOR_LABEL_ZOOM) return
     ctx.fillStyle = c.minor ? COLOURS.quiet : COLOURS.label
-    ctx.font = `${c.minor ? 10 : 12}px ${MONO}`
+    ctx.font = `${c.minor ? 10 : 11.5}px ${MONO}`
     ctx.fillText(c.label.toUpperCase(), x + r + 5, y + 4)
   }
 
-  function drawRegion(id, region, active, t) {
+  function drawRegion(region, active, t) {
     const [x, y] = project(region.lon, region.lat)
     ctx.strokeStyle = active ? COLOURS[active] : COLOURS.quiet
     ctx.lineWidth = 1
@@ -107,7 +518,6 @@ export function createMap(canvas) {
     ctx.stroke()
     if (active) {
       const phase = (t / 1400) % 1
-      ctx.strokeStyle = COLOURS[active]
       ctx.globalAlpha = 1 - phase
       ctx.beginPath()
       ctx.arc(x, y, 8 + phase * 34, 0, Math.PI * 2)
@@ -115,17 +525,17 @@ export function createMap(canvas) {
       ctx.globalAlpha = 1
     }
     ctx.fillStyle = active ? COLOURS[active] : COLOURS.quiet
-    ctx.font = `10px ${MONO}`
-    ctx.fillText(region.label.toUpperCase(), x + 9, y - 8)
+    ctx.font = `9.5px ${MONO}`
+    ctx.fillText(region.label.toUpperCase(), x + region.dx, y + region.dy)
   }
 
   function drawSubContact(card, t) {
-    const [x, y] = project(REGIONS.baltic.lon - 1.2, REGIONS.baltic.lat - 0.8)
-    const spread = 6 + (100 - card.confidence) * 0.5
+    const [x, y] = project(REGIONS.baltic.lon - 1.2, REGIONS.baltic.lat)
+    const spread = (3 + (100 - card.confidence) * 0.12) * Math.sqrt(view.k)
     ctx.strokeStyle = COLOURS.crisis
     ctx.setLineDash([3, 4])
     ctx.beginPath()
-    ctx.ellipse(x, y, spread * 1.6, spread, 0, 0, Math.PI * 2)
+    ctx.ellipse(x, y, spread * 1.5, spread, 0, 0, Math.PI * 2)
     ctx.stroke()
     ctx.setLineDash([])
     if (Math.floor(t / 500) % 2 === 0) {
@@ -134,34 +544,31 @@ export function createMap(canvas) {
     }
   }
 
+  // Great-circle tracks: on a flat map they arc north over the Arctic
   function drawLaunchTracks(card, t) {
     const progress = 1 - card.remaining / card.def.deadlineMinutes
-    const [sx, sy] = project(REGIONS.barents.lon, REGIONS.barents.lat)
+    const from = [REGIONS.barents.lon, REGIONS.barents.lat]
     const targets = [
-      [-100, 47],
-      [-104, 44],
-      [-96, 45],
+      [-104, 47],
+      [-101, 42],
+      [-97, 45],
     ]
+    const steps = 64
+    const upto = Math.max(
+      1,
+      Math.floor(steps * Math.min(progress * 0.9 + 0.08, 1)),
+    )
     ctx.strokeStyle = COLOURS.critical
     ctx.lineWidth = 1.25
     ctx.setLineDash([5, 5])
     ctx.lineDashOffset = -t / 60
-    for (const [lon, lat] of targets) {
-      const [ex, ey] = project(lon, lat)
-      const cx = (sx + ex) / 2
-      const cy = Math.min(sy, ey) - h * 0.22
+    for (const end of targets) {
+      const along = geoInterpolate(from, end)
       ctx.beginPath()
-      const steps = 40
-      const upto = Math.max(
-        1,
-        Math.floor(steps * Math.min(progress * 0.9 + 0.08, 1)),
-      )
       for (let i = 0; i <= upto; i += 1) {
-        const k = i / steps
-        const x = (1 - k) ** 2 * sx + 2 * (1 - k) * k * cx + k ** 2 * ex
-        const y = (1 - k) ** 2 * sy + 2 * (1 - k) * k * cy + k ** 2 * ey
-        if (i === 0) ctx.moveTo(x, y)
-        else ctx.lineTo(x, y)
+        const [px, py] = viewProjection(along(i / steps))
+        if (i === 0) ctx.moveTo(px, py)
+        else ctx.lineTo(px, py)
       }
       ctx.stroke()
     }
@@ -169,24 +576,102 @@ export function createMap(canvas) {
     ctx.lineDashOffset = 0
   }
 
+  function drawLegend() {
+    const items = [
+      ['NATO', rgba(BLOC_RGB.nato, 0.5)],
+      ['Russia and allies', rgba(BLOC_RGB.russia, 0.5)],
+      ['China and allies', rgba(BLOC_RGB.china, 0.5)],
+      ['Partners (lighter shade)', rgba([200, 214, 230], 0.15)],
+    ]
+    ctx.font = `10px ${MONO}`
+    let y = h - 18 - items.length * 16
+    for (const [label, colour] of items) {
+      ctx.fillStyle = colour
+      ctx.fillRect(14, y - 8, 10, 10)
+      ctx.fillStyle = COLOURS.quiet
+      ctx.fillText(label.toUpperCase(), 30, y + 1)
+      y += 16
+    }
+    ctx.fillText('EQUAL EARTH PROJECTION · MAP DATA: NATURAL EARTH', 14, h - 12)
+  }
+
   function draw(state, t) {
-    ctx.fillStyle = '#060a10'
+    const dt = lastT ? t - lastT : 16
+    lastT = t
+
+    followCard(state?.card ?? null)
+
+    // Ease towards the target view (zoom eased in log space so it feels even)
+    if (target) {
+      const e = 1 - Math.exp(-dt / 140)
+      const k = Math.exp(
+        Math.log(view.k) + (Math.log(target.k) - Math.log(view.k)) * e,
+      )
+      const next = {
+        k,
+        x: view.x + (target.x - view.x) * e,
+        y: view.y + (target.y - view.y) * e,
+      }
+      const done =
+        Math.abs(target.k - k) < 0.002 &&
+        Math.abs(target.x - next.x) < 0.5 &&
+        Math.abs(target.y - next.y) < 0.5
+      setView(done ? target : next)
+      if (done) target = null
+    }
+
+    // Re-render the static layer sharp once the view has been still for a moment
+    const moved =
+      bitmapView &&
+      (bitmapView.k !== view.k ||
+        bitmapView.x !== view.x ||
+        bitmapView.y !== view.y)
+    if (moved && !target && !dragging && performance.now() - lastChange > 120)
+      drawBase()
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.fillStyle = COLOURS.ocean
     ctx.fillRect(0, 0, w, h)
-    drawGrid()
+    if (bitmapView) {
+      const s = view.k / bitmapView.k
+      ctx.drawImage(
+        base,
+        view.x - bitmapView.x * s,
+        view.y - bitmapView.y * s,
+        w * s,
+        h * s,
+      )
+    }
+
+    applyView(viewProjection, view)
+    const top = crop.top * view.k + view.y
+    const bottom = crop.bottom * view.k + view.y
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(0, top, w, bottom - top)
+    ctx.clip()
+
+    updateHover()
+    if (hovered) {
+      ctx.beginPath()
+      livePath(hovered)
+      ctx.strokeStyle = COLOURS.hover
+      ctx.lineWidth = 1
+      ctx.stroke()
+    }
 
     const card = state?.card
     for (const [id, region] of Object.entries(REGIONS)) {
       const active = card && card.def.region === id ? card.def.band : null
-      drawRegion(id, region, active, t)
+      drawRegion(region, active, t)
     }
     for (const c of CAPITALS) drawCapital(c)
 
     if (card?.def.mapOverlay === 'submarine-contact') drawSubContact(card, t)
     if (card?.def.mapOverlay === 'launch-tracks') drawLaunchTracks(card, t)
+    ctx.restore()
 
-    ctx.fillStyle = COLOURS.quiet
-    ctx.font = `10px ${MONO}`
-    ctx.fillText('SCHEMATIC DISPLAY · PROTOTYPE', 12, h - 12)
+    drawLegend()
   }
 
   return { draw, resize }

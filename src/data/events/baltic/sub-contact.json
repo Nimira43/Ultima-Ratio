@@ -11,6 +11,10 @@
   "confidence": 60,
   "truthChance": 0.65,
   "mapOverlay": "submarine-contact",
+  "mapView": {
+    "center": [19, 58],
+    "zoom": 5
+  },
   "infoActions": [
     {
       "id": "patrol",
@@ -39,7 +43,9 @@
       "type": "statement",
       "outcome": {
         "text": "Moscow: \"No Russian vessel is operating in Swedish waters. We regard these accusations as a provocation.\"",
-        "effects": { "tension": -3 }
+        "effects": {
+          "tension": -3
+        }
       }
     }
   ],
@@ -49,11 +55,17 @@
       "label": "Track and shadow",
       "advice": "Secretary of State: \"Keep it quiet and keep watching.\"",
       "ifTrue": {
-        "effects": { "tension": 2, "cohesion": 2 },
+        "effects": {
+          "tension": 2,
+          "cohesion": 2
+        },
         "text": "The contact slips away into the open Baltic after six hours. Stockholm is uneasy, but grateful for the support."
       },
       "ifFalse": {
-        "effects": { "tension": 2, "cohesion": 2 },
+        "effects": {
+          "tension": 2,
+          "cohesion": 2
+        },
         "text": "Contact lost. Analysts now think it was a false return. Stockholm thanks you for taking it seriously."
       }
     },
@@ -66,13 +78,19 @@
           "tension": 14,
           "support": 4,
           "rung": 4,
-          "rivals": { "russia": 4 }
+          "rivals": {
+            "russia": 4
+          }
         },
         "setFlags": ["baltic_standoff"],
         "text": "Swedish corvettes drop warning charges and a Russian submarine surfaces. Moscow calls it \"piracy\" and moves bombers to forward airfields."
       },
       "ifFalse": {
-        "effects": { "tension": 3, "cohesion": -4, "support": -3 },
+        "effects": {
+          "tension": 3,
+          "cohesion": -4,
+          "support": -3
+        },
         "text": "Warning charges are dropped and nothing surfaces. The press wants to know what the Navy was chasing."
       }
     },
@@ -81,11 +99,17 @@
       "label": "Log it and take no action",
       "advice": "Chief of Staff: \"Not our waters. Not our fight.\"",
       "ifTrue": {
-        "effects": { "cohesion": -10, "tension": 4 },
+        "effects": {
+          "cohesion": -10,
+          "tension": 4
+        },
         "text": "Days later, Swedish divers find fresh damage to a second cable. Stockholm asks openly whether NATO guarantees mean anything."
       },
       "ifFalse": {
-        "effects": { "cohesion": -10, "tension": -2 },
+        "effects": {
+          "cohesion": -10,
+          "tension": -2
+        },
         "text": "The contact is never seen again. Sweden is quietly furious that you would not even look."
       }
     }
@@ -98,15 +122,26 @@
       {
         "event": "launch_warning",
         "afterHours": 6,
-        "chance": { "scaleTension": [30, 60], "min": 0.15, "max": 0.9 }
+        "chance": {
+          "scaleTension": [30, 60],
+          "min": 0.15,
+          "max": 0.9
+        }
       }
     ],
     "otherwise": {
       "feed": "quiet-baltic",
       "endAfterHours": 18,
       "endings": [
-        { "when": { "tension": [null, 35] }, "ending": "uneasy_calm" },
-        { "ending": "cold_peace_baltic" }
+        {
+          "when": {
+            "tension": [null, 35]
+          },
+          "ending": "uneasy_calm"
+        },
+        {
+          "ending": "cold_peace_baltic"
+        }
       ]
     }
   }
