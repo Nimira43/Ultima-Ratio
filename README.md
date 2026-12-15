@@ -1,7 +1,5 @@
 # Ultima Ratio — prototype
 
-## by Nick Rabone
-
 A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
 
 ## Run it
@@ -29,6 +27,7 @@ src/
     conditions.js  "when" conditions and chances
     effects.js     applies effects and outcomes to the state
     director.js    scenario start, follow-ups, scheduled endings
+    sim.js         the hourly simulation and your posture actions
   data/
     events/        one JSON file per crisis, grouped by region
       baltic/sub-contact.json
@@ -40,6 +39,7 @@ src/
     powers.json    NATO, Russia, China starting values
     allies.json    every ally: ISO code, bloc, member or partner, groups
     rungs.json     the escalation ladder
+    reactions.json feed texts for allies, rivals, posture and the home front
 ```
 
 ## Adding an event
@@ -98,7 +98,7 @@ src/
 ```
 
 - **Outcomes:** use `outcome` when the result is the same either way, or `ifTrue` and `ifFalse` when it depends on whether the report was real.
-- **Effects:** `tension`, `support`, `cohesion` and `economy` are changes, clamped to 0–100. `rung` and `rivals` raise a rung to at least the value given.
+- **Effects:** `tension`, `support` and `economy` are changes, clamped to 0–100. `cohesion` changes every ally's trust; `allies` (`{ "sweden": 8 }`) and `alliesByStance` (`{ "cautious": -4 }`) target some of them. `rung` and `rivals` raise a rung to at least the value given.
 - **Endings:** an outcome with `"ending": "<id>"` ends the game, using the text in `endings.json`.
 - **Chances:** a number, a list of `{ "when", "chance" }` where the first match wins, or `{ "scaleTension": [from, to], "min", "max" }`.
 - **Conditions:** `{ "tension": [min, max], "flags": [...], "notFlags": [...] }`. The minimum is inclusive, the maximum exclusive, and `null` leaves a range open-ended.
@@ -113,6 +113,28 @@ src/
 - **Zoom to crisis:** an event's `mapView` (`{ "center": [lon, lat], "zoom": 1–10 }`) makes the map glide there when the card opens, framed beside the docked card. When the card closes, the map glides back, unless you moved it yourself in the meantime.
 - The static layer is rendered once per view and stretched while the view is moving, then redrawn sharp when it settles.
 
-## Next (milestone 3)
+## The simulation
 
-The simulation layer: tension, escalation ladder, economy, public mood and alliance cohesion as real systems, with allies reacting to your decisions.
+Runs once per game hour (`src/engine/sim.js`):
+
+| System         | What drives it                                                                                                                                                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tension        | Relaxes slowly (about 9% of the gap a day) towards a baseline set by your rung and the rivals' rungs                                                                                                                                              |
+| Economy        | Drained by your posture from rung 5 up; recovers slowly at rung 4 or below. Below 20 ends the game                                                                                                                                                |
+| Public support | Drifts towards a target lowered by economic damage and by tension above 55. Below 20 for three days ends the game                                                                                                                                 |
+| Allies         | Each ally has its own trust, stance (`firm`, `cautious`, `independent`) and weight. Trust drifts back towards its starting value; members speak up in the feed as they become strained (<45) or breaking (<25), and again when they recover (55+) |
+| Cohesion       | The weighted average trust of your member allies                                                                                                                                                                                                  |
+| Rivals         | Each power's `doctrine` in `powers.json` sets when it escalates (you are above it and tension is high, or tension is extreme) and when it steps back                                                                                              |
+
+**Your posture** (Situation panel):
+
+- **Raise:** one rung at a time, with 6 hours between moves, up to rung 7. Nuclear rungs come only through crisis decisions. Rungs 5, 6 and 7 need alliance cohesion of 55%, 62% and 70%; if allies refuse, they are named in the feed. Raising lifts tension; firm allies approve while cautious and independent allies object, more strongly the higher you go.
+- **Stand down:** takes 12 hours. It lowers tension, costs support (more if rivals are above you), and annoys firm allies while reassuring the others.
+
+Background tension slows the clock only to Rising, or to Crisis above 85, so a tense stand-off between crises doesn't crawl. Crisis cards still set Crisis and Critical speeds.
+
+On the map, allies you lead fade as their trust in you falls, and their tooltip shows trust and mood.
+
+## Next (milestone 4)
+
+The real event director: events chosen by `conditions` and `weight` from a growing pool, so games run on after the first crisis, plus more events across the Baltic, Arctic and Taiwan Strait.

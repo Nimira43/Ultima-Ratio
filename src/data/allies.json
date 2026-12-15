@@ -7,7 +7,8 @@
     "tie": "member",
     "groups": ["NATO"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "belgium",
@@ -17,7 +18,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "bulgaria",
@@ -27,7 +29,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "canada",
@@ -37,7 +40,8 @@
     "tie": "member",
     "groups": ["NATO", "G7"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 2
   },
   {
     "id": "croatia",
@@ -47,7 +51,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "czechia",
@@ -57,7 +62,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "denmark",
@@ -67,7 +73,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "firm",
-    "trust": 75
+    "trust": 75,
+    "weight": 1
   },
   {
     "id": "estonia",
@@ -77,7 +84,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "firm",
-    "trust": 80
+    "trust": 80,
+    "weight": 1
   },
   {
     "id": "finland",
@@ -87,7 +95,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "firm",
-    "trust": 75
+    "trust": 75,
+    "weight": 1
   },
   {
     "id": "france",
@@ -97,7 +106,8 @@
     "tie": "member",
     "groups": ["NATO", "EU", "G7"],
     "stance": "independent",
-    "trust": 70
+    "trust": 70,
+    "weight": 3
   },
   {
     "id": "germany",
@@ -107,7 +117,8 @@
     "tie": "member",
     "groups": ["NATO", "EU", "G7"],
     "stance": "cautious",
-    "trust": 75
+    "trust": 75,
+    "weight": 3
   },
   {
     "id": "greece",
@@ -117,7 +128,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "hungary",
@@ -127,7 +139,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "independent",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "iceland",
@@ -137,7 +150,8 @@
     "tie": "member",
     "groups": ["NATO"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "italy",
@@ -147,7 +161,8 @@
     "tie": "member",
     "groups": ["NATO", "EU", "G7"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 2
   },
   {
     "id": "latvia",
@@ -157,7 +172,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "firm",
-    "trust": 80
+    "trust": 80,
+    "weight": 1
   },
   {
     "id": "lithuania",
@@ -167,7 +183,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "firm",
-    "trust": 80
+    "trust": 80,
+    "weight": 1
   },
   {
     "id": "luxembourg",
@@ -177,7 +194,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "montenegro",
@@ -187,7 +205,8 @@
     "tie": "member",
     "groups": ["NATO"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "netherlands",
@@ -197,7 +216,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "north_macedonia",
@@ -207,7 +227,8 @@
     "tie": "member",
     "groups": ["NATO"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "norway",
@@ -217,7 +238,8 @@
     "tie": "member",
     "groups": ["NATO"],
     "stance": "cautious",
-    "trust": 75
+    "trust": 75,
+    "weight": 1
   },
   {
     "id": "poland",
@@ -227,7 +249,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "firm",
-    "trust": 80
+    "trust": 80,
+    "weight": 2
   },
   {
     "id": "portugal",
@@ -237,7 +260,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "romania",
@@ -247,7 +271,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "slovakia",
@@ -257,7 +282,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "slovenia",
@@ -267,7 +293,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "spain",
@@ -277,7 +304,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 2
   },
   {
     "id": "sweden",
@@ -287,7 +315,8 @@
     "tie": "member",
     "groups": ["NATO", "EU"],
     "stance": "firm",
-    "trust": 75
+    "trust": 75,
+    "weight": 1
   },
   {
     "id": "turkey",
@@ -297,7 +326,8 @@
     "tie": "member",
     "groups": ["NATO"],
     "stance": "independent",
-    "trust": 55
+    "trust": 55,
+    "weight": 2
   },
   {
     "id": "uk",
@@ -307,7 +337,8 @@
     "tie": "member",
     "groups": ["NATO", "G7"],
     "stance": "firm",
-    "trust": 85
+    "trust": 85,
+    "weight": 3
   },
   {
     "id": "greenland",
@@ -317,7 +348,8 @@
     "tie": "member",
     "groups": ["NATO (via Denmark)"],
     "stance": "cautious",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "ukraine",
@@ -327,7 +359,8 @@
     "tie": "partner",
     "groups": ["NATO partner", "EU candidate"],
     "stance": "firm",
-    "trust": 70
+    "trust": 70,
+    "weight": 1
   },
   {
     "id": "japan",
@@ -337,7 +370,8 @@
     "tie": "partner",
     "groups": ["US treaty ally", "G7"],
     "stance": "cautious",
-    "trust": 75
+    "trust": 75,
+    "weight": 1
   },
   {
     "id": "south_korea",
@@ -347,7 +381,8 @@
     "tie": "partner",
     "groups": ["US treaty ally"],
     "stance": "cautious",
-    "trust": 75
+    "trust": 75,
+    "weight": 1
   },
   {
     "id": "australia",
@@ -357,7 +392,8 @@
     "tie": "partner",
     "groups": ["US treaty ally"],
     "stance": "firm",
-    "trust": 80
+    "trust": 80,
+    "weight": 1
   },
   {
     "id": "belarus",
@@ -367,7 +403,8 @@
     "tie": "member",
     "groups": ["CSTO", "SCO", "Union State"],
     "stance": "firm",
-    "trust": 80
+    "trust": 80,
+    "weight": 1
   },
   {
     "id": "kazakhstan",
@@ -377,7 +414,8 @@
     "tie": "member",
     "groups": ["CSTO", "SCO"],
     "stance": "cautious",
-    "trust": 55
+    "trust": 55,
+    "weight": 1
   },
   {
     "id": "kyrgyzstan",
@@ -387,7 +425,8 @@
     "tie": "member",
     "groups": ["CSTO", "SCO"],
     "stance": "cautious",
-    "trust": 60
+    "trust": 60,
+    "weight": 1
   },
   {
     "id": "tajikistan",
@@ -397,7 +436,8 @@
     "tie": "member",
     "groups": ["CSTO", "SCO"],
     "stance": "cautious",
-    "trust": 60
+    "trust": 60,
+    "weight": 1
   },
   {
     "id": "armenia",
@@ -407,7 +447,8 @@
     "tie": "member",
     "groups": ["CSTO (participation frozen)"],
     "stance": "independent",
-    "trust": 40
+    "trust": 40,
+    "weight": 1
   },
   {
     "id": "north_korea",
@@ -417,7 +458,8 @@
     "tie": "member",
     "groups": ["Treaty ally of China", "Treaty ally of Russia"],
     "stance": "firm",
-    "trust": 50
+    "trust": 50,
+    "weight": 1
   },
   {
     "id": "pakistan",
@@ -427,7 +469,8 @@
     "tie": "partner",
     "groups": ["SCO"],
     "stance": "cautious",
-    "trust": 65
+    "trust": 65,
+    "weight": 1
   },
   {
     "id": "india",
@@ -437,6 +480,7 @@
     "tie": "member",
     "groups": ["SCO", "BRICS", "Quad"],
     "stance": "independent",
-    "trust": 50
+    "trust": 50,
+    "weight": 1
   }
 ]

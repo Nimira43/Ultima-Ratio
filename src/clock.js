@@ -13,7 +13,17 @@ export const BAND_ORDER = ['calm', 'rising', 'crisis', 'critical']
 // Players may only slow the clock down within a band, never speed it up
 export const SPEEDS = [1, 0.5, 0.25]
 
+// Background tension alone slows the clock to Rising, or to Crisis at the very top.
+// Crisis and Critical speeds otherwise come from open crisis cards, so a tense
+// stand-off between crises does not crawl.
 export function bandFromTension(tension) {
+  if (tension >= 85) return 'crisis'
+  if (tension >= 30) return 'rising'
+  return 'calm'
+}
+
+// Colour level for the tension gauge
+export function tensionLevel(tension) {
   if (tension >= 80) return 'critical'
   if (tension >= 55) return 'crisis'
   if (tension >= 30) return 'rising'

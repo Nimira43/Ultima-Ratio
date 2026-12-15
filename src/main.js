@@ -9,6 +9,7 @@ import {
   BANDS,
   BAND_ORDER,
   bandFromTension,
+  tensionLevel,
   slowerBand,
   createClock,
   advanceClock,
@@ -21,6 +22,16 @@ import { validate } from './engine/validate.js'
 import { resolveChance } from './engine/conditions.js'
 import { applyEffects, applyOutcome, outcomeFor } from './engine/effects.js'
 import { startScenario, afterCard, scheduledEnding } from './engine/director.js'
+import {
+  POSTURE,
+  initSim,
+  stepHour,
+  reviewAllies,
+  raisePosture,
+  standDown,
+  raiseStatus,
+  standDownStatus,
+} from './engine/sim.js'
 import { createMap } from './map.js'
 import { sound } from './audio.js'
 
@@ -48,7 +59,6 @@ const el = {
 const map = createMap(el.canvas, DATA)
 let state = null
 let last = performance.now()
-let lastStatusHtml = ''
 let bannerTimer = 0
 let toastTimer = 0
 
@@ -96,7 +106,9 @@ function newState(ironClock) {
     decisions: [],
     endAt: null,
     endingChoices: null,
+    simCarry: 0,
   }
+  initSim(s, DATA)
   startScenario(s, scenario, DATA)
   return s
 }
@@ -120,7 +132,11 @@ function update(realMs) {
     const item = state.timed.shift()
     applyEffects(state, item.effects)
     pushFeed({ text: item.text, src: item.src, conf: item.conf })
+    reviewAllies(state, DATA, logSim)
   }
+
+  // The simulation runs once per game hour
+  if (runSim(dt)) return
 
   // Scheduled crisis cards
   if (!state.card) {
@@ -142,6 +158,25 @@ function update(realMs) {
   if (state.phase === 'playing' && now - state.estimateAt >= 360)
     refreshEstimate()
   updateBand()
+}
+
+// Advances the hourly simulation; returns true if it ended the game
+function runSim(minutes) {
+  state.simCarry += minutes
+  while (state.simCarry >= 60) {
+    state.simCarry -= 60
+    const ending = stepHour(state, DATA, logSim)
+    if (ending) {
+      finish(DATA.endings[ending])
+      return true
+    }
+  }
+  return false
+}
+
+// Simulation messages go to the feed
+function logSim(entry) {
+  pushFeed({ kind: entry.kind, text: entry.text })
 }
 
 function updateBand() {
@@ -192,6 +227,7 @@ function runInfoAction(card, action) {
   }
   const outcome = outcomeFor(action, card.truth)
   applyOutcome(state, outcome)
+  reviewAllies(state, DATA, logSim)
   return outcome.text
 }
 
@@ -203,6 +239,7 @@ function infoAction(id) {
   // Information costs time: the deadline shrinks and the world moves on
   card.remaining -= action.cost
   state.clock.minutes += action.cost
+  state.simCarry += action.cost
   card.intel.push({ label: action.label, text: runInfoAction(card, action) })
   sound.click()
   renderCardIntel()
@@ -215,6 +252,7 @@ function resolveCard(optionId, timedOut) {
   const option = card.def.options.find((o) => o.id === optionId)
   const outcome = outcomeFor(option, card.truth)
   applyOutcome(state, outcome)
+  reviewAllies(state, DATA, logSim)
   state.decisions.push({
     when: gameDate(state.clock),
     title: card.def.title,
@@ -405,7 +443,7 @@ function renderTopbar() {
   el.band.textContent = BANDS[clock.band].label
   el.band.className = `band band-${clock.band}`
   el.gaugeFill.style.width = `${state.estimate}%`
-  el.gaugeFill.className = `gauge-fill band-${bandFromTension(state.estimate)}`
+  el.gaugeFill.className = `gauge-fill band-${tensionLevel(state.estimate)}`
   el.gaugeText.textContent = `~${state.estimate}`
 
   if (clock.ironClock) {
@@ -422,25 +460,143 @@ function renderTopbar() {
   el.pauseOverlay.hidden = !clock.paused
 }
 
+const RUNG_BAND = (n) => (n >= 8 ? 'critical' : n >= 5 ? 'crisis' : 'calm')
+
+function ladder(rung, small = false) {
+  const cells = DATA.rungs
+    .map(
+      (_, i) => `<i class="${i < rung ? `on ${RUNG_BAND(i + 1)}` : ''}"></i>`,
+    )
+    .join('')
+  return `<div class="ladder${small ? ' small' : ''}">${cells}</div>`
+}
+
+// The panel is built once per game; each frame only updates what changed, so
+// the posture buttons are never replaced under the player's pointer
+function buildStatus() {
+  el.status.innerHTML = `
+    <section class="st">
+      <h3>Your posture</h3>
+      <div data-st="ladder"></div>
+      <div class="st-value"><span data-st="rung"></span> <small data-st="rungNum"></small></div>
+      <div class="posture-actions">
+        <button data-posture="raise" title="Tension rises. Firm allies approve; cautious and independent allies object, more so the higher you go. Rung 5 and above needs allied consent.">▲ Raise</button>
+        <button data-posture="down" title="Takes ${POSTURE.standDownHours} hours. Tension falls. Looks weak at home if rivals stay higher; firm allies object.">▼ Stand down</button>
+      </div>
+      <p class="st-note" data-st="note"></p>
+    </section>
+    <section class="st">
+      <h3>Rivals (assessed)</h3>
+      <div data-st="rivals"></div>
+    </section>
+    <section class="st">
+      <h3>Home front</h3>
+      <div class="metric"><span>Public support</span><b data-st="support"></b></div>
+      <div class="meter" data-st="supportMeter"><span></span></div>
+      <div class="metric"><span>Economy</span><b data-st="economy"></b></div>
+      <div class="meter" data-st="economyMeter"><span></span></div>
+    </section>
+    <section class="st">
+      <h3>Alliance</h3>
+      <div class="metric"><span>Cohesion</span><b data-st="cohesion"></b></div>
+      <div class="meter" data-st="cohesionMeter"><span></span></div>
+      <div data-st="strained"></div>
+    </section>
+    <section class="st record">
+      <div class="metric"><span>Decisions</span><b data-st="decisions"></b></div>
+      <div class="metric"><span>Pauses</span><b data-st="pauses"></b></div>
+    </section>`
+  statusParts = Object.fromEntries(
+    [...el.status.querySelectorAll('[data-st]')].map((node) => [
+      node.dataset.st,
+      node,
+    ]),
+  )
+  statusParts.raise = el.status.querySelector('[data-posture="raise"]')
+  statusParts.down = el.status.querySelector('[data-posture="down"]')
+}
+
+let statusParts = null
+const statusCache = new Map()
+
+function setPart(key, value, prop = 'innerHTML') {
+  const cacheKey = `${key}.${prop}`
+  if (statusCache.get(cacheKey) === value) return
+  statusCache.set(cacheKey, value)
+  if (prop === 'width') statusParts[key].firstElementChild.style.width = value
+  else if (prop === 'disabled') statusParts[key].disabled = value
+  else if (prop === 'low') statusParts[key].classList.toggle('low', value)
+  else statusParts[key][prop] = value
+}
+
+function setMeter(key, value, warnBelow) {
+  const v = Math.round(value)
+  setPart(key, `${v}%`, 'width')
+  setPart(key, v < warnBelow, 'low')
+}
+
 function renderStatus() {
   const { clock } = state
-  const rows = [
-    ['Your posture', DATA.rungs[state.rung - 1]],
-    ['Public support', `${Math.round(state.support)}%`],
-    ['Alliance cohesion', `${Math.round(state.cohesion)}%`],
-    ['Economy', `${state.economy}`],
-    ...Object.entries(state.rivals).map(([id, rung]) => [
-      `${DATA.powers[id].name} (assessed)`,
-      DATA.rungs[rung - 1],
-    ]),
-    ['Decisions taken', `${state.decisions.length}`],
-    ['Pauses', clock.ironClock ? 'Iron Clock' : `${clock.pauseCount}`],
-  ]
-  const html = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')
-  if (html !== lastStatusHtml) {
-    el.status.innerHTML = html
-    lastStatusHtml = html
-  }
+  const raise = raiseStatus(state)
+  const down = standDownStatus(state)
+  const nextNeed = POSTURE.consensus[state.rung + 1]
+  const strained = Object.values(state.allies)
+    .filter((a) => a.tie === 'member' && a.mood !== 'steady')
+    .sort((a, b) => a.trust - b.trust)
+    .slice(0, 4)
+
+  setPart('ladder', ladder(state.rung))
+  setPart('rung', DATA.rungs[state.rung - 1], 'textContent')
+  setPart('rungNum', `${state.rung}/10`, 'textContent')
+  setPart('raise', !raise.ok || state.phase !== 'playing', 'disabled')
+  setPart('down', !down.ok || state.phase !== 'playing', 'disabled')
+  setPart(
+    'note',
+    down.pending
+      ? down.reason
+      : !raise.ok
+        ? raise.reason
+        : nextNeed
+          ? `Raising needs ${nextNeed}% cohesion`
+          : '',
+    'textContent',
+  )
+  setPart(
+    'rivals',
+    Object.entries(state.rivals)
+      .map(
+        ([id, rung]) => `
+        <div class="rival">
+          <div class="rival-head"><span>${DATA.powers[id].name}</span><small>${rung}/10</small></div>
+          ${ladder(rung, true)}
+          <div class="rival-rung">${DATA.rungs[rung - 1]}</div>
+        </div>`,
+      )
+      .join(''),
+  )
+  setPart('support', `${Math.round(state.support)}%`, 'textContent')
+  setMeter('supportMeter', state.support, 30)
+  setPart('economy', `${Math.round(state.economy)}`, 'textContent')
+  setMeter('economyMeter', state.economy, 50)
+  setPart('cohesion', `${Math.round(state.cohesion)}%`, 'textContent')
+  setMeter('cohesionMeter', state.cohesion, 50)
+  setPart(
+    'strained',
+    strained.length
+      ? `<ul class="strained">${strained
+          .map(
+            (a) =>
+              `<li class="${a.mood}"><span>${a.name}</span><small>${a.mood} · ${Math.round(a.trust)}</small></li>`,
+          )
+          .join('')}</ul>`
+      : '<p class="st-note">All allies steady</p>',
+  )
+  setPart('decisions', `${state.decisions.length}`, 'textContent')
+  setPart(
+    'pauses',
+    clock.ironClock ? 'Iron Clock' : `${clock.pauseCount}`,
+    'textContent',
+  )
 }
 
 function frame(now) {
@@ -452,6 +608,7 @@ function frame(now) {
     renderStatus()
     renderCardTimer()
   }
+  if (state) map.setAllies(state.allies)
   map.draw(state, now)
   requestAnimationFrame(frame)
 }
@@ -491,7 +648,8 @@ function showIntro() {
 
 function start(ironClock) {
   state = newState(ironClock)
-  lastStatusHtml = ''
+  statusCache.clear()
+  buildStatus()
   el.screen.hidden = true
   el.screen.innerHTML = ''
   refreshEstimate()
@@ -529,6 +687,9 @@ function finish(ending) {
         <dt>Time in office</dt><dd>${fmtGameSpan(clock.minutes)}</dd>
         <dt>Peak tension</dt><dd>${Math.round(state.peakTension)} / 100</dd>
         <dt>Your posture at the end</dt><dd>${DATA.rungs[state.rung - 1]}</dd>
+        <dt>Public support</dt><dd>${Math.round(state.support)}%</dd>
+        <dt>Economy</dt><dd>${Math.round(state.economy)}</dd>
+        <dt>Alliance cohesion</dt><dd>${Math.round(state.cohesion)}%</dd>
       </dl>
       <h3>Key decisions</h3>
       <ol class="decisions">
@@ -552,6 +713,14 @@ el.pause.addEventListener('click', onPause)
 el.speeds.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-speed]')
   if (btn) setSpeed(Number(btn.dataset.speed))
+})
+el.status.addEventListener('click', (e) => {
+  const action = e.target.closest('[data-posture]')?.dataset.posture
+  if (!action || !state || state.phase !== 'playing') return
+  if (action === 'raise') raisePosture(state, DATA, logSim)
+  else standDown(state, DATA, logSim)
+  refreshEstimate()
+  updateBand()
 })
 el.cardLayer.addEventListener('click', (e) => {
   const info = e.target.closest('[data-info]')

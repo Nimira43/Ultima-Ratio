@@ -5,7 +5,19 @@
     "country": "United States",
     "iso": "840",
     "groups": ["NATO", "G7"],
-    "start": { "support": 52, "cohesion": 70, "economy": 100, "rung": 1 }
+    "start": {
+      "support": 52,
+      "economy": 100,
+      "rung": 1
+    },
+    "doctrine": {
+      "escalateAbove": 60,
+      "deescalateBelow": 35,
+      "escalateChance": 0.03,
+      "deescalateChance": 0.02,
+      "panicAbove": 85,
+      "maxAiRung": 7
+    }
   },
   "russia": {
     "name": "Russia",
@@ -13,7 +25,19 @@
     "country": "Russia",
     "iso": "643",
     "groups": ["CSTO", "SCO", "BRICS", "Union State"],
-    "start": { "support": 60, "cohesion": 60, "economy": 100, "rung": 1 }
+    "start": {
+      "support": 60,
+      "economy": 100,
+      "rung": 1
+    },
+    "doctrine": {
+      "escalateAbove": 45,
+      "deescalateBelow": 30,
+      "escalateChance": 0.06,
+      "deescalateChance": 0.015,
+      "panicAbove": 75,
+      "maxAiRung": 7
+    }
   },
   "china": {
     "name": "China",
@@ -21,6 +45,18 @@
     "country": "China",
     "iso": "156",
     "groups": ["SCO", "BRICS"],
-    "start": { "support": 65, "cohesion": 55, "economy": 100, "rung": 1 }
+    "start": {
+      "support": 65,
+      "economy": 100,
+      "rung": 1
+    },
+    "doctrine": {
+      "escalateAbove": 70,
+      "deescalateBelow": 45,
+      "escalateChance": 0.02,
+      "deescalateChance": 0.04,
+      "panicAbove": 88,
+      "maxAiRung": 6
+    }
   }
 }

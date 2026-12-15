@@ -234,24 +234,171 @@ h2 {
   font-style: italic;
 }
 
-#status-list {
-  margin: 0;
-  display: grid;
-  gap: 4px 0;
+/* ---------- situation panel ---------- */
+
+.st {
+  padding: 2px 0 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #101a26;
 }
 
-#status-list dt {
+.st h3 {
+  margin: 0 0 8px;
   font-family: var(--mono);
   font-size: 10.5px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--faint);
+}
+
+.st-value {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.st-value small,
+.rival-head small {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.st-note {
+  margin: 6px 0 0;
+  min-height: 15px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--quiet);
+}
+
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+
+.ladder i {
+  height: 10px;
+  border-radius: 2px;
+  background: #121c29;
+}
+
+.ladder.small i {
+  height: 5px;
+}
+
+.ladder i.on.calm {
+  background: var(--calm);
+}
+.ladder i.on.crisis {
+  background: var(--crisis);
+}
+.ladder i.on.critical {
+  background: var(--critical);
+}
+
+.posture-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
   margin-top: 10px;
 }
 
-#status-list dd {
-  margin: 0;
-  font-size: 14px;
+.posture-actions button {
+  padding: 7px 6px;
+  background: #0e1724;
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.posture-actions button:hover:not(:disabled) {
+  border-color: var(--quiet);
+}
+
+.posture-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rival + .rival {
+  margin-top: 10px;
+}
+
+.rival-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.rival-rung {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.metric span {
+  color: var(--quiet);
+}
+
+.metric b {
+  font-weight: 600;
+}
+
+.meter {
+  height: 5px;
+  margin-top: 4px;
+  background: #121c29;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--calm);
+  transition: width 0.4s ease;
+}
+
+.meter.low span {
+  background: var(--crisis);
+}
+
+.strained {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.strained li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 12.5px;
+}
+
+.strained small {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--crisis);
+}
+
+.strained li.breaking small {
+  color: var(--critical);
+}
+
+.record {
+  border-bottom: 0;
 }
 
 /* ---------- map and overlays ---------- */
@@ -784,4 +931,29 @@ h2 {
 .map-controls button:hover {
   color: var(--ink);
   border-color: var(--quiet);
+}
+
+/* ---------- simulation feed entries ---------- */
+
+.feed-item.posture {
+  border-left-color: var(--calm);
+}
+.feed-item.rival {
+  border-left-color: #c98b5b;
+}
+.feed-item.ally.warn {
+  border-left-color: #a8946a;
+}
+.feed-item.ally.good {
+  border-left-color: var(--rising);
+}
+
+.map-tooltip .trust {
+  color: var(--ink);
+}
+.map-tooltip .trust.strained {
+  color: var(--crisis);
+}
+.map-tooltip .trust.breaking {
+  color: var(--critical);
 }

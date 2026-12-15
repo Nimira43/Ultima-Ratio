@@ -82,10 +82,12 @@ function buildIndex(data) {
   for (const a of data.allies) {
     if (a.iso)
       index[a.iso] = {
+        id: a.id,
         name: a.name,
         bloc: a.bloc,
         tie: a.tie,
         groups: a.groups,
+        stance: a.stance,
       }
   }
   return index
@@ -119,6 +121,19 @@ export function createMap(canvas, data) {
   wrap.appendChild(controls)
 
   const index = buildIndex(data)
+  const byAllyId = Object.fromEntries(
+    Object.values(index)
+      .filter((info) => info.id)
+      .map((info) => [info.id, info]),
+  )
+  let allyKey = ''
+
+  // Allies you lead fade as their trust in you falls
+  function fillAlpha(info) {
+    const alpha = TIE_ALPHA[info.tie] ?? TIE_ALPHA.member
+    if (info.trust == null) return alpha
+    return alpha * (0.3 + 0.7 * (info.trust / 100))
+  }
   const ref = geoEqualEarth().rotate(ROTATE).precision(0.3)
   const viewProjection = geoEqualEarth().rotate(ROTATE).precision(0.3)
   const basePath = geoPath(viewProjection, bctx)
@@ -248,10 +263,7 @@ export function createMap(canvas, data) {
         basePath(f)
         bctx.fillStyle =
           f.info && BLOC_RGB[f.info.bloc]
-            ? rgba(
-                BLOC_RGB[f.info.bloc],
-                TIE_ALPHA[f.info.tie] ?? TIE_ALPHA.member,
-              )
+            ? rgba(BLOC_RGB[f.info.bloc], fillAlpha(f.info))
             : COLOURS.neutral
         bctx.fill()
       }
@@ -476,7 +488,11 @@ export function createMap(canvas, data) {
       ? info.groups.join(' · ')
       : 'Outside the three blocs'
     const you = info?.tie === 'leader' && info.bloc === 'nato' ? ' (you)' : ''
-    tooltip.innerHTML = `<strong>${hovered.label}${you}</strong><span>${groups}</span>`
+    const trust =
+      info?.trust != null
+        ? `<span class="trust ${info.mood}">Trust ${Math.round(info.trust)} · ${info.mood === 'steady' ? info.stance : info.mood}</span>`
+        : ''
+    tooltip.innerHTML = `<strong>${hovered.label}${you}</strong><span>${groups}</span>${trust}`
     const flip = pointer[0] > w - 220
     tooltip.style.left = flip ? 'auto' : `${pointer[0] + 14}px`
     tooltip.style.right = flip ? `${w - pointer[0] + 14}px` : 'auto'
@@ -674,5 +690,24 @@ export function createMap(canvas, data) {
     drawLegend()
   }
 
-  return { draw, resize }
+  // Called every frame with the simulation's allies; redraws the map only when
+  // an ally's trust moves into a new band of 10 or its mood changes
+  function setAllies(allies) {
+    const key = Object.entries(allies)
+      .map(([id, a]) => `${id}:${Math.round(a.trust / 10)}:${a.mood}`)
+      .join('|')
+    for (const [id, a] of Object.entries(allies)) {
+      const info = byAllyId[id]
+      if (info) {
+        info.trust = a.trust
+        info.mood = a.mood
+      }
+    }
+    if (key === allyKey) return
+    allyKey = key
+    lastHoverKey = ''
+    drawBase()
+  }
+
+  return { draw, resize, setAllies }
 }

@@ -290,7 +290,7 @@
         },
         "cohesion": {
           "type": "number",
-          "description": "Change, clamped to 0–100."
+          "description": "Every ally on your side gains or loses this much trust."
         },
         "economy": {
           "type": "number",
@@ -321,6 +321,29 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 10
+            }
+          }
+        },
+        "allies": {
+          "type": "object",
+          "description": "Trust change for named allies, by id from allies.json.",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "alliesByStance": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Trust change for every ally on your side with this stance.",
+          "properties": {
+            "firm": {
+              "type": "number"
+            },
+            "cautious": {
+              "type": "number"
+            },
+            "independent": {
+              "type": "number"
             }
           }
         }

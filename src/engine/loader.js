@@ -5,6 +5,7 @@ import endings from '../data/endings.json'
 import powers from '../data/powers.json'
 import allies from '../data/allies.json'
 import rungs from '../data/rungs.json'
+import reactions from '../data/reactions.json'
 
 const eventFiles = import.meta.glob('../data/events/**/*.json', {
   eager: true,
@@ -48,6 +49,7 @@ export const DATA = {
   powers,
   allies,
   rungs,
+  reactions,
   files: {
     events: events.fileOf,
     feeds: feeds.fileOf,

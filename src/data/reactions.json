@@ -1,0 +1,31 @@
+{
+  "allies": {
+    "strained": {
+      "firm": "{name} warns that hesitation will only invite aggression.",
+      "cautious": "{name} calls publicly for restraint and asks for urgent consultations.",
+      "independent": "{name} distances itself from Washington's line."
+    },
+    "breaking": {
+      "firm": "{name} says it will look to its own defence if Washington keeps wavering.",
+      "cautious": "{name} refuses to take part in any further alliance measures.",
+      "independent": "{name} blocks consensus at the North Atlantic Council."
+    },
+    "recovered": "{name} reaffirms its commitment to the alliance."
+  },
+  "rivals": {
+    "escalate": "{name} raises its posture: {rung}.",
+    "deescalate": "{name} steps back to: {rung}."
+  },
+  "posture": {
+    "raise": "You order forces to: {rung}.",
+    "blocked": "Allies refuse consensus: {list} oppose raising alliance readiness.",
+    "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
+    "standDownDone": "Forces stand down to: {rung}.",
+    "standDownCancelled": "The stand-down is cancelled as events overtake it."
+  },
+  "home": {
+    "lowSupport": "Your approval collapses. Congressional leaders talk openly about removing you.",
+    "supportRecovered": "Your approval steadies as the public rallies.",
+    "economyStrain": "Markets fall sharply as the cost of mobilisation mounts."
+  }
+}

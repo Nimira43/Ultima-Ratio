@@ -57,14 +57,20 @@
       "ifTrue": {
         "effects": {
           "tension": 2,
-          "cohesion": 2
+          "allies": {
+            "sweden": 4
+          },
+          "cohesion": 1
         },
         "text": "The contact slips away into the open Baltic after six hours. Stockholm is uneasy, but grateful for the support."
       },
       "ifFalse": {
         "effects": {
           "tension": 2,
-          "cohesion": 2
+          "allies": {
+            "sweden": 4
+          },
+          "cohesion": 1
         },
         "text": "Contact lost. Analysts now think it was a false return. Stockholm thanks you for taking it seriously."
       }
@@ -80,6 +86,15 @@
           "rung": 4,
           "rivals": {
             "russia": 4
+          },
+          "allies": {
+            "sweden": 8,
+            "finland": 4
+          },
+          "alliesByStance": {
+            "firm": 4,
+            "cautious": -4,
+            "independent": -3
           }
         },
         "setFlags": ["baltic_standoff"],
@@ -88,8 +103,14 @@
       "ifFalse": {
         "effects": {
           "tension": 3,
-          "cohesion": -4,
-          "support": -3
+          "support": -3,
+          "allies": {
+            "sweden": -2
+          },
+          "alliesByStance": {
+            "cautious": -5,
+            "independent": -3
+          }
         },
         "text": "Warning charges are dropped and nothing surfaces. The press wants to know what the Navy was chasing."
       }
@@ -100,15 +121,31 @@
       "advice": "Chief of Staff: \"Not our waters. Not our fight.\"",
       "ifTrue": {
         "effects": {
-          "cohesion": -10,
-          "tension": 4
+          "tension": 4,
+          "allies": {
+            "sweden": -32,
+            "finland": -12,
+            "estonia": -10,
+            "latvia": -10,
+            "lithuania": -10,
+            "poland": -8
+          },
+          "cohesion": -3
         },
         "text": "Days later, Swedish divers find fresh damage to a second cable. Stockholm asks openly whether NATO guarantees mean anything."
       },
       "ifFalse": {
         "effects": {
-          "cohesion": -10,
-          "tension": -2
+          "tension": -2,
+          "allies": {
+            "sweden": -28,
+            "finland": -8,
+            "estonia": -6,
+            "latvia": -6,
+            "lithuania": -6,
+            "poland": -5
+          },
+          "cohesion": -2
         },
         "text": "The contact is never seen again. Sweden is quietly furious that you would not even look."
       }

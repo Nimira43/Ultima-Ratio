@@ -30,5 +30,13 @@
   "annihilation_false_alarm": {
     "title": "Annihilation",
     "text": "The tracks were a sensor fault: sunlight on high cloud, much as in 1983. Your missiles were not. Moscow saw them coming, and its doctrine did the rest. There is no epilogue."
+  },
+  "removed_from_power": {
+    "title": "Removed from power",
+    "text": "Your approval stayed below 20% for three days. Congress opened impeachment proceedings and your own party abandoned you. You resigned, and the Vice President took the oath of office. Whatever happens next, it is no longer your decision."
+  },
+  "economic_collapse": {
+    "title": "Economic collapse",
+    "text": "No missile was fired, but the cost of standing at the brink broke the economy. Markets froze, unemployment soared, and the crisis you were managing became a different one."
   }
 }

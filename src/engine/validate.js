@@ -2,7 +2,7 @@
 // as a clear message instead of a broken card halfway through a game.
 
 import { BANDS } from '../clock.js'
-import { EFFECT_KEYS } from './effects.js'
+import { EFFECT_KEYS, STANCES } from './effects.js'
 
 const EVENT_KEYS = [
   'id',
@@ -38,6 +38,7 @@ export function validate(data) {
   const usedFlags = []
 
   const powerIds = Object.keys(data.powers)
+  const allyIds = new Set(data.allies.map((a) => a.id))
   const rungCount = data.rungs.length
 
   const isText = (v) => typeof v === 'string' && v.trim() !== ''
@@ -98,6 +99,22 @@ export function validate(data) {
             errors.push(`${where}: unknown rival "${who}"`)
           if (!isNum(rung) || rung < 1 || rung > rungCount)
             errors.push(`${where}: rival rung must be 1–${rungCount}`)
+        }
+      } else if (key === 'allies') {
+        for (const [id, delta] of Object.entries(value)) {
+          if (!allyIds.has(id))
+            errors.push(`${where}: unknown ally "${id}" (see allies.json)`)
+          if (!isNum(delta))
+            errors.push(`${where}: ally "${id}" change must be a number`)
+        }
+      } else if (key === 'alliesByStance') {
+        for (const [stance, delta] of Object.entries(value)) {
+          if (!STANCES.includes(stance))
+            errors.push(
+              `${where}: stance "${stance}" must be one of ${STANCES.join(', ')}`,
+            )
+          if (!isNum(delta))
+            errors.push(`${where}: stance "${stance}" change must be a number`)
         }
       } else if (key === 'rung') {
         if (!isNum(value) || value < 1 || value > rungCount)
@@ -330,6 +347,62 @@ export function validate(data) {
       errors.push(`allies.json: "${a.id}" tie must be "member" or "partner"`)
     if (a.bloc !== 'neutral' && !powerIds.includes(a.bloc))
       errors.push(`allies.json: "${a.id}" has unknown bloc "${a.bloc}"`)
+  }
+
+  for (const a of data.allies) {
+    if (!STANCES.includes(a.stance))
+      errors.push(
+        `allies.json: "${a.id}" stance must be one of ${STANCES.join(', ')}`,
+      )
+    if (!isNum(a.trust) || a.trust < 0 || a.trust > 100)
+      errors.push(`allies.json: "${a.id}" trust must be 0–100`)
+    if (a.weight != null && (!isNum(a.weight) || a.weight <= 0))
+      errors.push(`allies.json: "${a.id}" weight must be above 0`)
+  }
+  const DOCTRINE_KEYS = [
+    'escalateAbove',
+    'deescalateBelow',
+    'escalateChance',
+    'deescalateChance',
+    'panicAbove',
+    'maxAiRung',
+  ]
+  for (const [id, p] of Object.entries(data.powers)) {
+    for (const key of DOCTRINE_KEYS) {
+      if (!isNum(p.doctrine?.[key]))
+        errors.push(`powers.json: "${id}" doctrine needs a numeric "${key}"`)
+    }
+  }
+
+  // ---------- reaction texts ----------
+
+  const r = data.reactions ?? {}
+  for (const mood of ['strained', 'breaking']) {
+    for (const stance of STANCES) {
+      if (!isText(r.allies?.[mood]?.[stance]))
+        errors.push(`reactions.json: missing allies.${mood}.${stance}`)
+    }
+  }
+  const needed = [
+    ['allies', 'recovered'],
+    ['rivals', 'escalate'],
+    ['rivals', 'deescalate'],
+    ['posture', 'raise'],
+    ['posture', 'blocked'],
+    ['posture', 'standDownStart'],
+    ['posture', 'standDownDone'],
+    ['posture', 'standDownCancelled'],
+    ['home', 'lowSupport'],
+    ['home', 'supportRecovered'],
+    ['home', 'economyStrain'],
+  ]
+  for (const [group, key] of needed) {
+    if (!isText(r[group]?.[key]))
+      errors.push(`reactions.json: missing ${group}.${key}`)
+  }
+  for (const id of ['removed_from_power', 'economic_collapse']) {
+    if (!data.endings[id])
+      errors.push(`endings.json: missing "${id}", used by the simulation`)
   }
 
   // ---------- flags ----------
