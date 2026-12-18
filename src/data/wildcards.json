@@ -1,0 +1,51 @@
+[
+  {
+    "id": "iran",
+    "name": "Iran",
+    "iso": "364",
+    "leans": ["russia", "china"],
+    "note": "Under heavy sanctions. Its nuclear programme is in dispute, and its partners reach to Yemen and beyond."
+  },
+  {
+    "id": "venezuela",
+    "name": "Venezuela",
+    "iso": "862",
+    "leans": ["china", "russia"],
+    "note": "The world’s largest oil reserves; a government contested at home and abroad."
+  },
+  {
+    "id": "cuba",
+    "name": "Cuba",
+    "iso": "192",
+    "leans": ["russia", "china"],
+    "note": "Ninety miles from Florida. Short of fuel, long on history with Moscow."
+  },
+  {
+    "id": "yemen",
+    "name": "Yemen",
+    "iso": "887",
+    "leans": [],
+    "note": "Split by civil war. The north overlooks the Bab el-Mandeb strait and its shipping."
+  },
+  {
+    "id": "eritrea",
+    "name": "Eritrea",
+    "iso": "232",
+    "leans": ["russia"],
+    "note": "A closed state on the Red Sea, with ports that great powers want."
+  },
+  {
+    "id": "somalia",
+    "name": "Somalia",
+    "iso": "706",
+    "leans": [],
+    "note": "A weak government, insurgents and pirates; foreign navies and bases along its coast."
+  },
+  {
+    "id": "car",
+    "name": "Central African Republic",
+    "iso": "140",
+    "leans": ["russia"],
+    "note": "Russian contractors guard the government and mine its gold."
+  }
+]

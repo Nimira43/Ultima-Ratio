@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "gulf_mine",
+  "region": "hormuz",
+  "hotspot": "gulf",
+  "band": "crisis",
+  "deadlineMinutes": 90,
+  "confidence": 70,
+  "truthChance": 0.6,
+  "mapView": {
+    "center": [55, 26],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "variants": {
+    "nato": {
+      "title": "Tanker mined near Hormuz",
+      "source": "Fifth Fleet",
+      "briefing": "A Japanese-owned tanker has struck a mine at the mouth of the Strait of Hormuz. Gulf governments blame Iran. Tehran denies it and blames \"foreign provocateurs\". Oil prices are climbing.",
+      "options": [
+        {
+          "id": "escort",
+          "label": "Escort tankers through the strait",
+          "advice": "Secretary of Defense: \"Keep the oil moving and keep our guns quiet.\"",
+          "outcome": {
+            "text": "Destroyers escort the first convoy. Prices ease. Iranian boats shadow every ship.",
+            "effects": {
+              "hotspots": {
+                "gulf": 6
+              },
+              "tension": 3,
+              "economy": 2,
+              "strongmen": {
+                "gulf_monarch": 6
+              },
+              "allies": {
+                "japan": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "strike",
+          "label": "Strike the suspected minelayers",
+          "advice": "Chairman of the Joint Chiefs: \"We know which boats laid them. Sink them.\"",
+          "ifTrue": {
+            "text": "The boats were Iranian minelayers. Tehran vows revenge; the Gulf rulers are delighted.",
+            "effects": {
+              "hotspots": {
+                "gulf": 18
+              },
+              "tension": 6,
+              "strongmen": {
+                "gulf_monarch": 8
+              }
+            }
+          },
+          "ifFalse": {
+            "text": "The boats you sank were fishing vessels. The video is everywhere.",
+            "effects": {
+              "hotspots": {
+                "gulf": 20
+              },
+              "tension": 8,
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "oman",
+          "label": "Open talks through Oman",
+          "advice": "Secretary of State: \"Oman has kept a channel to Tehran open for decades. Use it.\"",
+          "outcome": {
+            "text": "Tehran agrees to \"investigate\". Gulf rulers think you are soft.",
+            "effects": {
+              "hotspots": {
+                "gulf": -10
+              },
+              "economy": -2,
+              "support": -2,
+              "strongmen": {
+                "gulf_monarch": -6
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "escort",
+      "defaultNote": "If you do not decide, the Fifth Fleet will begin escorting tankers.",
+      "timeoutNote": "The Fifth Fleet begins escorting tankers.",
+      "infoActions": [
+        {
+          "id": "mines",
+          "label": "Ask the Navy to examine the mine fragments",
+          "cost": 20,
+          "type": "sensor",
+          "accuracy": 0.75,
+          "confidence": 70,
+          "positive": "The fragments match a type made in Iran.",
+          "negative": "The fragments are of an old type sold widely across the region."
+        }
+      ]
+    },
+    "russia": {
+      "title": "Tanker mined near Hormuz",
+      "source": "SVR and Ministry of Energy",
+      "briefing": "A tanker has struck a mine at the mouth of the Strait of Hormuz. Oil is up nine per cent, which helps Russia’s budget. But China buys much of its oil from the Gulf, and Beijing is alarmed. Tehran asks Moscow for help.",
+      "options": [
+        {
+          "id": "un",
+          "label": "Call for a UN investigation and say no more",
+          "advice": "Foreign Minister: \"Demand facts. Let the price of oil do the talking.\"",
+          "outcome": {
+            "text": "The UN debate drags on. Oil stays high.",
+            "effects": {
+              "economy": 2,
+              "tension": 1
+            }
+          }
+        },
+        {
+          "id": "restrain",
+          "label": "Quietly urge Tehran to back off",
+          "advice": "Security Council Secretary: \"Beijing will remember who helped keep its oil flowing.\"",
+          "outcome": {
+            "text": "Tehran grumbles but the patrol boats pull back.",
+            "effects": {
+              "hotspots": {
+                "gulf": -10
+              },
+              "economy": 1
+            }
+          }
+        },
+        {
+          "id": "arms",
+          "label": "Offer Tehran air-defence systems",
+          "advice": "Defence Minister: \"A stronger Iran ties down the Americans.\"",
+          "outcome": {
+            "text": "The deal leaks within hours. Washington sends another carrier.",
+            "effects": {
+              "hotspots": {
+                "gulf": 12
+              },
+              "tension": 4,
+              "economy": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "un",
+      "defaultNote": "If you do not decide, the Foreign Ministry will call for a UN investigation.",
+      "timeoutNote": "The Foreign Ministry calls for a UN investigation."
+    }
+  }
+}

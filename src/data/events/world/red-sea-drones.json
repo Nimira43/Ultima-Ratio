@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "red_sea_drones",
+  "region": "red_sea",
+  "hotspot": "red_sea",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [43, 14],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "variants": {
+    "nato": {
+      "title": "Ship ablaze in the Bab el-Mandeb",
+      "source": "Fifth Fleet and UK Maritime Trade Operations",
+      "briefing": "Drones launched from northern Yemen have set a container ship ablaze in the Bab el-Mandeb strait. Three crew are missing. Shipping lines are threatening to send their fleets the long way round Africa.",
+      "options": [
+        {
+          "id": "escort",
+          "label": "Lead an international escort operation",
+          "advice": "Secretary of Defense: \"Protect the ships, not punish the shooters.\"",
+          "outcome": {
+            "text": "Allied warships begin escorting convoys. Some drones still get through.",
+            "effects": {
+              "hotspots": {
+                "red_sea": 4
+              },
+              "tension": 2,
+              "economy": 2,
+              "cohesion": 1
+            }
+          }
+        },
+        {
+          "id": "strike",
+          "label": "Strike the launch sites in Yemen",
+          "advice": "Chairman of the Joint Chiefs: \"Destroy the launchers and the attacks stop.\"",
+          "outcome": {
+            "text": "The strikes hit launch sites and a fuel depot. The attacks pause, then resume.",
+            "effects": {
+              "hotspots": {
+                "red_sea": 12
+              },
+              "tension": 4,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "talks",
+          "label": "Back Omani mediation",
+          "advice": "Secretary of State: \"This war has a political root. Talk to it.\"",
+          "outcome": {
+            "text": "Oman opens talks. Shipping insurers are not reassured.",
+            "effects": {
+              "hotspots": {
+                "red_sea": -8
+              },
+              "economy": -2,
+              "support": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "escort",
+      "defaultNote": "If you do not decide, the Navy will begin escorting ships.",
+      "timeoutNote": "The Navy begins escorting ships."
+    },
+    "russia": {
+      "title": "Russian tanker hit in the Red Sea",
+      "source": "Ministry of Defence",
+      "briefing": "A tanker carrying Russian oil has been hit by a drone in the Bab el-Mandeb, apparently by mistake. The authorities in northern Yemen apologise and promise Russian ships safe passage. Western navies are escorting their own convoys.",
+      "options": [
+        {
+          "id": "demand",
+          "label": "Accept the apology and ask Tehran to rein them in",
+          "advice": "Foreign Minister: \"A favour asked is a favour owed.\"",
+          "outcome": {
+            "text": "Tehran passes the message on. Russian ships sail unmolested.",
+            "effects": {
+              "hotspots": {
+                "red_sea": -6
+              }
+            }
+          }
+        },
+        {
+          "id": "frigate",
+          "label": "Send a frigate to escort Russian ships",
+          "advice": "Commander of the Navy: \"The flag should protect the ship, not an apology.\"",
+          "outcome": {
+            "text": "A Russian frigate arrives, sailing alongside Western destroyers that ignore it.",
+            "effects": {
+              "hotspots": {
+                "red_sea": 3
+              },
+              "tension": 2,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "quiet",
+          "label": "Say nothing",
+          "advice": "Security Council Secretary: \"Their attacks cost the West far more than they cost us.\"",
+          "outcome": {
+            "text": "Moscow stays silent. Some crew families do not.",
+            "effects": {
+              "support": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "demand",
+      "defaultNote": "If you do not decide, the Foreign Ministry will accept the apology.",
+      "timeoutNote": "The Foreign Ministry accepts the apology."
+    }
+  }
+}

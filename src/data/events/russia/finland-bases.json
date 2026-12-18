@@ -1,0 +1,92 @@
+{
+  "id": "finland_us_bases",
+  "title": "US forces on the Finnish border",
+  "region": "finland_border",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "Finland and the United States have signed an agreement allowing permanent US forces at bases near your border. Your generals call it a red line crossed. The hardliners want a visible answer.",
+  "source": "Open source and Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 0.2,
+  "mapView": {
+    "center": [29, 63],
+    "zoom": 4.5
+  },
+  "conditions": {
+    "tension": [15, 80]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [
+    {
+      "id": "plans",
+      "label": "Ask intelligence what will be based there",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "The plans include long-range missile launchers.",
+      "negative": "The plans cover logistics, air defence and training. Nothing offensive."
+    }
+  ],
+  "options": [
+    {
+      "id": "missiles",
+      "label": "Move nuclear-capable missiles towards the border",
+      "advice": "Defence Minister: \"If they bring bases, we bring missiles.\"",
+      "outcome": {
+        "text": "Missile brigades move north-west. Helsinki calls it intimidation; your hardliners call it overdue.",
+        "effects": {
+          "tension": 10,
+          "rung": 4,
+          "rivals": {
+            "nato": 3
+          },
+          "support": 4,
+          "allies": {
+            "belarus": 2,
+            "kazakhstan": -3
+          }
+        }
+      }
+    },
+    {
+      "id": "talks",
+      "label": "Demand talks on European security",
+      "advice": "Foreign Minister: \"Make them explain it at the table, in public.\"",
+      "ifTrue": {
+        "text": "Washington agrees to talk, then deploys the launchers anyway. You look naive.",
+        "effects": {
+          "tension": -1,
+          "support": -5
+        }
+      },
+      "ifFalse": {
+        "text": "Talks begin, and Helsinki offers transparency visits to the bases.",
+        "effects": {
+          "tension": -4,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "divisions",
+      "label": "Rebuild the divisions facing Finland",
+      "advice": "Chief of the General Staff: \"Answer bases with divisions, not words.\"",
+      "outcome": {
+        "text": "New divisions form along the border. It will take years and cost a fortune, but it reassures the generals.",
+        "effects": {
+          "tension": 6,
+          "rung": 3,
+          "economy": -2,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "talks",
+  "defaultNote": "If you do not decide, the Foreign Ministry will call for talks.",
+  "timeoutNote": "The Foreign Ministry calls for talks."
+}

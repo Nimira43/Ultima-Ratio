@@ -7,6 +7,8 @@
 //   "alliesByStance": { "firm": 3, "cautious": -3 }    every ally on your side with that stance
 //   "rung": 4                                          raise your escalation rung to at least 4
 //   "rivals": { "russia": 4 }                          raise a rival's rung to at least 4
+//   "hotspots": { "kashmir": 12 }                      a flashpoint's level (hotspots.json)
+//   "strongmen": { "caucasus_head": -20 }              a strongman's loyalty to his patron
 // }
 //
 // Alliance cohesion itself is never set directly: it is the weighted average trust
@@ -24,6 +26,8 @@ export const EFFECT_KEYS = [
   'alliesByStance',
   'rung',
   'rivals',
+  'hotspots',
+  'strongmen',
 ]
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -70,6 +74,14 @@ export function applyEffects(state, effects) {
     // Events have overtaken any stand-down in progress
     if (state.posture?.pending)
       state.posture.pending = { ...state.posture.pending, cancelled: true }
+  }
+  for (const [id, delta] of Object.entries(effects.hotspots ?? {})) {
+    const h = state.hotspots?.[id]
+    if (h) h.level = clamp(h.level + delta, 0, 100)
+  }
+  for (const [id, delta] of Object.entries(effects.strongmen ?? {})) {
+    const s = state.strongmen?.[id]
+    if (s) s.loyalty = clamp(s.loyalty + delta, 0, 100)
   }
   for (const [who, rung] of Object.entries(effects.rivals ?? {})) {
     if (who in state.rivals)

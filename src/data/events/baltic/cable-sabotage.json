@@ -1,0 +1,135 @@
+{
+  "id": "baltic_cable_sabotage",
+  "title": "Cable cut in the Gulf of Finland",
+  "region": "gulf_of_finland",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 60,
+  "briefing": "A power cable between Finland and Estonia has failed. A cargo ship that left a Russian port two days ago was passing over it at the time, trailing its anchor along the seabed. Helsinki wants to board the ship before it leaves Finnish waters.",
+  "source": "Ally (Finland), coast guard",
+  "confidence": 60,
+  "truthChance": 0.6,
+  "mapView": {
+    "center": [25, 59.8],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [20, 80]
+  },
+  "weight": 3,
+  "repeatable": true,
+  "repeatAfterDays": 20,
+  "infoActions": [
+    {
+      "id": "ais",
+      "label": "Review the ship’s tracking data",
+      "cost": 15,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "Tracking data shows the ship slowed and turned twice directly over the cable.",
+      "negative": "Tracking data fits an anchor lost in a storm, as the crew claims."
+    },
+    {
+      "id": "owner",
+      "label": "Ask the shipping company",
+      "cost": 10,
+      "type": "statement",
+      "outcome": {
+        "text": "The company, registered in a third country, says the crew reported a mechanical fault. It will not let investigators aboard."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "board",
+      "label": "Back Finland: board and detain the ship",
+      "advice": "Defence Secretary: \"If we let this one sail, every cable in the Baltic is fair game.\"",
+      "ifTrue": {
+        "text": "Finnish coast guard officers board the ship. Investigators find a dragged anchor and crew papers linked to Russian intelligence. Moscow calls it piracy.",
+        "effects": {
+          "tension": 8,
+          "allies": {
+            "finland": 8,
+            "estonia": 6
+          },
+          "alliesByStance": {
+            "firm": 2
+          },
+          "rivals": {
+            "russia": 3
+          }
+        },
+        "setFlags": ["baltic_sabotage_proven"]
+      },
+      "ifFalse": {
+        "text": "The boarding finds a storm-damaged anchor and a frightened crew. Moscow protests loudly, and some allies wonder whether the alliance overreacted.",
+        "effects": {
+          "tension": 6,
+          "allies": {
+            "finland": 4
+          },
+          "alliesByStance": {
+            "cautious": -3
+          }
+        }
+      }
+    },
+    {
+      "id": "patrol",
+      "label": "Launch an allied patrol mission over Baltic cables",
+      "advice": "Secretary of State: \"Protect the cables without pointing fingers.\"",
+      "outcome": {
+        "text": "Frigates, patrol aircraft and drones begin round-the-clock patrols over Baltic cables and pipelines. It is expensive, but the region notices.",
+        "effects": {
+          "tension": 3,
+          "economy": -1,
+          "allies": {
+            "finland": 4,
+            "estonia": 4,
+            "latvia": 3,
+            "lithuania": 3
+          },
+          "alliesByStance": {
+            "firm": 3,
+            "cautious": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "investigate",
+      "label": "Call for a joint investigation first",
+      "advice": "National Security Adviser: \"Get the facts before we accuse anyone.\"",
+      "ifTrue": {
+        "text": "The ship leaves Finnish waters before investigators can board. Helsinki is furious, and so is Tallinn.",
+        "effects": {
+          "tension": -2,
+          "allies": {
+            "finland": -8,
+            "estonia": -6
+          },
+          "alliesByStance": {
+            "firm": -3,
+            "cautious": 2
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Investigators conclude the anchor was lost in a storm. The region calms, and your caution looks wise.",
+        "effects": {
+          "tension": -3,
+          "allies": {
+            "finland": -2
+          },
+          "alliesByStance": {
+            "cautious": 2
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "investigate",
+  "defaultNote": "If you do not decide, the State Department will call for a joint investigation.",
+  "timeoutNote": "The State Department calls for a joint investigation."
+}

@@ -1,0 +1,119 @@
+{
+  "id": "reef_resupply_blocked",
+  "title": "Resupply blocked at a reef",
+  "region": "south_china_sea",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 45,
+  "briefing": "Chinese coast guard ships are blocking a Philippine resupply mission to a small outpost on a reef in the South China Sea. Water cannon have been fired and a Philippine sailor is injured. Manila invokes its defence treaty with the United States and asks for help.",
+  "source": "Ally (Philippines)",
+  "confidence": 85,
+  "truthChance": 0.3,
+  "mapView": {
+    "center": [116, 10],
+    "zoom": 4
+  },
+  "conditions": {
+    "tension": [15, 85]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 15,
+  "infoActions": [
+    {
+      "id": "isr",
+      "label": "Send surveillance aircraft",
+      "cost": 15,
+      "type": "sensor",
+      "accuracy": 0.85,
+      "confidence": 85,
+      "positive": "More Chinese coast guard and militia vessels are converging on the reef.",
+      "negative": "The Chinese ships are holding position. No reinforcements are coming."
+    },
+    {
+      "id": "manila",
+      "label": "Call Manila",
+      "cost": 10,
+      "type": "statement",
+      "outcome": {
+        "text": "Manila wants visible US support, but does not want US ships at the reef itself.",
+        "effects": {
+          "allies": {
+            "philippines": 2
+          }
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "escort",
+      "label": "Escort the next resupply with a US ship",
+      "advice": "Defence Secretary: \"A treaty is only as good as the ship that turns up.\"",
+      "ifTrue": {
+        "text": "The next resupply gets through under escort, but Chinese ships shadow the destroyer at close range for days.",
+        "effects": {
+          "tension": 10,
+          "rivals": {
+            "china": 3
+          },
+          "allies": {
+            "philippines": 10,
+            "japan": 2
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "The resupply gets through. The coast guard ships keep their distance.",
+        "effects": {
+          "tension": 5,
+          "allies": {
+            "philippines": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "expose",
+      "label": "Provide surveillance and publish the footage",
+      "advice": "Secretary of State: \"Let the world see what is happening.\"",
+      "outcome": {
+        "text": "The footage of water cannon against a supply boat goes round the world. Beijing calls it fabricated.",
+        "effects": {
+          "tension": 3,
+          "allies": {
+            "philippines": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "concern",
+      "label": "Issue a statement of concern",
+      "advice": "National Security Adviser: \"One reef is not worth a confrontation with China.\"",
+      "ifTrue": {
+        "text": "The blockade holds and the outpost runs short of water. Manila’s patience with Washington wears thin.",
+        "effects": {
+          "allies": {
+            "philippines": -10,
+            "japan": -2
+          },
+          "alliesByStance": {
+            "firm": -2
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "The Chinese ships withdraw after a week. Manila feels it handled things alone.",
+        "effects": {
+          "allies": {
+            "philippines": -5
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "concern",
+  "defaultNote": "If you do not decide, the State Department will issue a statement of concern.",
+  "timeoutNote": "The State Department issues a statement of concern."
+}

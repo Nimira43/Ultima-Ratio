@@ -1,0 +1,80 @@
+{
+  "kashmir": {
+    "name": "Kashmir",
+    "region": "kashmir",
+    "start": 42,
+    "base": 38,
+    "noise": 2.6,
+    "warAt": 80,
+    "peaceAt": 50,
+    "warEvent": "kashmir_war",
+    "warEffects": {
+      "tension": 8,
+      "economy": -2
+    },
+    "warText": "India and Pakistan are at war along the Line of Control. Both are nuclear powers.",
+    "peaceText": "India and Pakistan agree a ceasefire along the Line of Control."
+  },
+  "gulf": {
+    "name": "The Gulf",
+    "region": "hormuz",
+    "start": 50,
+    "base": 45,
+    "noise": 2.6,
+    "warAt": 80,
+    "peaceAt": 50,
+    "warEvent": "gulf_war",
+    "warEffects": {
+      "tension": 8,
+      "economy": -8
+    },
+    "warText": "War in the Gulf. Shipping through the Strait of Hormuz has stopped and oil prices are soaring.",
+    "peaceText": "A ceasefire holds in the Gulf. The first tankers edge back through Hormuz."
+  },
+  "red_sea": {
+    "name": "Red Sea shipping",
+    "region": "red_sea",
+    "start": 45,
+    "base": 42,
+    "noise": 2.6,
+    "warAt": 80,
+    "peaceAt": 50,
+    "warEffects": {
+      "tension": 4,
+      "economy": -5
+    },
+    "warText": "The Red Sea is closed to shipping. Container lines divert around Africa.",
+    "peaceText": "Ships return to the Red Sea under a truce brokered by Oman."
+  },
+  "korea": {
+    "name": "Korean Peninsula",
+    "region": "korea",
+    "start": 40,
+    "base": 35,
+    "noise": 2.6,
+    "warAt": 84,
+    "peaceAt": 50,
+    "warEvent": "korea_war",
+    "warEffects": {
+      "tension": 12,
+      "economy": -4
+    },
+    "warText": "Artillery duels across the DMZ have become a war. Seoul is under fire.",
+    "peaceText": "The guns fall silent on the Korean Peninsula. An armistice line holds, again."
+  },
+  "caribbean": {
+    "name": "The Caribbean",
+    "region": "caribbean",
+    "start": 36,
+    "base": 32,
+    "noise": 2.6,
+    "warAt": 85,
+    "peaceAt": 50,
+    "warEffects": {
+      "tension": 6,
+      "support": -2
+    },
+    "warText": "Fighting breaks out in the Caribbean. Navies of the great powers are in the same waters.",
+    "peaceText": "The Caribbean crisis cools. Warships head home."
+  }
+}

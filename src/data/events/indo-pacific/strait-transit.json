@@ -1,0 +1,110 @@
+{
+  "id": "taiwan_strait_transit",
+  "title": "Destroyer challenged in the Taiwan Strait",
+  "region": "taiwan",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 30,
+  "briefing": "A US destroyer on a routine transit of the Taiwan Strait reports that a Chinese warship has cut across its bow at 150 metres and ordered it to leave \"Chinese waters\". The captain asks for guidance.",
+  "source": "US Navy",
+  "confidence": 90,
+  "truthChance": 0.2,
+  "mapView": {
+    "center": [120, 24.5],
+    "zoom": 4
+  },
+  "conditions": {
+    "tension": [15, 85]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 15,
+  "infoActions": [
+    {
+      "id": "orders",
+      "label": "Ask intelligence about the Chinese ship’s orders",
+      "cost": 5,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 70,
+      "positive": "Intercepts suggest the ship has orders to block the destroyer.",
+      "negative": "Intercepts suggest the ship’s captain is acting on his own."
+    },
+    {
+      "id": "channel",
+      "label": "Use the military channel to Beijing",
+      "cost": 5,
+      "type": "statement",
+      "outcome": {
+        "text": "Beijing’s duty officer says China’s sovereignty must be respected, and ends the call.",
+        "effects": {
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "continue",
+      "label": "Continue the transit as planned",
+      "advice": "Chairman of the Joint Chiefs: \"International waters are international waters.\"",
+      "ifTrue": {
+        "text": "The two ships bump hulls at low speed. Nobody is hurt, but the video circles the world.",
+        "effects": {
+          "tension": 12,
+          "rivals": {
+            "china": 4
+          },
+          "allies": {
+            "japan": 3
+          }
+        },
+        "setFlags": ["strait_tension"]
+      },
+      "ifFalse": {
+        "text": "The Chinese warship peels away. The transit is completed.",
+        "effects": {
+          "tension": 4,
+          "allies": {
+            "japan": 3
+          }
+        },
+        "setFlags": ["strait_tension"]
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Slow down and let the ship pass ahead",
+      "advice": "National Security Adviser: \"Avoid a collision. Finish the transit later.\"",
+      "outcome": {
+        "text": "The destroyer slows, the Chinese ship moves ahead, and the transit resumes an hour later.",
+        "effects": {
+          "tension": 1,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "abort",
+      "label": "Abort the transit",
+      "advice": "Secretary of State: \"This is not worth a collision.\"",
+      "outcome": {
+        "text": "The destroyer turns back. Beijing calls it a victory; Tokyo and Manila ask quiet questions.",
+        "effects": {
+          "tension": -3,
+          "support": -5,
+          "allies": {
+            "japan": -6,
+            "philippines": -5
+          },
+          "alliesByStance": {
+            "firm": -3
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "slow",
+  "defaultNote": "If you do not decide, the captain will slow down and let the Chinese ship pass.",
+  "timeoutNote": "The captain slows down and lets the Chinese ship pass."
+}

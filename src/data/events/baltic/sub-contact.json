@@ -167,19 +167,7 @@
       }
     ],
     "otherwise": {
-      "feed": "quiet-baltic",
-      "endAfterHours": 18,
-      "endings": [
-        {
-          "when": {
-            "tension": [null, 35]
-          },
-          "ending": "uneasy_calm"
-        },
-        {
-          "ending": "cold_peace_baltic"
-        }
-      ]
+      "feed": "quiet-baltic"
     }
   }
 }

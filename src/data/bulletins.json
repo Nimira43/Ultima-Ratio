@@ -1,0 +1,664 @@
+[
+  {
+    "id": "attaches_meet",
+    "text": "Defence attachés in Moscow and Washington hold a routine meeting. Both sides call it \"useful\".",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "tension": -1
+    },
+    "weight": 2,
+    "repeatable": true,
+    "repeatAfterDays": 8
+  },
+  {
+    "id": "rare_earths",
+    "text": "Beijing announces new export controls on rare earth metals.",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "economy": -1,
+      "tension": 1
+    },
+    "audience": ["nato"]
+  },
+  {
+    "id": "drone_power_plant",
+    "text": "Finland reports a drone over a nuclear power plant. Its origin is unknown.",
+    "src": "Ally (Finland)",
+    "conf": "medium",
+    "effects": {
+      "tension": 2
+    }
+  },
+  {
+    "id": "research_vessel",
+    "text": "A Russian research vessel loiters for days over Atlantic data cables off Ireland.",
+    "src": "Naval intelligence",
+    "conf": "medium",
+    "effects": {
+      "tension": 2
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8,
+    "audience": ["nato"]
+  },
+  {
+    "id": "oil_jump",
+    "text": "Oil prices jump on fears of disruption to Baltic shipping.",
+    "src": "Markets",
+    "conf": "high",
+    "effects": {
+      "economy": -1
+    },
+    "conditions": {
+      "tension": [35, null]
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8,
+    "audience": ["nato"]
+  },
+  {
+    "id": "poland_budget",
+    "text": "Poland announces a record defence budget and new orders for air defence.",
+    "src": "Ally (Poland)",
+    "conf": "high",
+    "effects": {
+      "allies": {
+        "poland": 2
+      }
+    },
+    "audience": ["nato"]
+  },
+  {
+    "id": "protests",
+    "text": "Large anti-war protests fill the streets of several European capitals.",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "alliesByStance": {
+        "cautious": -2
+      },
+      "support": -1
+    },
+    "conditions": {
+      "tension": [50, null]
+    },
+    "weight": 2,
+    "repeatable": true,
+    "repeatAfterDays": 8,
+    "audience": ["nato"]
+  },
+  {
+    "id": "china_mediates",
+    "text": "China's foreign minister tours Europe, offering to mediate between Moscow and the alliance.",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "tension": -2
+    },
+    "conditions": {
+      "tension": [40, null]
+    },
+    "weight": 2
+  },
+  {
+    "id": "sanctions_blocked",
+    "text": "One EU member blocks a new sanctions package, demanding exemptions for its energy imports.",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "alliesByStance": {
+        "independent": -2
+      }
+    },
+    "conditions": {
+      "tension": [30, null]
+    }
+  },
+  {
+    "id": "arctic_shelters",
+    "text": "Satellite images show new hardened aircraft shelters at a Russian Arctic airbase.",
+    "src": "Satellite imagery",
+    "conf": "high",
+    "effects": {
+      "tension": 1
+    },
+    "audience": ["nato"]
+  },
+  {
+    "id": "kinmen",
+    "text": "Taiwan's coast guard reports Chinese coast guard ships inside restricted waters near Kinmen.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "tension": 1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8
+  },
+  {
+    "id": "joint_patrol",
+    "text": "Japan scrambles fighters as Chinese and Russian bombers fly a joint patrol over the Sea of Japan.",
+    "src": "Ally (Japan)",
+    "conf": "high",
+    "effects": {
+      "tension": 2,
+      "allies": {
+        "japan": 1
+      }
+    },
+    "audience": ["nato"]
+  },
+  {
+    "id": "hotline_test",
+    "text": "The deconfliction line between Russian and allied military commands is tested. It works.",
+    "src": "Military channels",
+    "conf": "high",
+    "effects": {
+      "tension": -2
+    },
+    "conditions": {
+      "tension": [45, null]
+    },
+    "weight": 2,
+    "repeatable": true,
+    "repeatAfterDays": 8
+  },
+  {
+    "id": "insurers",
+    "text": "Shipping insurers raise premiums for Baltic routes for the third time this month.",
+    "src": "Markets",
+    "conf": "high",
+    "effects": {
+      "economy": -1
+    },
+    "conditions": {
+      "tension": [45, null]
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8,
+    "audience": ["nato"]
+  },
+  {
+    "id": "polls_rally",
+    "text": "Polls show strong public support for standing by allies.",
+    "src": "Polling",
+    "conf": "medium",
+    "effects": {
+      "support": 2
+    },
+    "conditions": {
+      "tension": [30, 70]
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8,
+    "audience": ["nato"]
+  },
+  {
+    "id": "markets_rally",
+    "text": "Markets rally as the crisis appears to ease.",
+    "src": "Markets",
+    "conf": "high",
+    "effects": {
+      "economy": 2
+    },
+    "conditions": {
+      "tension": [null, 30]
+    },
+    "weight": 2,
+    "repeatable": true,
+    "repeatAfterDays": 8,
+    "audience": ["nato"]
+  },
+  {
+    "id": "state_tv",
+    "text": "Russian state television runs a long segment on \"nuclear readiness\".",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "tension": 1,
+      "support": -1
+    },
+    "conditions": {
+      "tension": [50, null]
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8,
+    "audience": ["nato"]
+  },
+  {
+    "id": "suwalki_build",
+    "text": "Satellite images show Russian armour gathering near the Suwałki Gap.",
+    "src": "Satellite imagery",
+    "conf": "medium",
+    "effects": {
+      "tension": 3,
+      "allies": {
+        "lithuania": -2,
+        "poland": -1
+      }
+    },
+    "conditions": {
+      "flags": ["suwalki_alert"]
+    },
+    "weight": 4,
+    "audience": ["nato"]
+  },
+  {
+    "id": "strait_queue",
+    "text": "Hundreds of ships wait outside the closed zones around Taiwan. Chip prices soar.",
+    "src": "Markets",
+    "conf": "high",
+    "effects": {
+      "economy": -3,
+      "tension": 2
+    },
+    "conditions": {
+      "flags": ["strait_blockade"]
+    },
+    "weight": 4
+  },
+  {
+    "id": "sabotage_trial",
+    "text": "Finland charges the cargo ship's officers with sabotage. Moscow recalls its ambassador.",
+    "src": "Ally (Finland)",
+    "conf": "high",
+    "effects": {
+      "tension": 2,
+      "allies": {
+        "finland": 2
+      }
+    },
+    "conditions": {
+      "flags": ["baltic_sabotage_proven"]
+    },
+    "weight": 4,
+    "audience": ["nato"]
+  },
+  {
+    "id": "ru_oil_up",
+    "text": "Oil prices rise on tension in Baltic shipping lanes, and your export revenues climb.",
+    "src": "Finance Ministry",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "economy": 2
+    },
+    "conditions": {
+      "tension": [35, null]
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8
+  },
+  {
+    "id": "ru_rouble",
+    "text": "The rouble falls to a new low against the yuan.",
+    "src": "Central Bank",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "economy": -1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8
+  },
+  {
+    "id": "ru_sanctions",
+    "text": "A new package of Western sanctions targets your banks and your tanker fleet.",
+    "src": "Open source",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "economy": -2,
+      "tension": 1
+    },
+    "conditions": {
+      "tension": [30, null]
+    },
+    "weight": 2
+  },
+  {
+    "id": "ru_rally",
+    "text": "State polling shows the public rallying around the flag.",
+    "src": "Presidential administration",
+    "conf": "medium",
+    "audience": ["russia"],
+    "effects": {
+      "support": 2
+    },
+    "conditions": {
+      "tension": [30, 70]
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8
+  },
+  {
+    "id": "ru_oligarchs",
+    "text": "Several billionaires quietly move assets to Dubai.",
+    "src": "Federal Security Service (FSB)",
+    "conf": "medium",
+    "audience": ["russia"],
+    "effects": {
+      "support": -2
+    },
+    "conditions": {
+      "tension": [40, null]
+    }
+  },
+  {
+    "id": "ru_hardliners",
+    "text": "Hardliners on state television demand a tougher line with NATO.",
+    "src": "State television",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "support": -1
+    },
+    "conditions": {
+      "tension": [30, null]
+    },
+    "repeatable": true,
+    "repeatAfterDays": 8
+  },
+  {
+    "id": "ru_belarus_drills",
+    "text": "Belarus holds joint drills with your forces near the Polish border.",
+    "src": "Defence Ministry",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "tension": 2,
+      "allies": {
+        "belarus": 2
+      }
+    }
+  },
+  {
+    "id": "ru_kz_rail",
+    "text": "Kazakhstan opens new rail links to China that bypass Russia.",
+    "src": "Open source",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "allies": {
+        "kazakhstan": -2
+      }
+    }
+  },
+  {
+    "id": "ru_gas_deal",
+    "text": "Beijing signs a long-term gas contract, at a heavy discount.",
+    "src": "Gazprom",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "economy": 1
+    }
+  },
+  {
+    "id": "ru_nsr",
+    "text": "The Northern Sea Route sees record traffic this season.",
+    "src": "Rosatom",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "economy": 1
+    }
+  },
+  {
+    "id": "ru_families",
+    "text": "Families of mobilised reservists protest in a regional capital.",
+    "src": "Federal Security Service (FSB)",
+    "conf": "medium",
+    "audience": ["russia"],
+    "effects": {
+      "support": -2
+    },
+    "conditions": {
+      "tension": [55, null]
+    }
+  },
+  {
+    "id": "ru_fence",
+    "text": "Finland finishes another stretch of its border fence.",
+    "src": "Border guard",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "tension": 1
+    }
+  },
+  {
+    "id": "ru_europe_protests",
+    "text": "Large anti-war protests fill several European capitals. State media show them on a loop.",
+    "src": "State television",
+    "conf": "high",
+    "audience": ["russia"],
+    "effects": {
+      "support": 1,
+      "tension": -1
+    },
+    "conditions": {
+      "tension": [50, null]
+    }
+  },
+  {
+    "id": "hs_loc_firing",
+    "hotspot": "kashmir",
+    "text": "Small-arms fire across the Line of Control in Kashmir. Each army says the other started it.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "kashmir": 7
+      },
+      "tension": 1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_water_treaty",
+    "hotspot": "kashmir",
+    "text": "India announces new dams on rivers that flow into Pakistan. Islamabad calls it an act of war by other means.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "kashmir": 9
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_kashmir_talks",
+    "hotspot": "kashmir",
+    "text": "Indian and Pakistani generals use their hotline for the first time in months.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "kashmir": -8
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_hormuz_boats",
+    "hotspot": "gulf",
+    "text": "Fast boats swarm a tanker in the Strait of Hormuz, then turn away.",
+    "src": "Maritime security",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "gulf": 7
+      },
+      "economy": -1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_gulf_seizure",
+    "hotspot": "gulf",
+    "text": "Iran seizes a foreign tanker it accuses of smuggling fuel.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "gulf": 6
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_gulf_backchannel",
+    "hotspot": "gulf",
+    "text": "Diplomats report quiet Gulf talks in Muscat. Oil prices dip.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "gulf": -8
+      },
+      "economy": 1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_bab_drone",
+    "hotspot": "red_sea",
+    "text": "A drone is shot down over the Bab el-Mandeb. Insurers raise their rates again.",
+    "src": "Maritime security",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "red_sea": 6
+      },
+      "economy": -1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_suez_rerouting",
+    "hotspot": "red_sea",
+    "text": "Two more container lines announce they will avoid the Red Sea.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "red_sea": 4
+      },
+      "economy": -1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_red_sea_truce",
+    "hotspot": "red_sea",
+    "text": "A local truce in Yemen holds for a week. A few ships risk the Red Sea again.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "red_sea": -8
+      },
+      "economy": 1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_dmz_balloons",
+    "hotspot": "korea",
+    "text": "North Korea sends balloons of rubbish across the DMZ. Seoul restarts its loudspeakers.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "korea": 6
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_nk_cruise",
+    "hotspot": "korea",
+    "text": "North Korea tests cruise missiles off its west coast.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "korea": 7
+      },
+      "tension": 1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_korea_families",
+    "hotspot": "korea",
+    "text": "North and South Korea agree to a reunion of separated families, the first in years.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "korea": -9
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_cuba_blackout",
+    "hotspot": "caribbean",
+    "text": "A nationwide blackout in Cuba. Protests are reported in two cities.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "caribbean": 6
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_caribbean_exercise",
+    "hotspot": "caribbean",
+    "text": "A naval exercise in the Caribbean draws protests from Havana and Caracas.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "caribbean": 5
+      },
+      "tension": 1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "hs_caribbean_calm",
+    "hotspot": "caribbean",
+    "text": "A regional summit in Bridgetown calls for the Caribbean to stay a \"zone of peace\".",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "caribbean": -7
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  }
+]

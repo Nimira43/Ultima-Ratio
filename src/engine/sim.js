@@ -1,31 +1,38 @@
 // The simulation layer. Runs once per game hour, between crisis cards:
 //   tension     relaxes slowly towards a baseline set by everyone's posture
 //   economy     drained by mobilisation (rung 5+), recovers when forces stand down
-//   support     drifts towards a target set by the economy and fear
+//   support     your home-front metric (public support, elite loyalty…): drifts towards a
+//               target set by the economy, fear, and looking outmatched
 //   allies      each ally's trust drifts back towards where it started; cohesion follows
 //   rivals      raise or lower their posture according to their doctrine
-//   endings     prolonged collapse of support or the economy ends the game
+//   endings     prolonged collapse at home or of the economy, or a lasting détente
 //
-// It also owns the player's posture actions: raising readiness and standing down.
+// It also owns the player's posture actions. Each side plays by its own rules, from
+// powers.json → rules: consensus needs, how fast forces move, what standing down costs.
 
 import { applyEffects, recomputeCohesion } from './effects.js'
+import { hotspotPressure, initWorld, stepWorld } from './world.js'
 
-export const POSTURE = {
-  manualMax: 7, // nuclear rungs come only through crisis decisions
-  // Raising to rung 5 or above needs allies' consent: the alliance cohesion each rung requires
-  consensus: { 5: 55, 6: 62, 7: 70 },
-  standDownHours: 12,
-  raiseCooldownHours: 6,
-}
+// Nuclear rungs (8+) come only through crisis decisions
+export const MANUAL_MAX_RUNG = 7
 
 const MOOD = { strained: 45, breaking: 25, recovered: 55 }
 const SUPPORT_FLOOR = 20
 const SUPPORT_FLOOR_HOURS = 72
 const ECONOMY_FLOOR = 20
+// Lasting détente: for this many days, tension below this, nobody above rung 2, and a
+// peace you can sustain at home and with your allies
+const DETENTE_TENSION = 20
+const DETENTE_DAYS = 30
+const DETENTE_MIN_SUPPORT = 40
+const DETENTE_MIN_COHESION = 55
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 const fill = (template, values) =>
   template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '')
+
+export const rulesFor = (state, data) => data.powers[state.side].rules
+export const textsFor = (state, data) => data.reactions.sides[state.side]
 
 // ---------- setup ----------
 
@@ -49,11 +56,13 @@ export function initSim(state, data) {
     }
   }
   recomputeCohesion(state)
+  if (data.hotspots) initWorld(state, data)
   state.posture = { pending: null, raiseReadyAt: 0 }
   state.home = {
     lowSupportHours: 0,
     lowSupportWarned: false,
     economyWarned: false,
+    calmHours: 0,
   }
   state.simMinutes = 0
 }
@@ -65,15 +74,25 @@ export function tensionBaseline(state) {
     (sum, rung) => sum + (rung - 1),
     0,
   )
-  return clamp(10 + 4 * (state.rung - 1) + 3 * rivals, 0, 95)
+  return clamp(
+    10 + 4 * (state.rung - 1) + 3 * rivals + hotspotPressure(state),
+    0,
+    95,
+  )
 }
 
 function supportTarget(state, data) {
   const start = data.powers[state.side].start.support
+  // Looking outmatched: every rung a rival stands above you, beyond the first
+  const gap = Math.max(
+    0,
+    Math.max(...Object.values(state.rivals)) - state.rung - 1,
+  )
   return clamp(
     start +
       (state.economy - 100) * 0.4 -
-      Math.max(0, state.tension - 55) * 0.35,
+      Math.max(0, state.tension - 55) * 0.35 -
+      gap * rulesFor(state, data).weaknessPenalty,
     0,
     100,
   )
@@ -95,7 +114,7 @@ function moodFor(ally) {
 }
 
 export function reviewAllies(state, data, log) {
-  const texts = data.reactions.allies
+  const texts = textsFor(state, data).allies
   for (const ally of Object.values(state.allies)) {
     const mood = moodFor(ally)
     if (mood === ally.mood) continue
@@ -119,13 +138,15 @@ export function reviewAllies(state, data, log) {
 }
 
 function rivalsAct(state, data, log, rand) {
+  // A defeated incumbent is a lame duck: rivals test them more readily
+  const boldness = state.calendar?.lameDuck ? 1.6 : 1
   for (const [id, rung] of Object.entries(state.rivals)) {
     const power = data.powers[id]
     const d = power.doctrine
     const threatened = state.rung > rung && state.tension >= d.escalateAbove
     const alarmed = state.tension >= d.panicAbove
     if ((threatened || alarmed) && rung < d.maxAiRung) {
-      if (rand() < d.escalateChance) {
+      if (rand() < d.escalateChance * boldness) {
         state.rivals[id] = rung + 1
         applyEffects(state, { tension: 3 })
         log({
@@ -159,30 +180,31 @@ function rivalsAct(state, data, log, rand) {
 function finishStandDown(state, data, log) {
   const pending = state.posture.pending
   if (!pending || state.simMinutes < pending.doneAt) return
+  const texts = textsFor(state, data).posture
   state.posture.pending = null
   if (pending.cancelled || state.rung <= 1) {
-    log({ kind: 'system', text: data.reactions.posture.standDownCancelled })
+    log({ kind: 'system', text: texts.standDownCancelled })
     return
   }
+  const rules = rulesFor(state, data).posture
   const newRung = state.rung - 1
   const outmatched = Math.max(...Object.values(state.rivals)) > newRung
   state.rung = newRung
   applyEffects(state, {
     tension: -4,
-    support: outmatched ? -6 : -2,
+    support: -(outmatched ? rules.outmatchedCost : rules.standDownCost),
     alliesByStance: { firm: -3, cautious: 3, independent: 2 },
   })
   log({
     kind: 'posture',
-    text: fill(data.reactions.posture.standDownDone, {
-      rung: data.rungs[newRung - 1],
-    }),
+    text: fill(texts.standDownDone, { rung: data.rungs[newRung - 1] }),
   })
 }
 
 // Returns an ending id when the step ends the game, otherwise null
 export function stepHour(state, data, log, rand = Math.random) {
   state.simMinutes += 60
+  const texts = textsFor(state, data).home
 
   // Tension relaxes towards what everyone's posture implies (about 9% of the gap a day)
   const baseline = tensionBaseline(state)
@@ -197,7 +219,7 @@ export function stepHour(state, data, log, rand = Math.random) {
   if (drain) state.economy = clamp(state.economy - drain, 0, 100)
   else state.economy = clamp(state.economy + 0.02, 0, 100)
 
-  // Public support drifts towards its target (about 21% of the gap a day)
+  // The home front drifts towards its target (about 21% of the gap a day)
   state.support = clamp(
     state.support + (supportTarget(state, data) - state.support) * 0.01,
     0,
@@ -210,6 +232,7 @@ export function stepHour(state, data, log, rand = Math.random) {
   recomputeCohesion(state)
 
   rivalsAct(state, data, log, rand)
+  if (state.hotspots) stepWorld(state, data, log, rand)
   finishStandDown(state, data, log)
   reviewAllies(state, data, log)
 
@@ -219,32 +242,55 @@ export function stepHour(state, data, log, rand = Math.random) {
     home.lowSupportHours += 1
     if (!home.lowSupportWarned) {
       home.lowSupportWarned = true
-      log({ kind: 'ally warn', text: data.reactions.home.lowSupport })
+      log({ kind: 'ally warn', text: texts.lowSupport })
     }
   } else {
     home.lowSupportHours = 0
     if (home.lowSupportWarned && state.support > SUPPORT_FLOOR + 10) {
       home.lowSupportWarned = false
-      log({ kind: 'ally good', text: data.reactions.home.supportRecovered })
+      log({ kind: 'ally good', text: texts.supportRecovered })
     }
   }
   if (!home.economyWarned && state.economy < 60) {
     home.economyWarned = true
-    log({ kind: 'ally warn', text: data.reactions.home.economyStrain })
+    log({ kind: 'ally warn', text: texts.economyStrain })
   }
 
+  const calm =
+    state.tension < DETENTE_TENSION &&
+    state.rung <= 2 &&
+    Object.values(state.rivals).every((r) => r <= 2) &&
+    state.support >= DETENTE_MIN_SUPPORT &&
+    state.cohesion >= DETENTE_MIN_COHESION
+  home.calmHours = calm ? home.calmHours + 1 : 0
+
   state.peakTension = Math.max(state.peakTension, state.tension)
-  if (home.lowSupportHours >= SUPPORT_FLOOR_HOURS) return 'removed_from_power'
+  if (home.calmHours >= DETENTE_DAYS * 24) return 'detente_lasting'
+  if (home.lowSupportHours >= SUPPORT_FLOOR_HOURS)
+    return rulesFor(state, data).collapseEnding
   if (state.economy < ECONOMY_FLOOR) return 'economic_collapse'
   return null
 }
 
+// Letting a card's timer run out is a decision too, and it is seen as one
+// It costs you at home and with allies, and rivals probe more (director pressure)
+export function applyIndecision(state, data, log) {
+  applyEffects(state, rulesFor(state, data).indecision)
+  if (state.director) state.director.pressure += 1
+  log({ kind: 'ally warn', text: textsFor(state, data).home.indecision })
+  reviewAllies(state, data, log)
+}
+
 // ---------- posture actions ----------
+
+export function consensusNeeded(state, data, rung) {
+  return rulesFor(state, data).posture.consensus[rung] ?? null
+}
 
 export function raiseStatus(state) {
   if (state.posture.pending)
     return { ok: false, reason: 'A stand-down is in progress' }
-  if (state.rung >= POSTURE.manualMax)
+  if (state.rung >= MANUAL_MAX_RUNG)
     return {
       ok: false,
       reason: 'Higher rungs come only through crisis decisions',
@@ -276,9 +322,11 @@ export function standDownStatus(state) {
 
 export function raisePosture(state, data, log) {
   if (!raiseStatus(state).ok) return false
+  const rules = rulesFor(state, data).posture
+  const texts = textsFor(state, data).posture
   const newRung = state.rung + 1
 
-  const needed = POSTURE.consensus[newRung]
+  const needed = consensusNeeded(state, data, newRung)
   if (needed && state.cohesion < needed) {
     const opposed = Object.values(state.allies)
       .filter((a) => a.tie === 'member' && a.trust < needed)
@@ -287,19 +335,18 @@ export function raisePosture(state, data, log) {
       .map((a) => a.name)
     log({
       kind: 'ally warn',
-      text: fill(data.reactions.posture.blocked, {
+      text: fill(texts.blocked, {
         list: opposed.join(', ') || 'several members',
       }),
     })
-    // Lobbying the alliance takes as long as moving forces would have
+    // Lobbying allies takes as long as moving forces would have
     state.posture.raiseReadyAt =
-      state.simMinutes + POSTURE.raiseCooldownHours * 60
+      state.simMinutes + rules.raiseCooldownHours * 60
     return false
   }
 
   state.rung = newRung
-  state.posture.raiseReadyAt =
-    state.simMinutes + POSTURE.raiseCooldownHours * 60
+  state.posture.raiseReadyAt = state.simMinutes + rules.raiseCooldownHours * 60
   applyEffects(state, {
     tension: 3 + newRung,
     support: newRung <= 4 ? 2 : -1,
@@ -312,7 +359,7 @@ export function raisePosture(state, data, log) {
   })
   log({
     kind: 'posture',
-    text: fill(data.reactions.posture.raise, { rung: data.rungs[newRung - 1] }),
+    text: fill(texts.raise, { rung: data.rungs[newRung - 1] }),
   })
   reviewAllies(state, data, log)
   return true
@@ -320,14 +367,11 @@ export function raisePosture(state, data, log) {
 
 export function standDown(state, data, log) {
   if (!standDownStatus(state).ok) return false
-  state.posture.pending = {
-    doneAt: state.simMinutes + POSTURE.standDownHours * 60,
-  }
+  const hours = rulesFor(state, data).posture.standDownHours
+  state.posture.pending = { doneAt: state.simMinutes + hours * 60 }
   log({
     kind: 'posture',
-    text: fill(data.reactions.posture.standDownStart, {
-      hours: POSTURE.standDownHours,
-    }),
+    text: fill(textsFor(state, data).posture.standDownStart, { hours }),
   })
   return true
 }

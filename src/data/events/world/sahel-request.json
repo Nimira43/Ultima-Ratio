@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "sahel_request",
+  "region": "sahel",
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "confidence": 75,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [1, 15],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 35,
+  "variants": {
+    "nato": {
+      "title": "Massacre claims in the Sahel",
+      "source": "State Department",
+      "briefing": "A UN report accuses Russian contractors serving a Sahel junta of killing dozens of villagers. Neighbouring governments ask Washington to act. The junta says it is fighting jihadists that the West failed to defeat.",
+      "options": [
+        {
+          "id": "sanctions",
+          "label": "Push for a UN inquiry and sanctions",
+          "advice": "UN Ambassador: \"Put the evidence in front of the world.\"",
+          "outcome": {
+            "text": "Russia vetoes. The junta digs in.",
+            "effects": {
+              "tension": 1,
+              "strongmen": {
+                "sahel_junta": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "aid",
+          "label": "Offer the junta aid if it drops the contractors",
+          "advice": "Secretary of State: \"They chose Moscow because we left. Make a better offer.\"",
+          "outcome": {
+            "text": "The junta is tempted. Its Russian guards are not pleased.",
+            "effects": {
+              "strongmen": {
+                "sahel_junta": -15
+              },
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "stay",
+          "label": "Stay out",
+          "advice": "Secretary of Defense: \"We have no forces there any more and no good options.\"",
+          "outcome": {
+            "text": "Nothing changes."
+          }
+        }
+      ],
+      "defaultOption": "stay",
+      "defaultNote": "If you do not decide, the US will stay out.",
+      "timeoutNote": "The US stays out."
+    },
+    "russia": {
+      "title": "The Sahel junta asks for more",
+      "source": "GRU",
+      "briefing": "Rebels are advancing on the capital of a Sahel junta that relies on Russian contractors. The junta wants a thousand more fighters, and offers gold-mining rights in return.",
+      "options": [
+        {
+          "id": "send",
+          "label": "Send the fighters",
+          "advice": "Defence Minister: \"Our word keeps him in power, and that keeps others trusting us.\"",
+          "outcome": {
+            "text": "The rebels are pushed back. The gold starts flowing.",
+            "effects": {
+              "strongmen": {
+                "sahel_junta": 15
+              },
+              "economy": 1,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "pay",
+          "label": "Send half, demand payment first",
+          "advice": "Finance Minister: \"Gold first. Then guns.\"",
+          "outcome": {
+            "text": "The junta pays, resentfully.",
+            "effects": {
+              "strongmen": {
+                "sahel_junta": -8
+              },
+              "economy": 2
+            }
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Pull the contractors out",
+          "advice": "Security Council Secretary: \"We need every man at home.\"",
+          "outcome": {
+            "text": "The junta looks for a new patron.",
+            "effects": {
+              "strongmen": {
+                "sahel_junta": -30
+              },
+              "economy": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "pay",
+      "defaultNote": "If you do not decide, Russia will demand payment before sending more.",
+      "timeoutNote": "Russia demands payment before sending more."
+    }
+  }
+}

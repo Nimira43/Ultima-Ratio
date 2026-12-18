@@ -1,0 +1,94 @@
+{
+  "id": "bombers_over_gotland",
+  "title": "Bombers over Gotland",
+  "region": "baltic",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 25,
+  "briefing": "Days after the submarine incident, two Russian bombers with fighter escort are flying a mock attack profile towards Gotland. Swedish jets are airborne. Stockholm asks whether allied fighters will join them.",
+  "source": "Ally (Sweden), air defence radar",
+  "confidence": 80,
+  "truthChance": 0.25,
+  "mapView": {
+    "center": [18.5, 57.5],
+    "zoom": 5.5
+  },
+  "conditions": {
+    "flags": ["baltic_standoff"],
+    "tension": [30, null]
+  },
+  "weight": 4,
+  "repeatable": true,
+  "repeatAfterDays": 15,
+  "infoActions": [
+    {
+      "id": "profile",
+      "label": "Ask NATO air command about the flight profile",
+      "cost": 5,
+      "type": "sensor",
+      "accuracy": 0.8,
+      "confidence": 85,
+      "positive": "The bombers are flying with weapons bay doors opening on approach: this goes beyond a show.",
+      "negative": "The profile matches past rehearsal flights. It is meant to be seen."
+    }
+  ],
+  "options": [
+    {
+      "id": "join",
+      "label": "Send allied fighters alongside the Swedes",
+      "advice": "Defence Secretary: \"They need to see we fly together.\"",
+      "ifTrue": {
+        "text": "Allied and Russian fighters fly within metres of each other for twenty minutes. The bombers turn away; everyone lands safely, but only just.",
+        "effects": {
+          "tension": 9,
+          "rivals": {
+            "russia": 5
+          },
+          "allies": {
+            "sweden": 8
+          },
+          "alliesByStance": {
+            "firm": 2,
+            "cautious": -2
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Swedish and allied fighters escort the bombers away. The images of joint patrols reassure the region.",
+        "effects": {
+          "tension": 3,
+          "allies": {
+            "sweden": 8,
+            "finland": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "sweden_only",
+      "label": "Let Sweden handle it, with allied radar support",
+      "advice": "National Security Adviser: \"Sweden can do this. We watch and support.\"",
+      "ifTrue": {
+        "text": "Swedish jets are outnumbered and harassed. Stockholm asks pointed questions about what alliance membership means.",
+        "effects": {
+          "tension": 5,
+          "allies": {
+            "sweden": -8
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Swedish jets escort the bombers away without help. Stockholm is quietly proud.",
+        "effects": {
+          "tension": 1,
+          "allies": {
+            "sweden": 2
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "sweden_only",
+  "defaultNote": "If you do not decide, Sweden will handle the intercept alone with allied radar support.",
+  "timeoutNote": "Sweden handles the intercept with allied radar support."
+}

@@ -1,0 +1,99 @@
+{
+  "id": "baltic_gps_jamming",
+  "title": "Airliner loses GPS over the Baltic",
+  "region": "baltic",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 30,
+  "briefing": "An airliner carrying 180 passengers lost satellite navigation over the Baltic and strayed towards Kaliningrad’s airspace before landing safely in Riga. Jamming in the region has been getting worse for months. Estonia wants the alliance to respond.",
+  "source": "Ally (Estonia), civil aviation",
+  "confidence": 75,
+  "truthChance": 0.7,
+  "mapView": {
+    "center": [21, 57],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [15, 70]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 15,
+  "infoActions": [
+    {
+      "id": "locate",
+      "label": "Triangulate the jamming source",
+      "cost": 10,
+      "type": "sensor",
+      "accuracy": 0.85,
+      "confidence": 85,
+      "positive": "The interference comes from a military site in Kaliningrad.",
+      "negative": "The interference is diffuse. It may be spillover from exercises."
+    }
+  ],
+  "options": [
+    {
+      "id": "expose",
+      "label": "Publish the evidence and demand it stops",
+      "advice": "Secretary of State: \"Name it, shame it, and make it stop.\"",
+      "ifTrue": {
+        "text": "Moscow denies everything, but the jamming eases for a few weeks.",
+        "effects": {
+          "tension": 3,
+          "allies": {
+            "estonia": 6,
+            "finland": 3
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Experts question the evidence, and the story fizzles out.",
+        "effects": {
+          "tension": 2,
+          "alliesByStance": {
+            "cautious": -2
+          }
+        }
+      }
+    },
+    {
+      "id": "counter",
+      "label": "Answer with electronic countermeasures",
+      "advice": "Chairman of the Joint Chiefs: \"Jam the jammers.\"",
+      "outcome": {
+        "text": "Electronic warfare units go to work. The airspace gets quieter, and the electronic war gets louder.",
+        "effects": {
+          "tension": 8,
+          "rung": 3,
+          "rivals": {
+            "russia": 3
+          },
+          "alliesByStance": {
+            "firm": 2,
+            "cautious": -3
+          }
+        }
+      }
+    },
+    {
+      "id": "reroute",
+      "label": "Reroute civil flights and leave it there",
+      "advice": "National Security Adviser: \"Keep passengers safe. Don’t escalate over a radio signal.\"",
+      "outcome": {
+        "text": "Airlines reroute at extra cost. The Baltic states feel they have been left to cope alone.",
+        "effects": {
+          "tension": -1,
+          "economy": -1,
+          "allies": {
+            "estonia": -6,
+            "latvia": -3,
+            "lithuania": -3
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "reroute",
+  "defaultNote": "If you do not decide, aviation authorities will reroute civil flights.",
+  "timeoutNote": "Aviation authorities reroute civil flights."
+}

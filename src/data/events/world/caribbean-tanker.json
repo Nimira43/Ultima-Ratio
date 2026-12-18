@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "caribbean_tanker",
+  "region": "caribbean",
+  "hotspot": "caribbean",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "confidence": 85,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-66, 13],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "variants": {
+    "nato": {
+      "title": "Sanctioned oil bound for China",
+      "source": "Coast Guard and Treasury",
+      "briefing": "The Coast Guard has stopped a tanker carrying oil from a sanctioned Caribbean state to China. The ship is Panamanian-flagged and Chinese-chartered. Beijing demands its release.",
+      "options": [
+        {
+          "id": "seize",
+          "label": "Seize the cargo",
+          "advice": "Treasury Secretary: \"Sanctions with no teeth aren’t sanctions.\"",
+          "outcome": {
+            "text": "The cargo is seized. Beijing protests and the oil state’s leader turns to Moscow for protection.",
+            "effects": {
+              "hotspots": {
+                "caribbean": 8
+              },
+              "tension": 4,
+              "economy": 1,
+              "strongmen": {
+                "caribbean_leader": -10
+              }
+            }
+          }
+        },
+        {
+          "id": "release",
+          "label": "Release it with a warning",
+          "advice": "Secretary of State: \"Not worth a fight with China at sea.\"",
+          "outcome": {
+            "text": "The tanker sails on. Hawks call it surrender.",
+            "effects": {
+              "hotspots": {
+                "caribbean": -4
+              },
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "deal",
+          "label": "Offer the oil state sanctions relief for free elections",
+          "advice": "National Security Adviser: \"Peel him away from Beijing.\"",
+          "outcome": {
+            "text": "The leader is tempted. Beijing’s loans look less attractive.",
+            "effects": {
+              "strongmen": {
+                "caribbean_leader": -15
+              },
+              "hotspots": {
+                "caribbean": -6
+              },
+              "support": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "release",
+      "defaultNote": "If you do not decide, the tanker will be released.",
+      "timeoutNote": "The tanker is released."
+    },
+    "russia": {
+      "title": "Beijing asks for escorts",
+      "source": "Foreign Ministry",
+      "briefing": "American ships are stopping tankers that carry oil from a Caribbean partner state to China. Beijing asks whether the Russian navy will escort them.",
+      "options": [
+        {
+          "id": "escort",
+          "label": "Escort the tankers",
+          "advice": "Commander of the Navy: \"Freedom of navigation works both ways.\"",
+          "outcome": {
+            "text": "Russian warships escort the next tanker. An American cutter shadows it all the way.",
+            "effects": {
+              "hotspots": {
+                "caribbean": 12
+              },
+              "tension": 5,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "oil",
+          "label": "Offer Beijing Russian oil instead",
+          "advice": "Finance Minister: \"Why defend their supply when we can be it?\"",
+          "outcome": {
+            "text": "Beijing signs for more Russian crude. The Caribbean partner feels abandoned.",
+            "effects": {
+              "economy": 3,
+              "strongmen": {
+                "caribbean_leader": -6
+              }
+            }
+          }
+        },
+        {
+          "id": "refuse",
+          "label": "Decline politely",
+          "advice": "Foreign Minister: \"Not our fight, not our ocean.\"",
+          "outcome": {
+            "text": "Beijing takes note."
+          }
+        }
+      ],
+      "defaultOption": "refuse",
+      "defaultNote": "If you do not decide, Moscow will decline.",
+      "timeoutNote": "Moscow declines."
+    }
+  }
+}

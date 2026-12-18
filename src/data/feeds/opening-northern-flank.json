@@ -1,0 +1,51 @@
+{
+  "id": "opening-northern-flank",
+  "items": [
+    {
+      "atHours": 10,
+      "text": "NATO announces its largest exercise in Northern Europe for decades, with forces from thirty countries.",
+      "src": "Open source",
+      "conf": "high",
+      "effects": {
+        "tension": 5
+      }
+    },
+    {
+      "atHours": 30,
+      "text": "A Finnish court refuses to release a tanker carrying Russian oil detained last month.",
+      "src": "Foreign Ministry",
+      "conf": "high",
+      "effects": {
+        "tension": 3,
+        "economy": -1
+      }
+    },
+    {
+      "atHours": 50,
+      "text": "NATO jets intercept one of your reconnaissance aircraft over the Baltic.",
+      "src": "Air Force",
+      "conf": "high",
+      "effects": {
+        "tension": 3
+      }
+    },
+    {
+      "atHours": 56,
+      "text": "Beijing urges \"all parties\" to show restraint, and quietly increases its oil purchases.",
+      "src": "Embassy in Beijing",
+      "conf": "high",
+      "effects": {
+        "economy": 1
+      }
+    },
+    {
+      "atHours": 62,
+      "text": "US strategic bombers arrive at a base in Norway to take part in the exercise.",
+      "src": "Military intelligence (GRU)",
+      "conf": "medium",
+      "effects": {
+        "tension": 5
+      }
+    }
+  ]
+}

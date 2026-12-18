@@ -1,0 +1,83 @@
+{
+  "id": "us_bombers_barents",
+  "title": "US bombers over the Barents Sea",
+  "region": "barents",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 20,
+  "briefing": "US strategic bombers are flying towards your airspace over the Barents Sea. They have done this on exercises before, but this time a large fleet of tankers is with them.",
+  "source": "Air defence radar",
+  "confidence": 85,
+  "truthChance": 0.2,
+  "mapView": {
+    "center": [35, 71],
+    "zoom": 4
+  },
+  "conditions": {
+    "tension": [20, 90]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "infoActions": [
+    {
+      "id": "track",
+      "label": "Ask air defence for the full track picture",
+      "cost": 4,
+      "type": "sensor",
+      "accuracy": 0.85,
+      "confidence": 85,
+      "positive": "The bombers are flying straight for your airspace.",
+      "negative": "The bombers are turning to fly along the boundary, as on past flights."
+    }
+  ],
+  "options": [
+    {
+      "id": "intercept",
+      "label": "Routine intercept and escort",
+      "advice": "Air Force Commander: \"Escort them. Professionally.\"",
+      "ifTrue": {
+        "text": "Your fighters meet the bombers at the boundary and escort them away. Everyone lands safely.",
+        "effects": {
+          "tension": 3
+        }
+      },
+      "ifFalse": {
+        "text": "A routine intercept. The bombers turn for Norway.",
+        "effects": {
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "aggressive",
+      "label": "Order a close, aggressive intercept",
+      "advice": "Defence Minister: \"Make the crews remember it.\"",
+      "outcome": {
+        "text": "A fighter passes metres in front of a bomber’s nose. Video of it is everywhere by morning.",
+        "effects": {
+          "tension": 7,
+          "rivals": {
+            "nato": 3
+          },
+          "support": 3
+        }
+      }
+    },
+    {
+      "id": "air_defence",
+      "label": "Put northern air defences on full alert",
+      "advice": "Chief of the General Staff: \"If they cross, we must be ready.\"",
+      "outcome": {
+        "text": "Air defences go to full alert across the north. Norway notices, and so does NATO.",
+        "effects": {
+          "tension": 6,
+          "rung": 3,
+          "support": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "intercept",
+  "defaultNote": "If you do not decide, the Air Force will carry out a routine intercept.",
+  "timeoutNote": "The Air Force carries out a routine intercept."
+}

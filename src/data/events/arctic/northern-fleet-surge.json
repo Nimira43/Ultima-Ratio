@@ -1,0 +1,117 @@
+{
+  "id": "northern_fleet_surge",
+  "title": "Northern Fleet submarines put to sea",
+  "region": "barents",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "Several Northern Fleet submarines have left the Kola Peninsula within a day. It could be a scheduled exercise, or ballistic missile submarines dispersing to sea, which is what a navy does before a war.",
+  "source": "Signals and satellite intelligence",
+  "confidence": 60,
+  "truthChance": 0.3,
+  "mapView": {
+    "center": [40, 71],
+    "zoom": 3.5
+  },
+  "conditions": {
+    "tension": [40, null]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 20,
+  "infoActions": [
+    {
+      "id": "sensors",
+      "label": "Ask for underwater sensor data",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.8,
+      "confidence": 80,
+      "positive": "The patterns match missile submarines heading under the ice.",
+      "negative": "The patterns match attack submarines on a routine exercise."
+    },
+    {
+      "id": "hotline",
+      "label": "Ask Moscow directly",
+      "cost": 15,
+      "type": "statement",
+      "ifTrue": {
+        "text": "Moscow calls it a \"routine readiness check\" and asks the same question about your submarines."
+      },
+      "ifFalse": {
+        "text": "Moscow says the exercise was notified weeks ago, and sends the paperwork.",
+        "effects": {
+          "tension": -2
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "track",
+      "label": "Track them with attack submarines and aircraft",
+      "advice": "Chairman of the Joint Chiefs: \"Find them, follow them, say nothing.\"",
+      "ifTrue": {
+        "text": "Your submarines settle in behind theirs under the ice. A quiet, dangerous game begins.",
+        "effects": {
+          "tension": 3,
+          "economy": -1
+        }
+      },
+      "ifFalse": {
+        "text": "After ten days at sea, the boats return to port.",
+        "effects": {
+          "tension": 1,
+          "economy": -1
+        }
+      }
+    },
+    {
+      "id": "match",
+      "label": "Send our own missile submarines to sea",
+      "advice": "Defence Secretary: \"Never let them out-posture us.\"",
+      "outcome": {
+        "text": "Both sides now have more missiles at sea than at any time in years.",
+        "effects": {
+          "tension": 10,
+          "rung": 5,
+          "rivals": {
+            "russia": 5
+          },
+          "alliesByStance": {
+            "cautious": -3,
+            "independent": -2
+          }
+        }
+      }
+    },
+    {
+      "id": "talks",
+      "label": "Propose talks on submarine deployments",
+      "advice": "Secretary of State: \"Say out loud what both sides are thinking.\"",
+      "ifTrue": {
+        "text": "Moscow agrees to talks, but keeps its boats at sea.",
+        "effects": {
+          "tension": -3,
+          "support": -2,
+          "alliesByStance": {
+            "firm": -2,
+            "cautious": 2
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Moscow welcomes talks and publishes the exercise schedule. The temperature drops.",
+        "effects": {
+          "tension": -6,
+          "alliesByStance": {
+            "cautious": 2
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "track",
+  "defaultNote": "If you do not decide, the Navy will track the submarines under standing orders.",
+  "timeoutNote": "The Navy tracks the submarines under standing orders."
+}

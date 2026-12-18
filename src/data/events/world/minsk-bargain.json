@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "minsk_bargain",
+  "region": "belarus",
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [28, 53.7],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "variants": {
+    "nato": {
+      "title": "Minsk offers a trade",
+      "source": "State Department",
+      "briefing": "The government of Belarus offers to free 50 political prisoners in return for lifting sanctions on its potash exports. Poland and Lithuania, on its border, are wary.",
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept the trade",
+          "advice": "Secretary of State: \"Fifty people go home. That matters.\"",
+          "outcome": {
+            "text": "The prisoners cross into Lithuania. Minsk gets a little room to breathe away from Moscow.",
+            "effects": {
+              "support": 2,
+              "tension": -2,
+              "allies": {
+                "poland": -3,
+                "lithuania": -3
+              }
+            }
+          }
+        },
+        {
+          "id": "more",
+          "label": "Demand all prisoners",
+          "advice": "National Security Adviser: \"Do not sell sanctions cheaply.\"",
+          "outcome": {
+            "text": "Minsk walks away, for now."
+          }
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse to bargain with Minsk",
+          "advice": "Secretary of Defense: \"It hosts Russian forces. Do not reward it.\"",
+          "outcome": {
+            "text": "Minsk turns back to Moscow.",
+            "effects": {
+              "allies": {
+                "poland": 2,
+                "lithuania": 2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "more",
+      "defaultNote": "If you do not decide, the US will demand all prisoners.",
+      "timeoutNote": "The US demands all prisoners."
+    },
+    "russia": {
+      "title": "Minsk names its price",
+      "source": "Embassy in Minsk",
+      "briefing": "Belarus’s leader wants cheaper gas and a new loan. He is also quietly talking to Washington about trading prisoners for sanctions relief. His loyalty is a bargain, and he is reminding you of the price.",
+      "options": [
+        {
+          "id": "pay",
+          "label": "Pay him",
+          "advice": "Finance Minister: \"Cheaper than finding a new Belarus.\"",
+          "outcome": {
+            "text": "The gas discount is signed. Minsk is all smiles.",
+            "effects": {
+              "allies": {
+                "belarus": 10
+              },
+              "economy": -3
+            }
+          }
+        },
+        {
+          "id": "remind",
+          "label": "Remind him who keeps him in power",
+          "advice": "Security Council Secretary: \"Without us he lasts a week.\"",
+          "outcome": {
+            "text": "He complies in public. In private, he talks to Washington again.",
+            "effects": {
+              "allies": {
+                "belarus": -14
+              },
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "troops",
+          "label": "Offer more troops for his security instead of money",
+          "advice": "Defence Minister: \"Protection, not cash. And our troops stay.\"",
+          "outcome": {
+            "text": "He accepts, unhappily. NATO notes more Russian troops on its border.",
+            "effects": {
+              "allies": {
+                "belarus": 4
+              },
+              "tension": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "pay",
+      "defaultNote": "If you do not decide, the Finance Ministry will pay.",
+      "timeoutNote": "The Finance Ministry pays."
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "kashmir_strikes",
+  "region": "kashmir",
+  "hotspot": "kashmir",
+  "band": "critical",
+  "deadlineMinutes": 45,
+  "confidence": 75,
+  "truthChance": 0.4,
+  "mapView": {
+    "center": [72, 31],
+    "zoom": 3.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "repeatable": true,
+  "repeatAfterDays": 20,
+  "variants": {
+    "nato": {
+      "title": "India strikes inside Pakistan",
+      "source": "NRO satellites and CIA",
+      "briefing": "Indian aircraft have struck what Delhi calls militant camps inside Pakistan. Pakistan has shot down two jets and satellites show its nuclear-capable missile units leaving garrison. Islamabad says it will answer \"at a time of its choosing\".",
+      "options": [
+        {
+          "id": "hotline",
+          "label": "Call both leaders and offer satellite proof of de-escalation",
+          "advice": "Chairman of the Joint Chiefs: \"Show each of them the other is pulling back. Fear runs on missing information.\"",
+          "outcome": {
+            "text": "Both capitals accept American imagery of the other’s missile units. The convoys stop.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -18
+              },
+              "tension": -3
+            }
+          }
+        },
+        {
+          "id": "beijing",
+          "label": "Ask Beijing to restrain Islamabad, jointly",
+          "advice": "Secretary of State: \"China has more pull in Islamabad than anyone. Make this a joint call.\"",
+          "ifTrue": {
+            "text": "Beijing agrees. A rare joint US–China statement calls for a ceasefire, and it works.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -22
+              },
+              "tension": -4
+            }
+          },
+          "ifFalse": {
+            "text": "Beijing refuses to be seen siding with Washington against its partner.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 4
+              },
+              "tension": 2,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Pakistan publicly against any nuclear move",
+          "advice": "National Security Adviser: \"Draw the line in public.\"",
+          "outcome": {
+            "text": "Islamabad calls it American bullying and its missile units stay in the field.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 8
+              },
+              "tension": 4,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "hotline",
+      "defaultNote": "If you do not decide, the State Department will issue a standard call for restraint.",
+      "timeoutNote": "A standard call for restraint goes out. Nobody listens.",
+      "infoActions": [
+        {
+          "id": "alert",
+          "label": "Ask whether the missile units are armed",
+          "cost": 10,
+          "type": "sensor",
+          "accuracy": 0.65,
+          "confidence": 60,
+          "positive": "Signals suggest warheads have been mated to missiles.",
+          "negative": "The convoys look like dispersal for survival, not preparation to launch."
+        }
+      ]
+    },
+    "russia": {
+      "title": "India strikes inside Pakistan",
+      "source": "GRU and embassy in Islamabad",
+      "briefing": "Indian aircraft, some of them Russian-built, have struck inside Pakistan. Pakistan says it shot down two jets and its nuclear-capable missile units are on the move. Beijing asks Moscow to \"stand together\" for a ceasefire. Delhi asks for spare parts.",
+      "options": [
+        {
+          "id": "summit",
+          "label": "Call both leaders and offer a ceasefire summit in Moscow",
+          "advice": "Foreign Minister: \"A summit in Moscow would remind the world who keeps order in Asia.\"",
+          "outcome": {
+            "text": "Both accept, in principle. The shooting stops while lawyers argue over the venue.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -15
+              },
+              "support": 3,
+              "tension": -2
+            }
+          }
+        },
+        {
+          "id": "beijing",
+          "label": "Make a joint ceasefire call with Beijing",
+          "advice": "Security Council Secretary: \"Together we can make both of them listen.\"",
+          "ifTrue": {
+            "text": "A joint Russian–Chinese call lands in both capitals. Delhi is irritated, but the guns fall silent.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -20
+              },
+              "tension": -3
+            }
+          },
+          "ifFalse": {
+            "text": "Delhi sees the joint call as taking Pakistan’s side, and orders more strikes.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 10
+              },
+              "tension": 3
+            }
+          }
+        },
+        {
+          "id": "parts",
+          "label": "Send the spare parts India asked for",
+          "advice": "Defence Minister: \"A customer at war is a customer for life.\"",
+          "outcome": {
+            "text": "The parts fly out overnight. Beijing’s ambassador asks for an explanation.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 10
+              },
+              "tension": 3,
+              "economy": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "summit",
+      "defaultNote": "If you do not decide, the Foreign Ministry will offer a summit in Moscow.",
+      "timeoutNote": "The Foreign Ministry offers a summit in Moscow."
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "balkan_referendum",
+  "region": "balkans",
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "confidence": 85,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [18.4, 44],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "variants": {
+    "nato": {
+      "title": "A secession referendum in the Balkans",
+      "source": "State Department and EU",
+      "briefing": "A nationalist leader in the western Balkans has called a referendum on breaking away from his country. He is backed by Moscow. The EU asks Washington to stand with it.",
+      "options": [
+        {
+          "id": "firm",
+          "label": "Back EU sanctions and reinforce the peacekeepers",
+          "advice": "Secretary of State: \"This is where Europe’s last wars began.\"",
+          "outcome": {
+            "text": "The peacekeepers are reinforced. The leader calls it occupation.",
+            "effects": {
+              "strongmen": {
+                "balkan_leader": -12
+              },
+              "tension": 3,
+              "cohesion": 2
+            }
+          }
+        },
+        {
+          "id": "buy",
+          "label": "Offer him EU money to call it off",
+          "advice": "National Security Adviser: \"His loyalty to Moscow is for sale. Outbid them.\"",
+          "outcome": {
+            "text": "He postpones the vote and sends his bill to Brussels.",
+            "effects": {
+              "strongmen": {
+                "balkan_leader": -20
+              },
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "eu",
+          "label": "Leave it to the EU",
+          "advice": "Secretary of Defense: \"Europe can handle its own backyard.\"",
+          "outcome": {
+            "text": "Brussels is irritated, and divided.",
+            "effects": {
+              "cohesion": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "eu",
+      "defaultNote": "If you do not decide, the US will leave it to the EU.",
+      "timeoutNote": "The US leaves it to the EU."
+    },
+    "russia": {
+      "title": "A Balkan ally wants backing",
+      "source": "Foreign Ministry",
+      "briefing": "A nationalist leader in the western Balkans, a reliable friend of Moscow, has called a secession referendum. He asks Russia to recognise the result in advance and block Western action at the UN.",
+      "options": [
+        {
+          "id": "back",
+          "label": "Back him fully",
+          "advice": "Foreign Minister: \"The West redrew borders there when it suited them.\"",
+          "outcome": {
+            "text": "Russia pledges recognition. NATO reinforces its peacekeepers.",
+            "effects": {
+              "strongmen": {
+                "balkan_leader": 12
+              },
+              "tension": 4,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "delay",
+          "label": "Counsel delay",
+          "advice": "Security Council Secretary: \"A frozen dispute is more useful than a war.\"",
+          "outcome": {
+            "text": "He postpones, disappointed.",
+            "effects": {
+              "strongmen": {
+                "balkan_leader": -6
+              }
+            }
+          }
+        },
+        {
+          "id": "drop",
+          "label": "Abandon him",
+          "advice": "Finance Minister: \"He is expensive and will not win.\"",
+          "outcome": {
+            "text": "He turns to Brussels for money.",
+            "effects": {
+              "strongmen": {
+                "balkan_leader": -25
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "delay",
+      "defaultNote": "If you do not decide, Moscow will counsel delay.",
+      "timeoutNote": "Moscow counsels delay."
+    }
+  }
+}

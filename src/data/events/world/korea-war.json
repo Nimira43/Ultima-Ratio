@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "korea_war",
+  "region": "korea",
+  "hotspot": "korea",
+  "band": "critical",
+  "deadlineMinutes": 30,
+  "confidence": 90,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [127, 38],
+    "zoom": 4
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "variants": {
+    "nato": {
+      "title": "War in Korea",
+      "source": "US Forces Korea",
+      "briefing": "North Korean artillery is shelling Seoul and its troops are probing the DMZ. 28,000 American troops are in the line of fire. Treaty obligations are clear. North Korea has nuclear weapons.",
+      "options": [
+        {
+          "id": "fight",
+          "label": "Fight alongside South Korea",
+          "advice": "Secretary of Defense: \"We are already in it. Our troops are being shelled.\"",
+          "outcome": {
+            "text": "American air power joins the battle. The North’s advance stalls. Beijing mobilises along the Yalu.",
+            "effects": {
+              "hotspots": {
+                "korea": -10
+              },
+              "tension": 10,
+              "support": 3,
+              "allies": {
+                "south_korea": 10,
+                "japan": 5
+              },
+              "rung": 5
+            }
+          }
+        },
+        {
+          "id": "defend",
+          "label": "Hold the line, do not cross the DMZ",
+          "advice": "Chairman of the Joint Chiefs: \"Defend the South. Give Pyongyang no reason to think we are coming for it.\"",
+          "outcome": {
+            "text": "The line holds. The war grinds on in the hills.",
+            "effects": {
+              "hotspots": {
+                "korea": -4
+              },
+              "tension": 5,
+              "allies": {
+                "south_korea": 4
+              },
+              "rung": 4
+            }
+          }
+        },
+        {
+          "id": "beijing",
+          "label": "Ask Beijing to stop it, and offer something in return",
+          "advice": "Secretary of State: \"China does not want this war on its border either.\"",
+          "outcome": {
+            "text": "Beijing agrees to try, and names a price over Taiwan.",
+            "effects": {
+              "hotspots": {
+                "korea": -18
+              },
+              "tension": -2,
+              "support": -4,
+              "allies": {
+                "south_korea": -6
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "defend",
+      "defaultNote": "If you do not decide, US forces will defend the South without crossing the DMZ.",
+      "timeoutNote": "US forces defend the South without crossing the DMZ."
+    },
+    "russia": {
+      "title": "War in Korea",
+      "source": "General Staff",
+      "briefing": "War has broken out in Korea. Russia’s defence treaty with Pyongyang promises help. American forces are fighting the North. Vladivostok is 130 km from the North Korean border.",
+      "options": [
+        {
+          "id": "honour",
+          "label": "Honour the treaty with arms and advisers",
+          "advice": "Defence Minister: \"If we abandon them, who will trust a Russian treaty?\"",
+          "outcome": {
+            "text": "Russian supplies cross the border. Washington warns Moscow directly.",
+            "effects": {
+              "hotspots": {
+                "korea": 8
+              },
+              "tension": 8,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "words",
+          "label": "Condemn the Americans and send nothing",
+          "advice": "Foreign Minister: \"Words are cheap and keep us out of the fire.\"",
+          "outcome": {
+            "text": "Pyongyang feels betrayed. The West is relieved.",
+            "effects": {
+              "hotspots": {
+                "korea": -2
+              },
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "broker",
+          "label": "Broker a ceasefire with Beijing",
+          "advice": "Security Council Secretary: \"End it before it reaches our border.\"",
+          "outcome": {
+            "text": "Moscow and Beijing press Pyongyang hard. The shelling slackens.",
+            "effects": {
+              "hotspots": {
+                "korea": -18
+              },
+              "tension": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "words",
+      "defaultNote": "If you do not decide, Russia will condemn the war and send nothing.",
+      "timeoutNote": "Russia condemns the war and sends nothing."
+    }
+  }
+}

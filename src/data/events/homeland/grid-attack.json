@@ -1,0 +1,119 @@
+{
+  "id": "grid_cyberattack",
+  "title": "Blackout in the eastern states",
+  "region": "us_east",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 60,
+  "briefing": "Power has failed across parts of three eastern states in freezing weather. Early signs point to malicious code in grid control systems, similar to tools linked to Russian military hackers. Millions are without heat.",
+  "source": "Department of Energy and Cyber Command",
+  "confidence": 55,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-78, 40],
+    "zoom": 4
+  },
+  "conditions": {
+    "tension": [25, null]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "infoActions": [
+    {
+      "id": "forensics",
+      "label": "Ask Cyber Command for attribution",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "The code and servers match a Russian military intelligence unit.",
+      "negative": "The tools are known, but criminal groups have copied them. Attribution is weak."
+    }
+  ],
+  "options": [
+    {
+      "id": "retaliate",
+      "label": "Strike back at Russian infrastructure",
+      "advice": "Defence Secretary: \"They hit our homes. We answer in kind.\"",
+      "ifTrue": {
+        "text": "Lights flicker across a Russian city. Moscow vows a response.",
+        "effects": {
+          "tension": 12,
+          "rung": 3,
+          "rivals": {
+            "russia": 3
+          },
+          "support": 4,
+          "alliesByStance": {
+            "cautious": -3
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Moscow produces evidence that a criminal gang was behind the attack. Your strike looks reckless.",
+        "effects": {
+          "tension": 14,
+          "rung": 3,
+          "rivals": {
+            "russia": 4
+          },
+          "support": -3,
+          "alliesByStance": {
+            "cautious": -5,
+            "independent": -4
+          }
+        }
+      }
+    },
+    {
+      "id": "attribute",
+      "label": "Attribute publicly and coordinate sanctions",
+      "advice": "Secretary of State: \"Make them pay with allies, not alone.\"",
+      "ifTrue": {
+        "text": "Allies join new sanctions. Moscow denies everything.",
+        "effects": {
+          "tension": 5,
+          "rivals": {
+            "russia": 2
+          },
+          "economy": -1,
+          "alliesByStance": {
+            "firm": 2
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Doubts about the attribution undercut the sanctions, and some allies hold back.",
+        "effects": {
+          "tension": 3,
+          "support": -2,
+          "alliesByStance": {
+            "cautious": -2
+          }
+        }
+      }
+    },
+    {
+      "id": "restore",
+      "label": "Restore power first and investigate quietly",
+      "advice": "National Security Adviser: \"Get the lights back on. Then decide.\"",
+      "ifTrue": {
+        "text": "Power returns in two days. Critics call your silence weakness.",
+        "effects": {
+          "support": -2
+        }
+      },
+      "ifFalse": {
+        "text": "Investigators trace the attack to a criminal gang. Your caution looks wise.",
+        "effects": {
+          "support": 3,
+          "tension": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "restore",
+  "defaultNote": "If you do not decide, agencies will focus on restoring power.",
+  "timeoutNote": "Agencies focus on restoring power."
+}

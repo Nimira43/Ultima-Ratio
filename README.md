@@ -1,4 +1,6 @@
-# Ultima Ratio — prototype
+# Ultima Ratio
+
+## by Nick Rabone
 
 A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
 
@@ -26,28 +28,42 @@ src/
     validate.js    checks the data at startup (dev only)
     conditions.js  "when" conditions and chances
     effects.js     applies effects and outcomes to the state
-    director.js    scenario start, follow-ups, scheduled endings
+    director.js    picks crises and bulletins; scenario start, follow-ups
     sim.js         the hourly simulation and your posture actions
+    calendar.js    the US electoral calendar
+    world.js       flashpoints between other countries, and strongmen's bargains
+    variants.js    shared events: each side's version of one crisis
   data/
     events/        one JSON file per crisis, grouped by region
-      baltic/sub-contact.json
-      global/launch-warning.json
+      baltic/        submarine, cable sabotage, Kaliningrad transit, GPS jamming, bombers over Gotland
+      arctic/        bombers off Alaska, Svalbard trawler, Northern Fleet surge
+      indo-pacific/  Taiwan Strait transit, drill or blockade, reef resupply
+      homeland/      grid cyberattack, early-warning satellite
+      global/        launch warning
+      russia/        the Russian campaign (10 crises)
+      world/         flashpoints, wildcard states and strongmen, shared by both sides (20 crises)
     feeds/         timed background reports
     scenarios/     starting setup: side, tension, feeds, scheduled events
     schema/        JSON Schema for event files
     endings.json
-    powers.json    NATO, Russia, China starting values
+    powers.json    the three sides: starting values, AI doctrine, and the rules you play by
     allies.json    every ally: ISO code, bloc, member or partner, groups
     rungs.json     the escalation ladder
-    reactions.json feed texts for allies, rivals, posture and the home front
+    regions.json   map regions events can point at
+    bulletins.json short feed reports the director drops between crises
+    reactions.json feed texts: rivals, plus per side allies, posture, home front, calendar
+    hotspots.json  flashpoints: Kashmir, the Gulf, Red Sea shipping, Korea, the Caribbean
+    strongmen.json fictional rulers tied to a patron by a bargain
+    wildcards.json states outside every bloc (Iran, Venezuela, Cuba, Yemen, Eritrea, Somalia, CAR)
 ```
 
 ## Adding an event
 
 1. Create a JSON file in `src/data/events/<region>/`. It is picked up automatically, so there's no list to update.
 2. VS Code gives autocomplete and underlines mistakes as you type, using the schema mapped in `.vscode/settings.json`.
-3. Reference it from a scenario's `schedule` or another event's `after.followUps`.
+3. The director can pick it once its `conditions` match. Give it a `weight` (default 1). Set `"followUpOnly": true` if it should only come from a scenario's `schedule` or another event's `after.followUps`.
 4. Run `npm run dev`. Any data errors appear on the title screen and in the console.
+5. To try it straight away, open `http://localhost:5173/?event=<id>` (dev only). The event arrives one game hour after you take office.
 
 ### Event file at a glance
 
@@ -131,10 +147,69 @@ Runs once per game hour (`src/engine/sim.js`):
 - **Raise:** one rung at a time, with 6 hours between moves, up to rung 7. Nuclear rungs come only through crisis decisions. Rungs 5, 6 and 7 need alliance cohesion of 55%, 62% and 70%; if allies refuse, they are named in the feed. Raising lifts tension; firm allies approve while cautious and independent allies object, more strongly the higher you go.
 - **Stand down:** takes 12 hours. It lowers tension, costs support (more if rivals are above you), and annoys firm allies while reassuring the others.
 
-Background tension slows the clock only to Rising, or to Crisis above 85, so a tense stand-off between crises doesn't crawl. Crisis cards still set Crisis and Critical speeds.
+Clock speeds between crises: Calm runs at 8 game hours a second, and Rising (tension 30 and above) at 2 game hours a second. Crisis cards set the slower Crisis and Critical speeds. **» Skip ahead** in the top bar runs the clock at Calm speed until the next crisis card opens.
 
 On the map, allies you lead fade as their trust in you falls, and their tooltip shows trust and mood.
 
-## Next (milestone 4)
+## The director
 
-The real event director: events chosen by `conditions` and `weight` from a growing pool, so games run on after the first crisis, plus more events across the Baltic, Arctic and Taiwan Strait.
+`src/engine/director.js` runs once per game hour, after the simulation step.
+
+- **Crises** are spaced out, not rolled for every hour (which bunched them into flurries followed by droughts). After each card, the next crisis is due after a quiet 18 game hours plus a spread around a mean that shrinks with tension and with pressure: about 35–69 game hours at tension 20, 29–51 at 60, 25–38 at 90. It also waits for 8–16 seconds of real play since the last card, so crises never arrive back to back. If nothing is eligible when one is due, the director looks again 12 game hours later.
+- **Eligible** means: not `followUpOnly`; `conditions` match (`tension` range, `flags`, `notFlags`); the `audience` includes your side; and the event is unused, or `repeatable` and rested for `repeatAfterDays` (default 10).
+- **Chains.** Outcomes set flags (`baltic_standoff`, `suwalki_alert`, `strait_tension`, `strait_blockade`, `warning_gap`…). Events and bulletins that need those flags become eligible, and `after.followUps` schedules a specific event with a chance.
+- **Bulletins** arrive about once a day from `bulletins.json`, under the same rules (conditions, weight, repeatable). They nudge tension, the economy, support or individual allies.
+- **Endings.** A run now ends only through a decision (launch warning outcomes), the simulation (economic collapse, removal from power), or lasting détente: tension below 20, with nobody above rung 2, for 30 days.
+
+## Sides
+
+Pick a side on the title screen. Each playable side has a scenario (`scenarios/`, matched by `side`), its own events (`"audience": ["russia"]`) and its own rules in `powers.json → rules`:
+
+|                         | NATO (United States)                   | Russia               |
+| ----------------------- | -------------------------------------- | -------------------- |
+| Home front              | Public support                         | Elite loyalty        |
+| Collapse ending         | Removed from power                     | Palace coup          |
+| Raising to rungs 5–7    | Needs alliance cohesion of 55, 62, 70% | No consent needed    |
+| Forces move again after | 6 h                                    | 4 h                  |
+| Standing down takes     | 12 h                                   | 8 h                  |
+| Standing down costs     | 2 (6 if outmatched)                    | 4 (10 if outmatched) |
+| Looking outmatched      | −1 a rung, beyond the first            | −4 a rung            |
+| Elections               | Yes                                    | No                   |
+
+China is listed on the title screen but not yet playable.
+
+The Russian campaign opens with the mirror image of the American one: a huge NATO exercise that the General Staff fears is cover for a real attack, as Soviet officers did in 1983. Its crises include US bases on the Finnish border, a tanker detained by Estonia, Kaliningrad cut off, a US submarine off the Kola Peninsula, Kazakhstan siding with the sanctions, Beijing's offer for the Northern Sea Route, a rogue cyber unit, and a Petrov-style launch warning.
+
+## US electoral calendar
+
+`src/engine/calendar.js`. Your president is in a first term. The election falls on the first Tuesday after the first Monday in November of the next presidential year: 7 November 2028 for a game started today. The top bar counts down, and the feed reminds you at 180, 90, 30, 7 and 1 days.
+
+- Your vote share is 50 + (support − 48) × 0.6, ±3 points of luck. 50% or more wins.
+- **Win:** support +5, and a second term to 20 January 2033, ending in _Two terms served_.
+- **Lose:** you are a lame duck until noon on 20 January, when the game ends in _Handover_. In the meantime rivals escalate 60% more readily.
+
+## Indecision
+
+Letting a card's timer run out applies the side's `rules.indecision` effects (NATO: support −4, tension +4, firm allies −4, cautious −2) and adds one point of director **pressure**. Each point makes crises 50% more likely and fades over about four days. Lasting détente also now needs support of at least 40 and cohesion of at least 55, so a peace you can't sustain doesn't count.
+
+In simulated campaigns over 150 game days, a player who never decides no longer reaches détente on either side (0 of 80 runs; it was 63 for NATO). Those runs end in cold peace or carry on, while a Russian player who takes the moderate option reaches détente in 73 of 80.
+
+**Pacing**, measured over 60 simulated 90-day campaigns per side (real seconds of waiting between one card closing and the next opening): NATO median 20 s, 90% under 29 s; Russia median 25 s, 90% under 57 s. Before the change, 28% of NATO gaps were under 15 s and the longest drought was over half an hour.
+
+## The wider world
+
+The game is set in an **alternate present**: real countries, alliances and fault lines, but invented people and events. It is not today's news, so it does not date, and no real, ongoing war is played as a mission.
+
+**Shared events.** An event can carry `"variants": { "nato": {...}, "russia": {...} }`. Each variant replaces the title, briefing, source, options and so on for that side; the id, region, hotspot and map view are shared. Only the sides with a variant play it. A clash in Kashmir is one file: Washington asks whether to restrain India, Moscow whether to keep selling it arms.
+
+**Flashpoints** (`hotspots.json`). Each has a hidden level, 0–100, shown in the situation panel as Quiet, Tense, Volatile or At war, and as a glow on the map. It drifts back to its usual level, wanders, and creeps up when the whole world is tense. Events and bulletins move it (`"hotspots": { "kashmir": 12 }`), and can test it (`"conditions": { "hotspots": { "kashmir": [60, null] } }`). Events tied to a flashpoint (`"hotspot": "kashmir"`) come up more often while it runs hot. Above 60 a flashpoint adds to global tension. At `warAt` it boils over into a regional war that none of the big three started: the `war_<id>` flag is set, its `warEvent` arrives, and the war adds +5 to the tension baseline until it burns down to `peaceAt` and a ceasefire is announced.
+
+**Bargains** (`strongmen.json`). Fictional rulers tied to a patron by a personal deal: money, protection or their own survival in return for loyalty. Their loyalty is hidden; your own bargains show only as Solid, Uneasy, Wavering or Adrift. A succession (illness, a coup) can knock 45 off at any moment, because the deal was with one man. Below 15 the bargain may snap: the strongman goes adrift and his patron pays (`onLost`). Rebuild his loyalty to 50 and he comes back. Belarus is a bargain ally too: its tooltip shows "Loyalty: a bargain" instead of a trust number.
+
+**Wildcard states** (`wildcards.json`) appear on the map with whom they lean towards and a one-line note.
+
+In 150-day simulated campaigns, a regional war broke out in roughly one NATO game in six (mostly the Gulf, after hawkish choices) and rarely for Russia; a bargain broke in about one game in five.
+
+## Next (milestone 6)
+
+China as a playable side, with Politburo confidence, Taiwan and the South China Sea from Beijing's side, and the economic weapons of a trading superpower.

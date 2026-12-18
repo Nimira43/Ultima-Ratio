@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "somali_pirates",
+  "region": "horn_of_africa",
+  "hotspot": "red_sea",
+  "band": "crisis",
+  "deadlineMinutes": 90,
+  "confidence": 80,
+  "truthChance": 0.55,
+  "mapView": {
+    "center": [48, 8],
+    "zoom": 3.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "variants": {
+    "nato": {
+      "title": "Pirates seize a cargo ship",
+      "source": "Fifth Fleet",
+      "briefing": "Pirates have seized a bulk carrier off Somalia. The crew of 22 includes four Americans, and Russian and Chinese sailors. The pirates want $9 million. A Navy SEAL team is in range.",
+      "options": [
+        {
+          "id": "rescue",
+          "label": "Send in the SEALs",
+          "advice": "Chairman of the Joint Chiefs: \"We have the team and the moment.\"",
+          "ifTrue": {
+            "text": "A night assault frees the crew unharmed. The country cheers.",
+            "effects": {
+              "support": 5
+            }
+          },
+          "ifFalse": {
+            "text": "The assault goes wrong. Two crew members are killed.",
+            "effects": {
+              "support": -6,
+              "tension": 1
+            }
+          }
+        },
+        {
+          "id": "ransom",
+          "label": "Let the owners pay the ransom",
+          "advice": "Secretary of State: \"Our job is to get people home, not to win an argument.\"",
+          "outcome": {
+            "text": "The crew comes home in ten days. The pirates buy faster boats.",
+            "effects": {
+              "support": -1,
+              "hotspots": {
+                "red_sea": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "joint",
+          "label": "Propose a joint patrol with Russian and Chinese ships",
+          "advice": "National Security Adviser: \"Their sailors are on that ship too. Do something together.\"",
+          "outcome": {
+            "text": "For a week, three navies cooperate off Somalia. Everyone notices.",
+            "effects": {
+              "tension": -3,
+              "support": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "ransom",
+      "defaultNote": "If you do not decide, the owners will negotiate a ransom.",
+      "timeoutNote": "The owners negotiate a ransom."
+    },
+    "russia": {
+      "title": "Pirates seize a cargo ship",
+      "source": "Commander of the Navy",
+      "briefing": "Pirates have seized a bulk carrier off Somalia with five Russian sailors aboard. A Russian destroyer is nearby. So are American and Chinese warships.",
+      "options": [
+        {
+          "id": "storm",
+          "label": "Order the destroyer to storm the ship",
+          "advice": "Commander of the Navy: \"Our marines have done this before.\"",
+          "ifTrue": {
+            "text": "The marines retake the ship. Every crew member survives.",
+            "effects": {
+              "support": 5
+            }
+          },
+          "ifFalse": {
+            "text": "The assault ends in a firefight. A Russian sailor is killed.",
+            "effects": {
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "pay",
+          "label": "Let the owners pay",
+          "advice": "Foreign Minister: \"Lives first. Pride later.\"",
+          "outcome": {
+            "text": "The sailors come home.",
+            "effects": {
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "joint",
+          "label": "Propose a joint operation with the Americans and Chinese",
+          "advice": "Security Council Secretary: \"Let the world see Russia leading.\"",
+          "outcome": {
+            "text": "A joint patrol forms for a week. The state media coverage is good.",
+            "effects": {
+              "tension": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "pay",
+      "defaultNote": "If you do not decide, the owners will pay.",
+      "timeoutNote": "The owners pay the ransom."
+    }
+  }
+}

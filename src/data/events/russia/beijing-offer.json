@@ -1,0 +1,85 @@
+{
+  "id": "beijing_energy_offer",
+  "title": "Beijing’s offer",
+  "region": "northern_sea_route",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Beijing offers to buy far more of your oil and gas, at a steep discount, if Chinese ships get guaranteed use of the Northern Sea Route and a stake in its ports. Your economy needs the money; your generals dislike the price.",
+  "source": "Embassy in Beijing",
+  "confidence": 90,
+  "truthChance": 0.6,
+  "mapView": {
+    "center": [100, 72],
+    "zoom": 2.5
+  },
+  "conditions": {
+    "tension": [20, null]
+  },
+  "weight": 2,
+  "infoActions": [
+    {
+      "id": "intent",
+      "label": "Ask intelligence what Beijing really wants",
+      "cost": 40,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 70,
+      "positive": "Beijing sees the deal as the first step to controlling the route.",
+      "negative": "Beijing mainly wants cheap energy and a reliable shipping lane."
+    }
+  ],
+  "options": [
+    {
+      "id": "accept",
+      "label": "Accept the deal",
+      "advice": "Economy Minister: \"Money now. We can argue about the ports later.\"",
+      "ifTrue": {
+        "text": "The money flows, and so do Chinese surveyors along your Arctic coast. Some of your generals are furious.",
+        "effects": {
+          "economy": 6,
+          "support": -3
+        }
+      },
+      "ifFalse": {
+        "text": "The money flows and the ports run smoothly. Your economy breathes again.",
+        "effects": {
+          "economy": 6,
+          "support": 1
+        }
+      }
+    },
+    {
+      "id": "counter",
+      "label": "Accept the energy deal, but refuse the ports",
+      "advice": "Foreign Minister: \"Sell the oil, not the coastline.\"",
+      "ifTrue": {
+        "text": "Beijing accepts a smaller deal, and remembers the refusal.",
+        "effects": {
+          "economy": 2
+        }
+      },
+      "ifFalse": {
+        "text": "Beijing accepts a smaller deal with good grace.",
+        "effects": {
+          "economy": 3
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse the offer",
+      "advice": "Chief of the General Staff: \"The Arctic is ours.\"",
+      "outcome": {
+        "text": "Beijing shrugs and buys more from elsewhere. Your nationalists cheer; your treasury does not.",
+        "effects": {
+          "economy": -3,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "counter",
+  "defaultNote": "If you do not decide, officials will take the energy deal and refuse the ports.",
+  "timeoutNote": "Officials take the energy deal and refuse the ports."
+}

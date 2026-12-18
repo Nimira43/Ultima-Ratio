@@ -25,6 +25,10 @@
     "center": [-33, 38],
     "zoom": 1
   },
+  "conditions": {
+    "tension": [75, null]
+  },
+  "weight": 1,
   "infoActions": [
     {
       "id": "second_sensor",

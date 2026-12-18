@@ -1,0 +1,95 @@
+{
+  "id": "kaliningrad_cut_off",
+  "title": "Kaliningrad cut off",
+  "region": "kaliningrad",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "Lithuania has halted rail transit of sanctioned goods to Kaliningrad, and the exclave depends on these supplies. Your officials want an ultimatum; the General Staff wants to plan for a land corridor through the Suwałki Gap.",
+  "source": "Kaliningrad governor and Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 0.7,
+  "mapView": {
+    "center": [22, 55],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [20, 85]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "infoActions": [
+    {
+      "id": "resolve",
+      "label": "Ask intelligence how NATO would respond",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "NATO has plans ready to reinforce Lithuania within days.",
+      "negative": "NATO capitals are divided. Several want Vilnius to back down."
+    }
+  ],
+  "options": [
+    {
+      "id": "ultimatum",
+      "label": "Give Vilnius 48 hours, then \"practical measures\"",
+      "advice": "Security Council Secretary: \"Kaliningrad is Russia. Nobody blockades Russia.\"",
+      "ifTrue": {
+        "text": "NATO reinforces Lithuania. Your bluff has been called; now you must decide whether it was a bluff.",
+        "effects": {
+          "tension": 12,
+          "rung": 4,
+          "rivals": {
+            "nato": 5
+          },
+          "support": 3
+        },
+        "setFlags": ["corridor_crisis"]
+      },
+      "ifFalse": {
+        "text": "Vilnius quietly eases the restrictions. A victory, for now.",
+        "effects": {
+          "tension": 6,
+          "support": 6
+        }
+      }
+    },
+    {
+      "id": "sea",
+      "label": "Supply Kaliningrad by sea and air instead",
+      "advice": "Foreign Minister: \"Make their blockade pointless.\"",
+      "outcome": {
+        "text": "Ferries and cargo flights keep the exclave supplied. It is expensive, and the hardliners call it a retreat.",
+        "effects": {
+          "economy": -2,
+          "support": -3,
+          "tension": -2
+        }
+      }
+    },
+    {
+      "id": "brussels",
+      "label": "Negotiate through Brussels",
+      "advice": "Foreign Minister: \"Let the Europeans restrain their own members.\"",
+      "ifTrue": {
+        "text": "Talks drag on and the restrictions stay. Kaliningrad’s shops run short.",
+        "effects": {
+          "tension": -2,
+          "support": -4
+        }
+      },
+      "ifFalse": {
+        "text": "A partial deal lets most goods through. Both sides claim they won.",
+        "effects": {
+          "tension": -4,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "brussels",
+  "defaultNote": "If you do not decide, the Foreign Ministry will open talks with Brussels.",
+  "timeoutNote": "The Foreign Ministry opens talks with Brussels."
+}

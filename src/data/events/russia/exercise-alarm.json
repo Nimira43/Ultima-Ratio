@@ -1,0 +1,134 @@
+{
+  "id": "nato_exercise_alarm",
+  "title": "Exercise, or cover for an attack?",
+  "region": "baltic",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 90,
+  "briefing": "NATO’s exercise has moved into a new phase. Your military intelligence reports nuclear command procedures being rehearsed and some units falling silent on the radio. The General Staff warns this could be cover for a real attack, exactly as Soviet officers feared in 1983.",
+  "source": "Military intelligence (GRU)",
+  "confidence": 45,
+  "truthChance": 0.03,
+  "mapView": {
+    "center": [20, 58],
+    "zoom": 3.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "infoActions": [
+    {
+      "id": "agents",
+      "label": "Ask your agents inside NATO",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.8,
+      "confidence": 80,
+      "positive": "Your sources report real attack orders being prepared.",
+      "negative": "Your sources say it is an exercise, if an unusually realistic one."
+    },
+    {
+      "id": "hotline",
+      "label": "Call Washington on the hotline",
+      "cost": 10,
+      "type": "statement",
+      "ifTrue": {
+        "text": "Washington’s answers are curt, and evasive."
+      },
+      "ifFalse": {
+        "text": "Washington explains the exercise in detail and offers to send observers.",
+        "effects": {
+          "tension": -3
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "alert",
+      "label": "Put strategic forces on higher alert",
+      "advice": "Chief of the General Staff: \"If it is real, every minute counts.\"",
+      "ifTrue": {
+        "text": "Your alert is seen. NATO’s units stop moving, and for a day both sides stand at the edge.",
+        "effects": {
+          "tension": 12,
+          "rung": 5,
+          "rivals": {
+            "nato": 5
+          },
+          "support": 4
+        }
+      },
+      "ifFalse": {
+        "text": "NATO intelligence notices your alert and wonders what you know. The exercise ends; the mistrust does not.",
+        "effects": {
+          "tension": 10,
+          "rung": 5,
+          "rivals": {
+            "nato": 4
+          },
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "observe",
+      "label": "Watch closely and change nothing",
+      "advice": "Foreign Minister: \"They want us to overreact. Let them see that we don’t.\"",
+      "ifTrue": {
+        "text": "NATO units keep moving after the exercise should have ended. Your generals say you have wasted precious hours.",
+        "effects": {
+          "tension": 12,
+          "support": -8
+        }
+      },
+      "ifFalse": {
+        "text": "The exercise ends on schedule. Your calm is noted in Washington, and grumbled about in your own General Staff.",
+        "effects": {
+          "tension": -3,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "counter",
+      "label": "Announce a snap exercise of your own",
+      "advice": "Defence Minister: \"Show them we can play the same game.\"",
+      "outcome": {
+        "text": "Tens of thousands of your troops deploy for a snap exercise. Both sides now have forces in the field.",
+        "effects": {
+          "tension": 7,
+          "rung": 4,
+          "rivals": {
+            "nato": 3
+          },
+          "support": 3,
+          "allies": {
+            "belarus": 3
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "observe",
+  "defaultNote": "If you do not decide, forces will watch and change nothing.",
+  "timeoutNote": "Forces watch and change nothing.",
+  "after": {
+    "followUps": [
+      {
+        "event": "launch_warning_rus",
+        "afterHours": 6,
+        "chance": [
+          {
+            "when": {
+              "tension": [55, null]
+            },
+            "chance": 0.35
+          },
+          {
+            "chance": 0.08
+          }
+        ]
+      }
+    ]
+  }
+}

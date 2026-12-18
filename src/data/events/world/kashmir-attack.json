@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "kashmir_attack",
+  "region": "kashmir",
+  "hotspot": "kashmir",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [74, 32],
+    "zoom": 3.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "after": {
+    "followUps": [
+      {
+        "event": "kashmir_strikes",
+        "afterHours": 30,
+        "chance": [
+          {
+            "when": {
+              "hotspots": {
+                "kashmir": [62, null]
+              }
+            },
+            "chance": 0.75
+          },
+          {
+            "when": {
+              "hotspots": {
+                "kashmir": [48, null]
+              }
+            },
+            "chance": 0.3
+          },
+          {
+            "chance": 0.05
+          }
+        ]
+      }
+    ]
+  },
+  "variants": {
+    "nato": {
+      "title": "Massacre in Kashmir",
+      "source": "CIA and embassy in New Delhi",
+      "briefing": "Gunmen have killed 31 pilgrims in Indian-administered Kashmir. India blames a group based in Pakistan and is moving strike aircraft to forward bases. Islamabad denies any part in it. Both countries have nuclear weapons.",
+      "options": [
+        {
+          "id": "restrain",
+          "label": "Send envoys to both capitals and urge restraint",
+          "advice": "Secretary of State: \"Every day without strikes is a day the generals can climb down.\"",
+          "outcome": {
+            "text": "Your envoys shuttle between Delhi and Islamabad. India holds fire for now, angrily.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -12
+              },
+              "tension": -1,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "back",
+          "label": "Back India’s right to respond",
+          "advice": "National Security Adviser: \"India is our partner against China. Stand with it.\"",
+          "ifTrue": {
+            "text": "Intelligence later links the gunmen to handlers in Pakistan. Delhi is grateful; Islamabad turns to Beijing.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 14
+              },
+              "tension": 3,
+              "support": 2
+            }
+          },
+          "ifFalse": {
+            "text": "The trail does not lead to Pakistan’s state after all. Your backing has emboldened Delhi on a false premise.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 18
+              },
+              "tension": 4,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "quiet",
+          "label": "Share intelligence with India, privately urge a limited response",
+          "advice": "CIA Director: \"Give them the facts and a reason to keep it small.\"",
+          "outcome": {
+            "text": "India thanks you quietly and plans something \"proportionate\".",
+            "effects": {
+              "hotspots": {
+                "kashmir": 5
+              },
+              "tension": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "quiet",
+      "defaultNote": "If you do not decide, intelligence will be shared with India through the usual channels.",
+      "timeoutNote": "Intelligence is shared through the usual channels, with no message attached.",
+      "infoActions": [
+        {
+          "id": "trail",
+          "label": "Ask the CIA who directed the gunmen",
+          "cost": 30,
+          "type": "sensor",
+          "accuracy": 0.7,
+          "confidence": 70,
+          "positive": "Intercepts link the gunmen to handlers inside Pakistan.",
+          "negative": "Intercepts point to a splinter group acting alone."
+        }
+      ]
+    },
+    "russia": {
+      "title": "Massacre in Kashmir",
+      "source": "SVR and embassy in New Delhi",
+      "briefing": "Gunmen have killed 31 pilgrims in Indian-administered Kashmir. India blames a group based in Pakistan and is readying strikes. India is Russia’s biggest arms customer. Pakistan is Beijing’s closest partner. Both sides are asking where Moscow stands.",
+      "options": [
+        {
+          "id": "mediate",
+          "label": "Offer Moscow as a mediator",
+          "advice": "Foreign Minister: \"We talk to both. Few others can say that.\"",
+          "outcome": {
+            "text": "Delhi and Islamabad both accept a call from Moscow. It buys a few days.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -10
+              },
+              "tension": -1,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "arms",
+          "label": "Speed up arms deliveries to India",
+          "advice": "Defence Minister: \"India pays on time. Show it we deliver when it matters.\"",
+          "outcome": {
+            "text": "Russian missiles are flown to India within the week. Beijing’s ambassador asks for a meeting.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 12
+              },
+              "tension": 2,
+              "economy": 2,
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "silent",
+          "label": "Say nothing and wait",
+          "advice": "Security Council Secretary: \"This is not our quarrel. Let Washington and Beijing sweat.\"",
+          "outcome": {
+            "text": "Moscow stays silent. Delhi notices.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 4
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "silent",
+      "defaultNote": "If you do not decide, Moscow will say nothing for now.",
+      "timeoutNote": "Moscow says nothing."
+    }
+  }
+}

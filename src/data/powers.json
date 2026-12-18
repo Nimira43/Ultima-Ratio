@@ -17,7 +17,36 @@
       "deescalateChance": 0.02,
       "panicAbove": 85,
       "maxAiRung": 7
-    }
+    },
+    "rules": {
+      "homeLabel": "Public support",
+      "collapseEnding": "removed_from_power",
+      "weaknessPenalty": 1,
+      "posture": {
+        "consensus": {
+          "5": 55,
+          "6": 62,
+          "7": 70
+        },
+        "raiseCooldownHours": 6,
+        "standDownHours": 12,
+        "standDownCost": 2,
+        "outmatchedCost": 6
+      },
+      "indecision": {
+        "support": -4,
+        "tension": 4,
+        "alliesByStance": {
+          "firm": -4,
+          "cautious": -2,
+          "independent": -1
+        }
+      },
+      "elections": true,
+      "allianceLabel": "Alliance"
+    },
+    "playable": true,
+    "intro": "You are the President of the United States, in your first term, leading the NATO alliance. It is the present day, and the next election is less than two years away."
   },
   "russia": {
     "name": "Russia",
@@ -37,7 +66,31 @@
       "deescalateChance": 0.015,
       "panicAbove": 75,
       "maxAiRung": 7
-    }
+    },
+    "rules": {
+      "homeLabel": "Elite loyalty",
+      "collapseEnding": "palace_coup",
+      "weaknessPenalty": 4,
+      "posture": {
+        "consensus": {},
+        "raiseCooldownHours": 4,
+        "standDownHours": 8,
+        "standDownCost": 4,
+        "outmatchedCost": 10
+      },
+      "indecision": {
+        "support": -6,
+        "tension": 4,
+        "alliesByStance": {
+          "firm": -3,
+          "cautious": -1
+        }
+      },
+      "elections": false,
+      "allianceLabel": "CSTO partners"
+    },
+    "playable": true,
+    "intro": "You are the President of the Russian Federation. It is the present day. NATO is on your borders, sanctions bite, and the men around you are watching for weakness."
   },
   "china": {
     "name": "China",
@@ -57,6 +110,26 @@
       "deescalateChance": 0.04,
       "panicAbove": 88,
       "maxAiRung": 6
-    }
+    },
+    "rules": {
+      "homeLabel": "Politburo confidence",
+      "collapseEnding": "economic_collapse",
+      "weaknessPenalty": 2,
+      "posture": {
+        "consensus": {},
+        "raiseCooldownHours": 8,
+        "standDownHours": 10,
+        "standDownCost": 2,
+        "outmatchedCost": 5
+      },
+      "indecision": {
+        "support": -4,
+        "tension": 3
+      },
+      "elections": false,
+      "allianceLabel": "Partners"
+    },
+    "playable": false,
+    "intro": "You are the President of the People's Republic of China."
   }
 }

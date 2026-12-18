@@ -1,31 +1,69 @@
 {
-  "allies": {
-    "strained": {
-      "firm": "{name} warns that hesitation will only invite aggression.",
-      "cautious": "{name} calls publicly for restraint and asks for urgent consultations.",
-      "independent": "{name} distances itself from Washington's line."
-    },
-    "breaking": {
-      "firm": "{name} says it will look to its own defence if Washington keeps wavering.",
-      "cautious": "{name} refuses to take part in any further alliance measures.",
-      "independent": "{name} blocks consensus at the North Atlantic Council."
-    },
-    "recovered": "{name} reaffirms its commitment to the alliance."
-  },
   "rivals": {
     "escalate": "{name} raises its posture: {rung}.",
     "deescalate": "{name} steps back to: {rung}."
   },
-  "posture": {
-    "raise": "You order forces to: {rung}.",
-    "blocked": "Allies refuse consensus: {list} oppose raising alliance readiness.",
-    "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
-    "standDownDone": "Forces stand down to: {rung}.",
-    "standDownCancelled": "The stand-down is cancelled as events overtake it."
-  },
-  "home": {
-    "lowSupport": "Your approval collapses. Congressional leaders talk openly about removing you.",
-    "supportRecovered": "Your approval steadies as the public rallies.",
-    "economyStrain": "Markets fall sharply as the cost of mobilisation mounts."
+  "sides": {
+    "nato": {
+      "allies": {
+        "strained": {
+          "firm": "{name} warns that hesitation will only invite aggression.",
+          "cautious": "{name} calls publicly for restraint and asks for urgent consultations.",
+          "independent": "{name} distances itself from Washington's line."
+        },
+        "breaking": {
+          "firm": "{name} says it will look to its own defence if Washington keeps wavering.",
+          "cautious": "{name} refuses to take part in any further alliance measures.",
+          "independent": "{name} blocks consensus at the North Atlantic Council."
+        },
+        "recovered": "{name} reaffirms its commitment to the alliance."
+      },
+      "posture": {
+        "raise": "You order forces to: {rung}.",
+        "blocked": "Allies refuse consensus: {list} oppose raising alliance readiness.",
+        "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
+        "standDownDone": "Forces stand down to: {rung}.",
+        "standDownCancelled": "The stand-down is cancelled as events overtake it."
+      },
+      "home": {
+        "lowSupport": "Your approval collapses. Congressional leaders talk openly about removing you.",
+        "supportRecovered": "Your approval steadies as the public rallies.",
+        "economyStrain": "Markets fall sharply as the cost of mobilisation mounts.",
+        "indecision": "Your silence is noticed. Allies and voters ask who is in charge."
+      },
+      "calendar": {
+        "reminder": "The presidential election is {days} days away.",
+        "won": "You win re-election with {pct}% of the vote. A second term begins in January.",
+        "lost": "You lose the election with {pct}% of the vote. Your successor takes office on 20 January. Until then, the world knows you are leaving."
+      }
+    },
+    "russia": {
+      "allies": {
+        "strained": {
+          "firm": "{name} asks why Moscow is not showing more resolve.",
+          "cautious": "{name} quietly asks Moscow to avoid a confrontation with the West.",
+          "independent": "{name} distances itself from Moscow's line."
+        },
+        "breaking": {
+          "firm": "{name} hints it may seek its own arrangements with the West.",
+          "cautious": "{name} refuses to send forces to any joint deployment.",
+          "independent": "{name} openly questions its membership of the CSTO."
+        },
+        "recovered": "{name} reaffirms its alliance with Moscow."
+      },
+      "posture": {
+        "raise": "You order forces to: {rung}.",
+        "blocked": "Your partners balk: {list} refuse to back the move.",
+        "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
+        "standDownDone": "Forces stand down to: {rung}.",
+        "standDownCancelled": "The stand-down is cancelled as events overtake it."
+      },
+      "home": {
+        "lowSupport": "Loyalty in the inner circle is cracking. Security chiefs meet without you.",
+        "supportRecovered": "The inner circle closes ranks around you again.",
+        "economyStrain": "The rouble slides and oligarchs complain that the confrontation is ruining them.",
+        "indecision": "Your hesitation is noticed in the Kremlin's corridors."
+      }
+    }
   }
 }

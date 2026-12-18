@@ -1,0 +1,155 @@
+{
+  "id": "taiwan_drill_or_blockade",
+  "title": "Drill or blockade?",
+  "region": "taiwan",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "China has announced live-fire exercises in six zones around Taiwan, starting in 12 hours. Together the zones close most shipping routes to the island. It may be another large drill, or the opening of a blockade.",
+  "source": "Open source and satellite imagery",
+  "confidence": 60,
+  "truthChance": [
+    {
+      "when": {
+        "tension": [70, null]
+      },
+      "chance": 0.45
+    },
+    {
+      "when": {
+        "flags": ["strait_tension"]
+      },
+      "chance": 0.3
+    },
+    {
+      "chance": 0.15
+    }
+  ],
+  "mapView": {
+    "center": [121, 24],
+    "zoom": 3.5
+  },
+  "conditions": {
+    "tension": [40, null]
+  },
+  "weight": 2,
+  "infoActions": [
+    {
+      "id": "logistics",
+      "label": "Look at Chinese logistics and landing forces",
+      "cost": 60,
+      "type": "sensor",
+      "accuracy": 0.8,
+      "confidence": 80,
+      "positive": "Landing ships are loading and fuel is moving to the coast. This goes beyond a drill.",
+      "negative": "Landing forces are in port. This looks like a large drill."
+    },
+    {
+      "id": "tokyo",
+      "label": "Consult Tokyo",
+      "cost": 30,
+      "type": "statement",
+      "outcome": {
+        "text": "Japan will put its forces on alert and wants to know what you will do before it decides anything more.",
+        "effects": {
+          "allies": {
+            "japan": 3
+          }
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "carriers",
+      "label": "Move two carrier groups towards the area",
+      "advice": "Defence Secretary: \"Deterrence only works if they can see it.\"",
+      "ifTrue": {
+        "text": "Chinese forces hold their zones; your carriers hold position east of the island. Insurers stop covering ships in the region.",
+        "effects": {
+          "tension": 15,
+          "rung": 5,
+          "rivals": {
+            "china": 5
+          },
+          "economy": -2,
+          "allies": {
+            "japan": 6,
+            "philippines": 4
+          },
+          "alliesByStance": {
+            "cautious": -4
+          }
+        },
+        "setFlags": ["strait_blockade"]
+      },
+      "ifFalse": {
+        "text": "The exercises end on schedule. Beijing denounces \"provocation\", and your carriers turn for home.",
+        "effects": {
+          "tension": 8,
+          "rung": 5,
+          "rivals": {
+            "china": 4
+          },
+          "allies": {
+            "japan": 5
+          },
+          "alliesByStance": {
+            "cautious": -2
+          }
+        }
+      }
+    },
+    {
+      "id": "warn",
+      "label": "Warn privately that a blockade would bring sanctions",
+      "advice": "Secretary of State: \"Make the cost clear without putting ships in the way.\"",
+      "ifTrue": {
+        "text": "The exercise zones become a quarantine. Ships queue outside, and markets fall.",
+        "effects": {
+          "tension": 6,
+          "rivals": {
+            "china": 4
+          },
+          "economy": -3
+        },
+        "setFlags": ["strait_blockade"]
+      },
+      "ifFalse": {
+        "text": "The drills end on schedule. Nobody will ever know whether the warning mattered.",
+        "effects": {
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "watch",
+      "label": "Monitor and call for calm",
+      "advice": "National Security Adviser: \"Don’t turn a drill into a war.\"",
+      "ifTrue": {
+        "text": "The \"exercise\" quietly becomes a blockade. Tokyo and Manila ask what your commitments are worth.",
+        "effects": {
+          "tension": 8,
+          "support": -4,
+          "allies": {
+            "japan": -6,
+            "philippines": -4
+          },
+          "alliesByStance": {
+            "firm": -3
+          }
+        },
+        "setFlags": ["strait_blockade"]
+      },
+      "ifFalse": {
+        "text": "The drills end. Your calm is praised in some capitals and criticised in others.",
+        "effects": {
+          "tension": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "watch",
+  "defaultNote": "If you do not decide, the government will monitor and call for calm.",
+  "timeoutNote": "The government monitors and calls for calm."
+}

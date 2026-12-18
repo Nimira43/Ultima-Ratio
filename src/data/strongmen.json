@@ -1,0 +1,213 @@
+[
+  {
+    "id": "caucasus_head",
+    "label": "Caucasus strongman",
+    "region": "north_caucasus",
+    "patron": "russia",
+    "loyalty": 80,
+    "successionPerYear": 0.6,
+    "deal": "Subsidies from Moscow and a free hand at home, in return for quiet, loyalty and fighters.",
+    "texts": {
+      "succession": "The republic’s Head has not been seen in public for three weeks. Rival heirs from his family and his security service are all lobbying the Kremlin.",
+      "lost": "The Head of the North Caucasus republic stops taking the Kremlin’s calls. His fighters are recalled from the front.",
+      "rivalLost": "Reports from the North Caucasus: the republic’s Head is openly defying {patron}.",
+      "returned": "The Caucasus strongman reaffirms his personal loyalty to {patron}."
+    },
+    "onLost": {
+      "tension": 3,
+      "support": -6,
+      "economy": -2
+    },
+    "onRivalLost": {
+      "tension": 2
+    }
+  },
+  {
+    "id": "central_asia_president",
+    "label": "Central Asian president",
+    "region": "central_asia",
+    "patron": "russia",
+    "loyalty": 58,
+    "successionPerYear": 0.25,
+    "deal": "Russian security guarantees and jobs for his migrants; Chinese pipelines and loans on the side.",
+    "texts": {
+      "succession": "A succession struggle has begun in a Central Asian capital. The new men have Beijing’s number.",
+      "lost": "A Central Asian president signs a security pact with Beijing and quietly leaves Moscow’s orbit.",
+      "rivalLost": "A Central Asian president drifts away from {patron}, towards Beijing.",
+      "returned": "A Central Asian president returns to {patron}’s fold, for a price."
+    },
+    "onLost": {
+      "support": -3,
+      "tension": 2
+    },
+    "onRivalLost": {
+      "tension": 1
+    }
+  },
+  {
+    "id": "balkan_leader",
+    "label": "Balkan nationalist",
+    "region": "balkans",
+    "patron": "russia",
+    "loyalty": 60,
+    "successionPerYear": 0.2,
+    "deal": "Russian gas, money and a veto at the UN; he threatens secession whenever he is pressed.",
+    "texts": {
+      "succession": "A western Balkan nationalist leader is arrested on an old warrant. His deputies are courting Brussels.",
+      "lost": "The Balkan nationalist leader cuts a deal with the EU. Moscow’s veto no longer buys his loyalty.",
+      "rivalLost": "A western Balkan leader breaks with {patron} and turns to the EU.",
+      "returned": "The Balkan nationalist leader is back in {patron}’s camp."
+    },
+    "onLost": {
+      "support": -2
+    },
+    "onRivalLost": {
+      "cohesion": 1
+    }
+  },
+  {
+    "id": "sahel_junta",
+    "label": "Sahel junta leader",
+    "region": "sahel",
+    "patron": "russia",
+    "loyalty": 65,
+    "successionPerYear": 0.5,
+    "deal": "Russian contractors keep him in power; gold and mining rights pay them.",
+    "texts": {
+      "succession": "Gunfire in a Sahel capital: a counter-coup is under way against the junta.",
+      "lost": "The Sahel junta expels its Russian contractors after a dispute over gold.",
+      "rivalLost": "The Sahel junta has thrown out the contractors {patron} sent.",
+      "returned": "The Sahel junta welcomes {patron}’s contractors back."
+    },
+    "onLost": {
+      "economy": -1,
+      "support": -2
+    },
+    "onRivalLost": {
+      "tension": -1
+    }
+  },
+  {
+    "id": "libya_general",
+    "label": "Eastern Libyan general",
+    "region": "libya",
+    "patron": "russia",
+    "loyalty": 50,
+    "successionPerYear": 0.35,
+    "deal": "Russian air bases on his territory in return for weapons; Gulf money and Western contacts on the side.",
+    "texts": {
+      "succession": "The general who holds eastern Libya is in hospital abroad. His sons are dividing his army.",
+      "lost": "The eastern Libyan general orders Russian aircraft off his bases.",
+      "rivalLost": "The eastern Libyan general has closed his bases to {patron}.",
+      "returned": "The eastern Libyan general reopens his bases to {patron}."
+    },
+    "onLost": {
+      "support": -2,
+      "tension": 1
+    },
+    "onRivalLost": {
+      "tension": -1
+    }
+  },
+  {
+    "id": "gulf_monarch",
+    "label": "Gulf ruler",
+    "region": "hormuz",
+    "patron": "nato",
+    "loyalty": 62,
+    "successionPerYear": 0.2,
+    "deal": "American security guarantees, in return for oil priced in dollars; Chinese buyers and OPEC+ partners give him options.",
+    "texts": {
+      "succession": "A palace succession in a Gulf monarchy. The new crown prince visits Beijing first.",
+      "lost": "A Gulf monarch agrees to sell oil to China in yuan and invites a Chinese naval base.",
+      "rivalLost": "A Gulf monarch has walked away from his security bargain with {patron}.",
+      "returned": "A Gulf monarch renews his security pact with {patron}."
+    },
+    "onLost": {
+      "economy": -5,
+      "tension": 2,
+      "support": -3
+    },
+    "onRivalLost": {
+      "economy": -2
+    }
+  },
+  {
+    "id": "central_america_president",
+    "label": "Central American president",
+    "region": "central_america",
+    "patron": "nato",
+    "loyalty": 70,
+    "successionPerYear": 0.15,
+    "deal": "Washington’s backing for his crackdown, in return for cooperation on migration and drugs. Chinese investment is always on offer.",
+    "texts": {
+      "succession": "A Central American president faces mass protests and a revolt in his own police.",
+      "lost": "A Central American president switches recognition to Beijing and ends migration cooperation.",
+      "rivalLost": "A Central American president breaks with {patron}.",
+      "returned": "A Central American president patches things up with {patron}."
+    },
+    "onLost": {
+      "support": -4
+    },
+    "onRivalLost": {
+      "tension": 1
+    }
+  },
+  {
+    "id": "caribbean_leader",
+    "label": "Caribbean oil state leader",
+    "region": "caribbean",
+    "patron": "china",
+    "loyalty": 55,
+    "successionPerYear": 0.3,
+    "deal": "Chinese loans repaid in oil; Russian advisers guard the palace.",
+    "texts": {
+      "succession": "Unrest in a Caribbean oil state: the army is split over who rules.",
+      "lost": "A Caribbean oil state leader cancels his oil-for-loans deal with Beijing.",
+      "rivalLost": "A Caribbean oil state has cancelled its oil deal with {patron}.",
+      "returned": "A Caribbean oil state renews its oil-for-loans deal with {patron}."
+    },
+    "onLost": {},
+    "onRivalLost": {
+      "tension": -1
+    }
+  },
+  {
+    "id": "myanmar_general",
+    "label": "South-East Asian general",
+    "region": "myanmar",
+    "patron": "china",
+    "loyalty": 60,
+    "successionPerYear": 0.3,
+    "deal": "Chinese arms and money; Chinese pipelines cross his territory to the Indian Ocean.",
+    "texts": {
+      "succession": "A South-East Asian junta is losing ground to rebel armies. Its leader’s generals are restless.",
+      "lost": "A South-East Asian general seizes Chinese-run pipelines to pay his army.",
+      "rivalLost": "A South-East Asian general has turned on {patron}.",
+      "returned": "A South-East Asian general returns the pipelines to {patron}."
+    },
+    "onLost": {},
+    "onRivalLost": {
+      "tension": 1
+    }
+  },
+  {
+    "id": "pacific_premier",
+    "label": "Pacific island premier",
+    "region": "solomon_sea",
+    "patron": "china",
+    "loyalty": 58,
+    "successionPerYear": 0.25,
+    "deal": "Chinese police trainers and loans; Australia is next door and watching.",
+    "texts": {
+      "succession": "A Pacific island premier loses a confidence vote. His rivals favour Canberra.",
+      "lost": "A Pacific island premier sends the Chinese police trainers home.",
+      "rivalLost": "A Pacific island state has sent {patron}’s police trainers home.",
+      "returned": "A Pacific island state welcomes {patron}’s police trainers back."
+    },
+    "onLost": {},
+    "onRivalLost": {
+      "cohesion": 1
+    }
+  }
+]

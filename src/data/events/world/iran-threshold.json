@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "iran_threshold",
+  "region": "hormuz",
+  "hotspot": "gulf",
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "confidence": 60,
+  "truthChance": 0.45,
+  "mapView": {
+    "center": [52, 32],
+    "zoom": 3.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "variants": {
+    "nato": {
+      "title": "Enrichment at a hidden site",
+      "source": "CIA",
+      "briefing": "A source inside Iran’s nuclear programme says enrichment has restarted at an undeclared site deep underground. Inspectors have no access. Gulf partners and Israel urge strikes. The source has been right before, and wrong before.",
+      "options": [
+        {
+          "id": "strike",
+          "label": "Strike the site",
+          "advice": "Secretary of Defense: \"If they are close, every week we wait makes the strike harder.\"",
+          "ifTrue": {
+            "text": "The site was real. The strikes set the programme back. Iran’s partners attack shipping and bases.",
+            "effects": {
+              "hotspots": {
+                "gulf": 25
+              },
+              "tension": 8,
+              "support": 3
+            }
+          },
+          "ifFalse": {
+            "text": "Inspectors later find the site was a missile store. The world asks what you knew.",
+            "effects": {
+              "hotspots": {
+                "gulf": 25
+              },
+              "tension": 9,
+              "support": -7
+            }
+          }
+        },
+        {
+          "id": "inspect",
+          "label": "Demand inspections and push new sanctions",
+          "advice": "UN Ambassador: \"Make them say no in front of everyone.\"",
+          "outcome": {
+            "text": "Tehran refuses inspectors. The sanctions bite slowly.",
+            "effects": {
+              "hotspots": {
+                "gulf": 4
+              },
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "deal",
+          "label": "Offer sanctions relief for a verified freeze",
+          "advice": "Secretary of State: \"Buy time. A freeze you can see beats a strike you can’t be sure of.\"",
+          "outcome": {
+            "text": "Tehran is interested. Gulf rulers and hawks at home are not.",
+            "effects": {
+              "hotspots": {
+                "gulf": -12
+              },
+              "support": -3,
+              "strongmen": {
+                "gulf_monarch": -8
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "inspect",
+      "defaultNote": "If you do not decide, the US will call for inspections at the IAEA.",
+      "timeoutNote": "The US calls for inspections at the IAEA.",
+      "infoActions": [
+        {
+          "id": "second",
+          "label": "Look for a second source",
+          "cost": 60,
+          "type": "sensor",
+          "accuracy": 0.7,
+          "confidence": 65,
+          "positive": "Satellite imagery shows ventilation and power at the site.",
+          "negative": "Satellite imagery shows no sign of industrial activity at the site."
+        }
+      ]
+    },
+    "russia": {
+      "title": "Tehran asks for cover",
+      "source": "Foreign Ministry",
+      "briefing": "Washington says Iran is enriching at a hidden site and is drafting a UN resolution. Tehran asks Moscow to veto it, and wants help finishing a reactor. A nuclear-armed Iran on Russia’s southern flank is not what Moscow wants either.",
+      "options": [
+        {
+          "id": "veto",
+          "label": "Veto the resolution",
+          "advice": "Foreign Minister: \"We do not let Washington write the rules alone.\"",
+          "outcome": {
+            "text": "Russia vetoes. Tehran is grateful; Washington says Moscow is shielding a bomb.",
+            "effects": {
+              "hotspots": {
+                "gulf": 6
+              },
+              "tension": 2,
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "broker",
+          "label": "Offer to take Iran’s enriched uranium to Russia",
+          "advice": "Head of Rosatom: \"We did this before. It keeps the fuel, and the trust, in our hands.\"",
+          "outcome": {
+            "text": "Both Tehran and Washington agree to talk. Moscow is the indispensable party again.",
+            "effects": {
+              "hotspots": {
+                "gulf": -15
+              },
+              "tension": -2,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Tehran privately: no bomb",
+          "advice": "Security Council Secretary: \"A friend tells hard truths in private.\"",
+          "outcome": {
+            "text": "Tehran promises restraint. Whether it means it is another question.",
+            "effects": {
+              "hotspots": {
+                "gulf": -5
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "warn",
+      "defaultNote": "If you do not decide, the Security Council Secretary will warn Tehran privately.",
+      "timeoutNote": "A private warning goes to Tehran."
+    }
+  }
+}

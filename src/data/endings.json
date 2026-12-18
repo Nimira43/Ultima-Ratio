@@ -38,5 +38,37 @@
   "economic_collapse": {
     "title": "Economic collapse",
     "text": "No missile was fired, but the cost of standing at the brink broke the economy. Markets froze, unemployment soared, and the crisis you were managing became a different one."
+  },
+  "detente_lasting": {
+    "title": "Détente",
+    "text": "For a whole month, tension stayed low and nobody's forces stood above the second rung. Ambassadors returned, hotlines were tested and worked, and the crises of the last weeks began to read like history. It will not last forever. Nothing does. But you held the line long enough for both sides to step back."
+  },
+  "palace_coup": {
+    "title": "Palace coup",
+    "text": "Your inner circle lost faith in you. The security chiefs moved one night, citing your health, and a 'temporary' leadership council took your place. The crisis goes on without you, in other hands."
+  },
+  "election_lost": {
+    "title": "Handover",
+    "text": "At noon on 20 January you handed the office to your successor. Whatever you left unresolved is now someone else's crisis. History will judge your term by the world you left behind, not by the election you lost."
+  },
+  "term_completed": {
+    "title": "Two terms served",
+    "text": "Eight years after you first took the oath, you leave office with the world still standing. Few of the crises you faced made the history books. That is what success looks like in this job."
+  },
+  "limited_war_rus": {
+    "title": "Limited nuclear war",
+    "text": "American warheads have struck missile bases in the Urals. Washington claims a rogue submarine commander and begs you not to answer. Whether you believe it is the next decision, and the full game will ask it of you."
+  },
+  "detente_rus_false_alarm": {
+    "title": "Détente",
+    "text": "The alarm was sunlight on high cloud, as it was in 1983. Because you waited, nothing else happened. Washington, shaken, proposes a joint early-warning centre, an idea agreed once before and never built. Your generals call you lucky. History may call you something else."
+  },
+  "cold_peace_rus_alert": {
+    "title": "Cold peace",
+    "text": "Your forces stood at full alert for a night before the fault was found. Washington saw it and matched you. Both sides stood down, but the trust of the past month is gone."
+  },
+  "annihilation_rus_false_alarm": {
+    "title": "Annihilation",
+    "text": "The alarm was sunlight on high cloud, as it was in 1983. Your missiles were not. Washington saw them coming, and its doctrine did the rest. There is no epilogue."
   }
 }

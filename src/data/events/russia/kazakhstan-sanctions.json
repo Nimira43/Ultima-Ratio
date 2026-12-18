@@ -1,0 +1,94 @@
+{
+  "id": "kazakhstan_sanctions",
+  "title": "Kazakhstan sides with the sanctions",
+  "region": "kazakhstan",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Kazakhstan says it will comply with Western sanctions to protect its own trade, and will stop re-exporting Western goods to Russia. Hardliners call it betrayal by an ally.",
+  "source": "Open source and embassy in Astana",
+  "confidence": 90,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [67, 49],
+    "zoom": 3.5
+  },
+  "conditions": {
+    "tension": [25, null]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [
+    {
+      "id": "promise",
+      "label": "Ask intelligence what Astana was promised",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 70,
+      "positive": "Western governments promised Kazakhstan major investment in return.",
+      "negative": "Astana acted out of fear of secondary sanctions, nothing more."
+    }
+  ],
+  "options": [
+    {
+      "id": "pressure",
+      "label": "Apply economic pressure on Astana",
+      "advice": "Security Council Secretary: \"Remind them where their pipelines run.\"",
+      "outcome": {
+        "text": "Oil transit through Russia \"suffers technical problems\". Astana backs down in public and resents it in private.",
+        "effects": {
+          "allies": {
+            "kazakhstan": -15,
+            "kyrgyzstan": -4,
+            "tajikistan": -4
+          },
+          "economy": 1,
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "accept",
+      "label": "Accept it and look for other routes",
+      "advice": "Foreign Minister: \"Allies who choke on our troubles are not worth losing.\"",
+      "outcome": {
+        "text": "Trade shifts to other routes at higher cost. Astana is relieved.",
+        "effects": {
+          "allies": {
+            "kazakhstan": 5
+          },
+          "economy": -2,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "deal",
+      "label": "Offer Astana cheap energy and new contracts",
+      "advice": "Economy Minister: \"Make it more profitable to stay close to us.\"",
+      "ifTrue": {
+        "text": "Astana takes the deal and keeps the Western promises too. You paid for half a loyalty.",
+        "effects": {
+          "allies": {
+            "kazakhstan": 6
+          },
+          "economy": -2
+        }
+      },
+      "ifFalse": {
+        "text": "Astana quietly softens its stance. The re-exports resume, more discreetly.",
+        "effects": {
+          "allies": {
+            "kazakhstan": 10
+          },
+          "economy": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "accept",
+  "defaultNote": "If you do not decide, the government will accept it and look for other routes.",
+  "timeoutNote": "The government accepts it and looks for other routes."
+}

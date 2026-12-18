@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "havana_port_call",
+  "region": "caribbean",
+  "hotspot": "caribbean",
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "confidence": 90,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-80, 22],
+    "zoom": 4.5
+  },
+  "conditions": {
+    "tension": [null, 80]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "variants": {
+    "nato": {
+      "title": "Russian warships in Havana",
+      "source": "Northern Command",
+      "briefing": "A Russian frigate and a nuclear-powered submarine have arrived in Havana for a \"friendly visit\". They will stay a week. Cuban television shows crowds waving flags. Florida’s congressional delegation wants action.",
+      "options": [
+        {
+          "id": "shadow",
+          "label": "Shadow them openly",
+          "advice": "Secretary of Defense: \"Let them know we see every move, and keep it professional.\"",
+          "outcome": {
+            "text": "American ships and aircraft follow the Russians everywhere. They leave on schedule.",
+            "effects": {
+              "hotspots": {
+                "caribbean": 4
+              },
+              "tension": 2,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "quarantine",
+          "label": "Hold a large naval exercise off Cuba",
+          "advice": "National Security Adviser: \"Answer a show of force with a bigger one.\"",
+          "outcome": {
+            "text": "The exercise dominates the news. Havana calls it a blockade rehearsal.",
+            "effects": {
+              "hotspots": {
+                "caribbean": 14
+              },
+              "tension": 6,
+              "support": 3
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Ignore the visit",
+          "advice": "Secretary of State: \"It is a port call, not a missile crisis. Don’t make it one.\"",
+          "outcome": {
+            "text": "The visit passes quietly. Critics say you look weak.",
+            "effects": {
+              "support": -3,
+              "hotspots": {
+                "caribbean": -2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "shadow",
+      "defaultNote": "If you do not decide, the Navy will shadow the Russian ships.",
+      "timeoutNote": "The Navy shadows the Russian ships."
+    },
+    "russia": {
+      "title": "A visit to Havana",
+      "source": "Commander of the Navy",
+      "briefing": "The Navy proposes a port call in Havana by a frigate and a nuclear-powered submarine. Cuba is short of fuel and needs friends. A visit 90 miles from Florida would show the world that Russia still reaches the Western Hemisphere.",
+      "options": [
+        {
+          "id": "full",
+          "label": "Send the frigate and the submarine",
+          "advice": "Commander of the Navy: \"Let them feel what we feel with their ships in the Baltic.\"",
+          "outcome": {
+            "text": "The ships arrive to cheering crowds. Washington stages a large naval exercise nearby.",
+            "effects": {
+              "hotspots": {
+                "caribbean": 12
+              },
+              "tension": 5,
+              "support": 4
+            }
+          }
+        },
+        {
+          "id": "frigate",
+          "label": "Send the frigate only, with fuel aid",
+          "advice": "Foreign Minister: \"Help Cuba without provoking a crisis.\"",
+          "outcome": {
+            "text": "A frigate and a tanker of diesel arrive. Havana is grateful.",
+            "effects": {
+              "hotspots": {
+                "caribbean": 4
+              },
+              "support": 1,
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel the visit",
+          "advice": "Finance Minister: \"We cannot afford theatre.\"",
+          "outcome": {
+            "text": "Havana is disappointed.",
+            "effects": {
+              "support": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "frigate",
+      "defaultNote": "If you do not decide, only the frigate will go.",
+      "timeoutNote": "Only the frigate goes, with a tanker of fuel aid."
+    }
+  }
+}

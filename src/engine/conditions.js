@@ -1,7 +1,10 @@
 // Conditions and chances written in the data files.
 //
-// A `when` object:   { "tension": [min, max], "flags": [...], "notFlags": [...] }
-//   tension range:   min inclusive, max exclusive; null means open-ended
+// A `when` object:   { "tension": [min, max], "flags": [...], "notFlags": [...],
+//                      "hotspots": { "kashmir": [min, max] },
+//                      "strongmen": { "caucasus_head": [min, max] } }
+//   ranges:          min inclusive, max exclusive; null means open-ended
+//   strongmen:       his loyalty; an adrift strongman never matches
 //
 // A chance is one of:
 //   0.65                                              a fixed probability
@@ -10,12 +13,19 @@
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 
+const inRange = (value, [min, max]) =>
+  (min == null || value >= min) && (max == null || value < max)
+
 export function matches(when, state) {
   if (!when) return true
-  if (when.tension) {
-    const [min, max] = when.tension
-    if (min != null && state.tension < min) return false
-    if (max != null && state.tension >= max) return false
+  if (when.tension && !inRange(state.tension, when.tension)) return false
+  for (const [id, range] of Object.entries(when.hotspots ?? {})) {
+    const h = state.hotspots?.[id]
+    if (!h || !inRange(h.level, range)) return false
+  }
+  for (const [id, range] of Object.entries(when.strongmen ?? {})) {
+    const s = state.strongmen?.[id]
+    if (!s || s.adrift || !inRange(s.loyalty, range)) return false
   }
   if (when.flags?.some((f) => !state.flags.has(f))) return false
   if (when.notFlags?.some((f) => state.flags.has(f))) return false

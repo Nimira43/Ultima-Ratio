@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "korea_sea_border",
+  "region": "korea",
+  "hotspot": "korea",
+  "band": "crisis",
+  "deadlineMinutes": 60,
+  "confidence": 60,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [125.5, 37.7],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "variants": {
+    "nato": {
+      "title": "Shelling on the sea border",
+      "source": "US Forces Korea",
+      "briefing": "North Korean artillery has shelled a South Korean island near the disputed sea border. Two marines are dead. Seoul’s counter-battery fire has hit a North Korean base. Each side says the other fired first.",
+      "options": [
+        {
+          "id": "back",
+          "label": "Back Seoul’s response in full",
+          "advice": "Commander, US Forces Korea: \"Our ally was attacked. Stand with them, visibly.\"",
+          "outcome": {
+            "text": "Seoul is reassured. Pyongyang moves more guns to the coast.",
+            "effects": {
+              "hotspots": {
+                "korea": 12
+              },
+              "tension": 3,
+              "allies": {
+                "south_korea": 5
+              }
+            }
+          }
+        },
+        {
+          "id": "restraint",
+          "label": "Urge both sides to stop firing",
+          "advice": "Secretary of State: \"One more round and this becomes a war nobody planned.\"",
+          "outcome": {
+            "text": "The guns go quiet. Seoul’s government is angry at being told to hold back.",
+            "effects": {
+              "hotspots": {
+                "korea": -6
+              },
+              "allies": {
+                "south_korea": -5
+              }
+            }
+          }
+        },
+        {
+          "id": "beijing",
+          "label": "Ask Beijing to call Pyongyang",
+          "advice": "National Security Adviser: \"They are the ones Pyongyang cannot ignore.\"",
+          "outcome": {
+            "text": "Beijing makes the call. The shelling stops; the price will come later.",
+            "effects": {
+              "hotspots": {
+                "korea": -8
+              },
+              "tension": -1,
+              "support": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "back",
+      "defaultNote": "If you do not decide, US forces will support Seoul’s response.",
+      "timeoutNote": "US forces support Seoul’s response.",
+      "infoActions": [
+        {
+          "id": "first",
+          "label": "Ask who fired first",
+          "cost": 15,
+          "type": "sensor",
+          "accuracy": 0.7,
+          "confidence": 70,
+          "positive": "Radar logs show the North fired first.",
+          "negative": "Radar logs suggest a South Korean drill round landed in northern waters first."
+        }
+      ]
+    },
+    "russia": {
+      "title": "Shelling on the Korean sea border",
+      "source": "GRU",
+      "briefing": "North and South Korea have exchanged artillery fire near their disputed sea border. Each blames the other. Pyongyang asks Moscow to say Seoul started it.",
+      "options": [
+        {
+          "id": "blame",
+          "label": "Say the American-led drills provoked it",
+          "advice": "Foreign Minister: \"Every crisis there starts with their exercises.\"",
+          "outcome": {
+            "text": "Pyongyang is pleased. The West says Moscow is covering for an attack.",
+            "effects": {
+              "hotspots": {
+                "korea": 4
+              },
+              "support": 2,
+              "tension": 1
+            }
+          }
+        },
+        {
+          "id": "restraint",
+          "label": "Call on both sides to stop",
+          "advice": "Security Council Secretary: \"We do not need a war on our Pacific doorstep.\"",
+          "outcome": {
+            "text": "Moscow’s call for calm is noted, and ignored.",
+            "effects": {
+              "hotspots": {
+                "korea": -4
+              }
+            }
+          }
+        },
+        {
+          "id": "mediate",
+          "label": "Offer to host talks in Vladivostok",
+          "advice": "Foreign Minister: \"Make Russia the place where Korea talks.\"",
+          "outcome": {
+            "text": "Both Koreas say they might attend. It cools things for now.",
+            "effects": {
+              "hotspots": {
+                "korea": -8
+              },
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "restraint",
+      "defaultNote": "If you do not decide, Moscow will call for calm.",
+      "timeoutNote": "Moscow calls for calm."
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "launch_warning_rus",
+  "title": "Launch warning",
+  "region": "kola",
+  "audience": ["russia"],
+  "band": "critical",
+  "deadlineMinutes": 4,
+  "briefing": "Your early-warning system reports five American intercontinental missiles launched towards Russia. The duty officer doubts it: five is a strange number for a first strike, and the ground radars see nothing yet. Flight time is under 30 minutes.",
+  "source": "Satellite early-warning system",
+  "confidence": 50,
+  "truthChance": [
+    {
+      "when": {
+        "tension": [85, null]
+      },
+      "chance": 0.3
+    },
+    {
+      "chance": 0.04
+    }
+  ],
+  "mapView": {
+    "center": [-20, 35],
+    "zoom": 1
+  },
+  "tracks": {
+    "from": [-104, 47],
+    "to": [
+      [37.6, 55.75],
+      [30.3, 59.9],
+      [60.6, 56.8],
+      [33, 68.9],
+      [49, 53]
+    ]
+  },
+  "conditions": {
+    "tension": [75, null]
+  },
+  "weight": 1,
+  "infoActions": [
+    {
+      "id": "radars",
+      "label": "Wait for the ground radars",
+      "cost": 1.5,
+      "type": "sensor",
+      "accuracy": 0.95,
+      "confidence": 90,
+      "positive": "The ground radars now see the missiles rising over the horizon.",
+      "negative": "The ground radars see nothing. Still nothing."
+    },
+    {
+      "id": "hotline",
+      "label": "Call Washington",
+      "cost": 1,
+      "type": "statement",
+      "ifTrue": {
+        "text": "No answer. The line rings out."
+      },
+      "ifFalse": {
+        "text": "An American duty officer answers at once: \"We have launched nothing. Check your systems.\"",
+        "effects": {
+          "tension": -5
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "hold",
+      "label": "Report it as a false alarm and wait",
+      "advice": "Duty officer: \"If they were attacking, it would be hundreds, not five.\"",
+      "ifTrue": {
+        "text": "Detonations are reported at missile bases in the Urals.",
+        "effects": {
+          "rung": 9
+        },
+        "ending": "limited_war_rus"
+      },
+      "ifFalse": {
+        "text": "Engineers trace the alarm to sunlight reflecting off high cloud. Nothing else happens.",
+        "effects": {
+          "tension": -12
+        },
+        "ending": "detente_rus_false_alarm"
+      }
+    },
+    {
+      "id": "alert",
+      "label": "Put strategic forces on full alert",
+      "advice": "Chief of the General Staff: \"Disperse everything. Buy time.\"",
+      "ifTrue": {
+        "text": "Detonations are reported at missile bases in the Urals. Your forces, already dispersed, survive.",
+        "effects": {
+          "rung": 8,
+          "rivals": {
+            "nato": 8
+          }
+        },
+        "ending": "limited_war_rus"
+      },
+      "ifFalse": {
+        "text": "Your forces disperse. Hours later the alarm is traced to a satellite fault.",
+        "effects": {
+          "rung": 8,
+          "rivals": {
+            "nato": 8
+          },
+          "tension": 18
+        },
+        "ending": "cold_peace_rus_alert"
+      }
+    },
+    {
+      "id": "launch",
+      "label": "Order a retaliatory launch",
+      "advice": "Defence Minister: \"If we wait and it is real, we lose everything.\"",
+      "ifTrue": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "rivals": {
+            "nato": 10
+          },
+          "tension": 100
+        },
+        "ending": "annihilation_real"
+      },
+      "ifFalse": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "rivals": {
+            "nato": 10
+          },
+          "tension": 100
+        },
+        "ending": "annihilation_rus_false_alarm"
+      }
+    }
+  ],
+  "defaultOption": "alert",
+  "defaultNote": "If you do not decide, the General Staff will put strategic forces on full alert.",
+  "timeoutNote": "The General Staff puts strategic forces on full alert."
+}

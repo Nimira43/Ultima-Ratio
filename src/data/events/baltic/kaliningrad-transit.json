@@ -1,0 +1,146 @@
+{
+  "id": "kaliningrad_transit",
+  "title": "Kaliningrad transit dispute",
+  "region": "kaliningrad",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "Lithuania has halted rail transit of sanctioned goods to Kaliningrad. Moscow calls it a blockade, gives Vilnius 48 hours to lift it and warns of \"practical measures\". Lithuania asks its allies to stand with it.",
+  "source": "Ally (Lithuania), open source",
+  "confidence": 70,
+  "truthChance": 0.35,
+  "mapView": {
+    "center": [22, 55],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [25, 85]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "infoActions": [
+    {
+      "id": "sigint",
+      "label": "Ask signals intelligence about Russian forces",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 70,
+      "positive": "Units in Kaliningrad and Belarus are moving to higher readiness.",
+      "negative": "No unusual movement. The threat looks like words, for now."
+    },
+    {
+      "id": "brussels",
+      "label": "Ask Brussels about the legal basis",
+      "cost": 15,
+      "type": "statement",
+      "outcome": {
+        "text": "The EU confirms the restriction follows its sanctions rules, but several capitals privately want it softened."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "stand_firm",
+      "label": "Stand with Lithuania",
+      "advice": "Defence Secretary: \"If we blink now, they will test us everywhere.\"",
+      "ifTrue": {
+        "text": "Russian forces in Kaliningrad mobilise. Lithuania holds, and the narrow strip of land between Poland and Lithuania becomes the most watched place in Europe.",
+        "effects": {
+          "tension": 12,
+          "rivals": {
+            "russia": 5
+          },
+          "allies": {
+            "lithuania": 10,
+            "poland": 5
+          },
+          "alliesByStance": {
+            "cautious": -4
+          }
+        },
+        "setFlags": ["suwalki_alert"]
+      },
+      "ifFalse": {
+        "text": "Moscow’s deadline passes with nothing but angry statements. Vilnius thanks you publicly.",
+        "effects": {
+          "tension": 4,
+          "allies": {
+            "lithuania": 10,
+            "poland": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "broker",
+      "label": "Broker a compromise through the EU",
+      "advice": "Secretary of State: \"Let Brussels find a formula that lets everyone step back.\"",
+      "outcome": {
+        "text": "A face-saving formula lets some goods through. Moscow claims victory; Vilnius feels let down.",
+        "effects": {
+          "tension": -5,
+          "allies": {
+            "lithuania": -8
+          },
+          "alliesByStance": {
+            "firm": -2,
+            "cautious": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "reinforce",
+      "label": "Send reinforcements to Lithuania",
+      "advice": "Chairman of the Joint Chiefs: \"Troops on the ground deter better than statements.\"",
+      "ifTrue": {
+        "text": "Allied reinforcements arrive as Russian units move up to the border. Both sides dig in.",
+        "effects": {
+          "tension": 10,
+          "rung": 4,
+          "rivals": {
+            "russia": 5
+          },
+          "economy": -1,
+          "allies": {
+            "lithuania": 12,
+            "poland": 6,
+            "estonia": 5,
+            "latvia": 5
+          },
+          "alliesByStance": {
+            "cautious": -5,
+            "independent": -5
+          }
+        },
+        "setFlags": ["suwalki_alert"]
+      },
+      "ifFalse": {
+        "text": "Reinforcements arrive. Moscow complains bitterly, but does nothing more.",
+        "effects": {
+          "tension": 6,
+          "rung": 4,
+          "rivals": {
+            "russia": 4
+          },
+          "economy": -1,
+          "allies": {
+            "lithuania": 12,
+            "poland": 6,
+            "estonia": 5,
+            "latvia": 5
+          },
+          "alliesByStance": {
+            "cautious": -5,
+            "independent": -5
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "stand_firm",
+  "defaultNote": "If you do not decide, the State Department will issue a statement backing Lithuania.",
+  "timeoutNote": "The State Department issues a statement backing Lithuania."
+}

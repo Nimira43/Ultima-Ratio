@@ -1,0 +1,126 @@
+{
+  "id": "svalbard_trawler",
+  "title": "Trawler arrested off Svalbard",
+  "region": "svalbard",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 90,
+  "briefing": "Norway’s coast guard has arrested a Russian fishing trawler inside the Svalbard fisheries zone. Moscow does not recognise the zone, calls the arrest illegal and has sent a warship from the Northern Fleet.",
+  "source": "Ally (Norway), coast guard",
+  "confidence": 80,
+  "truthChance": 0.3,
+  "mapView": {
+    "center": [18, 76],
+    "zoom": 3.5
+  },
+  "conditions": {
+    "tension": [20, 80]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 20,
+  "infoActions": [
+    {
+      "id": "warship",
+      "label": "Track the Russian warship",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "The warship is at full speed with its helicopter readied.",
+      "negative": "The warship is at cruising speed. This looks like a show of presence."
+    },
+    {
+      "id": "oslo",
+      "label": "Ask Oslo what it plans",
+      "cost": 10,
+      "type": "statement",
+      "outcome": {
+        "text": "Norway intends to tow the trawler to port and prosecute the captain. It asks for visible allied support, but not troops.",
+        "effects": {
+          "allies": {
+            "norway": 2
+          }
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "back_norway",
+      "label": "Back Norway publicly and send a frigate north",
+      "advice": "Defence Secretary: \"Norway’s waters are alliance waters.\"",
+      "ifTrue": {
+        "text": "The Russian warship shadows the allied frigate for two tense days before withdrawing. The trawler’s captain is fined.",
+        "effects": {
+          "tension": 10,
+          "rung": 4,
+          "rivals": {
+            "russia": 4
+          },
+          "allies": {
+            "norway": 10
+          },
+          "alliesByStance": {
+            "cautious": -2
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "The warship never comes close. Norway prosecutes the captain, and the frigate heads home.",
+        "effects": {
+          "tension": 4,
+          "rung": 4,
+          "allies": {
+            "norway": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "urge_release",
+      "label": "Urge Norway to release the trawler",
+      "advice": "Secretary of State: \"A fishing boat is not worth a naval clash.\"",
+      "outcome": {
+        "text": "The trawler is released with a fine. Oslo complies, coldly.",
+        "effects": {
+          "tension": -4,
+          "allies": {
+            "norway": -12
+          },
+          "alliesByStance": {
+            "firm": -3,
+            "cautious": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "intel_only",
+      "label": "Offer intelligence support only",
+      "advice": "National Security Adviser: \"Help quietly. Let Norway lead.\"",
+      "ifTrue": {
+        "text": "The Russian warship comes alongside and the trawler is released under protest. Norway feels exposed.",
+        "effects": {
+          "tension": 8,
+          "support": -2,
+          "allies": {
+            "norway": -5
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "The incident passes quietly. Norway handles it, with your intelligence in the background.",
+        "effects": {
+          "tension": 1,
+          "allies": {
+            "norway": 2
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "intel_only",
+  "defaultNote": "If you do not decide, intelligence support will go to Norway and nothing more.",
+  "timeoutNote": "Intelligence support goes to Norway, and nothing more."
+}

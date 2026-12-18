@@ -45,9 +45,10 @@ button {
 #topbar {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
   padding: 0 20px;
   border-bottom: 1px solid var(--panel-edge);
+  white-space: nowrap;
   background: var(--panel);
   font-family: var(--mono);
   font-size: 13px;
@@ -60,7 +61,18 @@ button {
 }
 
 .date {
-  min-width: 260px;
+  min-width: 230px;
+}
+
+#topbar > *,
+#topbar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#topbar .gauge {
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .band {
@@ -107,7 +119,7 @@ button {
 }
 
 .gauge-track {
-  width: 140px;
+  width: clamp(50px, 8vw, 140px);
   height: 6px;
   background: #121c29;
   border-radius: 3px;
@@ -472,6 +484,7 @@ h2 {
 }
 
 #pause-overlay small {
+  max-width: 300px;
   color: var(--quiet);
   font-size: 11px;
 }
@@ -896,6 +909,14 @@ h2 {
   color: var(--quiet);
 }
 
+.map-tooltip .note {
+  max-width: 230px;
+  font-family: var(--sans, inherit);
+  font-size: 11.5px;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
 /* ---------- map zoom and pan ---------- */
 
 #map {
@@ -956,4 +977,93 @@ h2 {
 }
 .map-tooltip .trust.breaking {
   color: var(--critical);
+}
+
+/* ---------- title screen sides and calendar ---------- */
+
+.sides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+}
+
+.side strong {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.side span {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.side.chosen {
+  border-color: var(--ink);
+  background: rgba(213, 223, 235, 0.06);
+}
+
+.side:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.calendar {
+  font-size: 11px;
+  color: var(--quiet);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- flashpoints and bargains ---------- */
+
+.hotspot,
+.bargain {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 12px;
+}
+
+.hotspot small,
+.bargain small {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--quiet);
+  text-transform: uppercase;
+}
+
+.hotspot.tense small,
+.bargain.uneasy small {
+  color: var(--crisis);
+}
+
+.hotspot.volatile small,
+.bargain.wavering small {
+  color: #e07a3a;
+}
+
+.hotspot.at-war,
+.hotspot.at-war small,
+.bargain.adrift,
+.bargain.adrift small {
+  color: var(--critical, #e0473a);
+}
+
+.bargain {
+  cursor: help;
 }

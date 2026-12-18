@@ -4,13 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/TheFavicon.png">
-    <title>Ultima Ratio — Prototype</title>
+    <title>Ultima Ratio</title>
   </head>
   <body>
     <div id="app">
       <header id="topbar">
         <div class="brand">ULTIMA RATIO</div>
         <div id="game-date" class="date"></div>
+        <div id="calendar" class="calendar"></div>
         <div id="band" class="band"></div>
         <div
           class="gauge"
@@ -27,6 +28,13 @@
           <button data-speed="0.5">½×</button>
           <button data-speed="0.25">¼×</button>
         </div>
+        <button
+          id="skip"
+          class="pause"
+          title="Run the clock at full speed until the next crisis"
+        >
+          » Skip ahead
+        </button>
         <button id="pause" class="pause"></button>
       </header>
 
@@ -42,8 +50,7 @@
           <div id="pause-overlay" hidden>
             <span>PAUSED</span>
             <small
-              >The world is waiting. It will not wait for a real
-              president.</small
+              >The world is waiting. It would not wait for a real leader.</small
             >
           </div>
         </section>

@@ -1,0 +1,129 @@
+{
+  "id": "satellite_blinded",
+  "title": "Early-warning satellite goes dark",
+  "region": "barents",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 30,
+  "briefing": "One of your missile early-warning satellites has stopped sending data. It could be a fault, or it could have been dazzled by a ground-based laser. Until it is fixed, your view of launches from northern Russia has a gap.",
+  "source": "Space Force",
+  "confidence": 50,
+  "truthChance": [
+    {
+      "when": {
+        "tension": [65, null]
+      },
+      "chance": 0.5
+    },
+    {
+      "chance": 0.2
+    }
+  ],
+  "mapView": {
+    "center": [30, 68],
+    "zoom": 3
+  },
+  "conditions": {
+    "tension": [45, null]
+  },
+  "weight": 1,
+  "infoActions": [
+    {
+      "id": "diagnostics",
+      "label": "Run satellite diagnostics",
+      "cost": 10,
+      "type": "sensor",
+      "accuracy": 0.8,
+      "confidence": 80,
+      "positive": "Sensors recorded a sudden flood of laser light before the outage.",
+      "negative": "Diagnostics point to a power fault on board."
+    }
+  ],
+  "options": [
+    {
+      "id": "alert",
+      "label": "Treat it as an attack and raise readiness",
+      "advice": "Chairman of the Joint Chiefs: \"Blinding our warning is what you do before you strike.\"",
+      "ifTrue": {
+        "text": "Forces move to raised readiness. Moscow, watching, does the same.",
+        "effects": {
+          "tension": 10,
+          "rung": 5,
+          "rivals": {
+            "russia": 5
+          }
+        },
+        "setFlags": ["warning_gap"]
+      },
+      "ifFalse": {
+        "text": "Engineers find a power fault days later. Your alert looks jumpy, and Moscow matched it.",
+        "effects": {
+          "tension": 9,
+          "rung": 5,
+          "rivals": {
+            "russia": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "backup",
+      "label": "Fill the gap with backup radars and wait",
+      "advice": "National Security Adviser: \"Satellites fail. Don’t start a war over a fuse.\"",
+      "ifTrue": {
+        "text": "A second satellite is dazzled hours later. Your analysts are now certain.",
+        "effects": {
+          "tension": 6
+        },
+        "setFlags": ["warning_gap"]
+      },
+      "ifFalse": {
+        "text": "The satellite reboots after a day. Nothing else happens.",
+        "effects": {
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "hotline",
+      "label": "Ask Moscow directly on the hotline",
+      "advice": "Secretary of State: \"Let them know we have noticed.\"",
+      "ifTrue": {
+        "text": "Moscow denies all knowledge, a little too quickly.",
+        "effects": {
+          "tension": 2
+        },
+        "setFlags": ["warning_gap"]
+      },
+      "ifFalse": {
+        "text": "Moscow, unusually, offers its own data showing nothing out of the ordinary.",
+        "effects": {
+          "tension": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "backup",
+  "defaultNote": "If you do not decide, backup radars will cover the gap.",
+  "timeoutNote": "Backup radars cover the gap.",
+  "after": {
+    "followUps": [
+      {
+        "event": "launch_warning",
+        "afterHours": 4,
+        "chance": [
+          {
+            "when": {
+              "flags": ["warning_gap"],
+              "tension": [55, null]
+            },
+            "chance": 0.5
+          },
+          {
+            "chance": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

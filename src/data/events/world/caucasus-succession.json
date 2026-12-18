@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "caucasus_succession",
+  "region": "north_caucasus",
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "confidence": 60,
+  "truthChance": 0.55,
+  "mapView": {
+    "center": [45, 43],
+    "zoom": 5
+  },
+  "conditions": {
+    "flags": ["succession_caucasus_head"],
+    "notFlags": ["adrift_caucasus_head"]
+  },
+  "weight": 4,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "variants": {
+    "nato": {
+      "title": "Trouble in the North Caucasus",
+      "source": "CIA",
+      "briefing": "The head of a North Caucasus republic, whose fighters serve Moscow in large numbers, has not been seen for weeks. His family and Russia’s security services are fighting over who succeeds him. Kyiv sees an opening.",
+      "options": [
+        {
+          "id": "quiet",
+          "label": "Say nothing in public",
+          "advice": "Secretary of State: \"Russia’s internal crises are not ours to stir.\"",
+          "outcome": {
+            "text": "Washington stays silent. Moscow sorts out its succession unobserved."
+          }
+        },
+        {
+          "id": "stir",
+          "label": "Quietly open contacts with rival clans",
+          "advice": "CIA Director: \"Loyalty bought by one man may not pass to his heir. Let them know they have options.\"",
+          "outcome": {
+            "text": "Word of the contacts reaches Moscow. The Kremlin is rattled and furious.",
+            "effects": {
+              "strongmen": {
+                "caucasus_head": -15
+              },
+              "tension": 3,
+              "allies": {
+                "ukraine": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "stability",
+          "label": "Call for a peaceful transition",
+          "advice": "National Security Adviser: \"Chaos next to the Caspian helps nobody.\"",
+          "outcome": {
+            "text": "A dull statement. Nobody notices.",
+            "effects": {
+              "tension": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "quiet",
+      "defaultNote": "If you do not decide, Washington will say nothing.",
+      "timeoutNote": "Washington says nothing."
+    },
+    "russia": {
+      "title": "A succession in the North Caucasus",
+      "source": "FSB",
+      "briefing": "The head of a North Caucasus republic has not been seen for weeks. His bargain with the Kremlin was personal: money and a free hand, in return for quiet and fighters. Now his eldest son claims the post, while the FSB proposes its own man. Thousands of the republic’s fighters are at the front.",
+      "options": [
+        {
+          "id": "son",
+          "label": "Back the son and keep the bargain",
+          "advice": "Head of the Presidential Administration: \"Keep the family in place and the fighters keep fighting.\"",
+          "outcome": {
+            "text": "The son is installed. The subsidies continue, and so does the loyalty, for now.",
+            "effects": {
+              "strongmen": {
+                "caucasus_head": 28
+              },
+              "economy": -2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "fsb",
+          "label": "Install the FSB’s candidate",
+          "advice": "FSB Director: \"End the dynasty. Make it a normal region.\"",
+          "ifTrue": {
+            "text": "The clans accept the new man. Moscow’s grip is firmer than ever.",
+            "effects": {
+              "strongmen": {
+                "caucasus_head": 20
+              },
+              "support": 1
+            }
+          },
+          "ifFalse": {
+            "text": "The clans refuse. Armed men occupy government buildings and fighters desert the front.",
+            "effects": {
+              "strongmen": {
+                "caucasus_head": -30
+              },
+              "support": -6,
+              "tension": 3
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait and let them settle it",
+          "advice": "Security Council Secretary: \"Let them fight it out; we back the winner.\"",
+          "outcome": {
+            "text": "The family feud drags on. The fighters at the front wonder who they work for.",
+            "effects": {
+              "strongmen": {
+                "caucasus_head": -12
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide, the Kremlin will wait.",
+      "timeoutNote": "The Kremlin waits.",
+      "infoActions": [
+        {
+          "id": "clans",
+          "label": "Ask the FSB how the clans would take an outsider",
+          "cost": 30,
+          "type": "sensor",
+          "accuracy": 0.7,
+          "confidence": 70,
+          "positive": "The main clans would accept a Moscow appointee, if the money keeps flowing.",
+          "negative": "The clans are loyal to the family, not to Moscow."
+        }
+      ]
+    }
+  }
+}

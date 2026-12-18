@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "eritrea_base",
+  "region": "red_sea",
+  "hotspot": "red_sea",
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "confidence": 80,
+  "truthChance": 0.6,
+  "mapView": {
+    "center": [40, 15],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "variants": {
+    "nato": {
+      "title": "A Russian base on the Red Sea?",
+      "source": "CIA",
+      "briefing": "Intelligence says Russia is close to a deal for a naval base in Eritrea, overlooking the Red Sea’s southern gate. Eritrea is under sanctions and has few friends.",
+      "options": [
+        {
+          "id": "offer",
+          "label": "Offer Eritrea sanctions relief to say no",
+          "advice": "Secretary of State: \"Make them a better offer than Moscow can.\"",
+          "outcome": {
+            "text": "Asmara listens, and raises its price with both sides.",
+            "effects": {
+              "hotspots": {
+                "red_sea": -2
+              },
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn publicly against the deal",
+          "advice": "National Security Adviser: \"Make it costly for both of them.\"",
+          "outcome": {
+            "text": "Moscow calls it interference. The deal is delayed, not dead.",
+            "effects": {
+              "tension": 2,
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Let it go: one more port changes little",
+          "advice": "Secretary of Defense: \"One base on a sanctioned coast. Watch it, do not fight over it.\"",
+          "outcome": {
+            "text": "The talks continue."
+          }
+        }
+      ],
+      "defaultOption": "ignore",
+      "defaultNote": "If you do not decide, the US will watch and do nothing.",
+      "timeoutNote": "The US watches and does nothing."
+    },
+    "russia": {
+      "title": "Eritrea offers a naval base",
+      "source": "Commander of the Navy",
+      "briefing": "Eritrea is offering Russia a naval base on the Red Sea, in return for weapons and protection from sanctions. It would give the fleet a foothold between Suez and the Indian Ocean.",
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept the base",
+          "advice": "Commander of the Navy: \"A warm-water port at the crossroads of world trade.\"",
+          "outcome": {
+            "text": "The deal is signed. Washington and the Gulf rulers are alarmed.",
+            "effects": {
+              "hotspots": {
+                "red_sea": 6
+              },
+              "tension": 3,
+              "support": 2,
+              "economy": -2
+            },
+            "setFlags": ["eritrea_base"]
+          }
+        },
+        {
+          "id": "slow",
+          "label": "Keep talking, sign nothing yet",
+          "advice": "Foreign Minister: \"Keep the option. Spend nothing.\"",
+          "outcome": {
+            "text": "Asmara waits, and talks to Beijing meanwhile."
+          }
+        },
+        {
+          "id": "decline",
+          "label": "Decline: the fleet is stretched enough",
+          "advice": "Finance Minister: \"Every base is a bill.\"",
+          "outcome": {
+            "text": "Asmara looks elsewhere.",
+            "effects": {
+              "economy": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "slow",
+      "defaultNote": "If you do not decide, talks will continue.",
+      "timeoutNote": "Talks continue."
+    }
+  }
+}

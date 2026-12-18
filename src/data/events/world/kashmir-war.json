@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "kashmir_war",
+  "region": "kashmir",
+  "hotspot": "kashmir",
+  "band": "critical",
+  "deadlineMinutes": 30,
+  "confidence": 85,
+  "truthChance": 0.3,
+  "mapView": {
+    "center": [72, 31],
+    "zoom": 3.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "variants": {
+    "nato": {
+      "title": "War between India and Pakistan",
+      "source": "Joint Chiefs and NRO",
+      "briefing": "India and Pakistan are at war across the Line of Control. Pakistan’s army chief says the country will use \"every weapon\" if its forces collapse. Pakistani lines are breaking in the south.",
+      "options": [
+        {
+          "id": "demand",
+          "label": "Join Moscow and Beijing in demanding an immediate ceasefire",
+          "advice": "Secretary of State: \"For once all three of us want the same thing. Say it together.\"",
+          "outcome": {
+            "text": "A rare joint demand from Washington, Moscow and Beijing reaches both capitals.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -25
+              },
+              "tension": -4,
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "india",
+          "label": "Tell India to halt its advance, or lose American support",
+          "advice": "National Security Adviser: \"A Pakistan facing defeat is a Pakistan that might use nuclear weapons.\"",
+          "outcome": {
+            "text": "Delhi halts its armour, furious. Pakistan’s generals step back from the edge.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -20
+              },
+              "tension": -2,
+              "support": -3
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Watch and prepare to evacuate Americans",
+          "advice": "Secretary of Defense: \"We are not a party to this war. Let us not become one.\"",
+          "outcome": {
+            "text": "Evacuation flights begin. The war goes on.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 4
+              },
+              "tension": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, the Pentagon will begin evacuating Americans.",
+      "timeoutNote": "The Pentagon begins evacuating Americans."
+    },
+    "russia": {
+      "title": "War between India and Pakistan",
+      "source": "GRU",
+      "briefing": "India and Pakistan are at war. Pakistan says it will use \"every weapon\" if its forces collapse. Delhi asks Moscow to block any UN resolution that would stop its advance.",
+      "options": [
+        {
+          "id": "demand",
+          "label": "Join Washington and Beijing in demanding a ceasefire",
+          "advice": "Foreign Minister: \"A nuclear war in Asia helps nobody, Russia least of all.\"",
+          "outcome": {
+            "text": "Washington, Moscow and Beijing speak with one voice, for one afternoon.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -25
+              },
+              "tension": -4,
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "block",
+          "label": "Block the UN resolution, as Delhi asks",
+          "advice": "Defence Minister: \"India is the friend that matters. Pakistan belongs to Beijing.\"",
+          "outcome": {
+            "text": "The resolution fails. India presses on; Beijing protests sharply.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 10
+              },
+              "tension": 4,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "abstain",
+          "label": "Abstain at the UN",
+          "advice": "Security Council Secretary: \"Let others take the blame either way.\"",
+          "outcome": {
+            "text": "Russia abstains. Nobody thanks Moscow.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -6
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "abstain",
+      "defaultNote": "If you do not decide, Russia will abstain at the UN.",
+      "timeoutNote": "Russia abstains at the UN."
+    }
+  }
+}

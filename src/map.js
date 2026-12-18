@@ -46,6 +46,7 @@ const COLOURS = {
   neutral: 'rgba(200, 214, 230, 0.045)',
   crisis: '#e0a43a',
   critical: '#e0473a',
+  warm: 'rgba(224, 140, 58, 0.75)',
   label: 'rgba(200, 214, 230, 0.8)',
   quiet: 'rgba(200, 214, 230, 0.4)',
   hover: 'rgba(230, 238, 247, 0.9)',
@@ -61,11 +62,9 @@ const CAPITALS = [
   { lon: 116.4, lat: 39.9, label: 'Beijing', bloc: 'china' },
 ]
 
-const REGIONS = {
-  baltic: { lon: 19.5, lat: 57.4, label: 'Baltic Sea', dx: -30, dy: 22 },
-  barents: { lon: 38, lat: 72, label: 'Barents Sea', dx: 9, dy: 14 },
-  taiwan: { lon: 119.5, lat: 24.5, label: 'Taiwan Strait', dx: 9, dy: 14 },
-}
+// Region markers come from regions.json; their labels show when a region is
+// active or the map is zoomed in this far
+const REGION_LABEL_ZOOM = 2.5
 
 // Minor capitals get their names once the map is zoomed in this far
 const MINOR_LABEL_ZOOM = 3.5
@@ -88,7 +87,19 @@ function buildIndex(data) {
         tie: a.tie,
         groups: a.groups,
         stance: a.stance,
+        bargain: a.bargain ?? false,
       }
+  }
+  // States outside every bloc that the big three court and fear
+  const names = { nato: 'Washington', russia: 'Moscow', china: 'Beijing' }
+  for (const w of data.wildcards ?? []) {
+    index[w.iso] = {
+      name: w.name,
+      wildcard: true,
+      groups: w.groups ?? [],
+      leans: (w.leans ?? []).map((id) => names[id]),
+      note: w.note,
+    }
   }
   return index
 }
@@ -120,6 +131,7 @@ export function createMap(canvas, data) {
     <button data-zoom="reset" title="Show the whole map (double-click)">⟲</button>`
   wrap.appendChild(controls)
 
+  const REGIONS = data.regions
   const index = buildIndex(data)
   const byAllyId = Object.fromEntries(
     Object.values(index)
@@ -127,6 +139,7 @@ export function createMap(canvas, data) {
       .map((info) => [info.id, info]),
   )
   let allyKey = ''
+  let side = 'nato'
 
   // Allies you lead fade as their trust in you falls
   function fillAlpha(info) {
@@ -161,6 +174,7 @@ export function createMap(canvas, data) {
   let lastCardId = null
   let viewBeforeCard = null
   let userMovedDuringCard = false
+  let edgeSlack = 0
 
   let pointer = null
   let dragging = null
@@ -180,14 +194,16 @@ export function createMap(canvas, data) {
     const k = clamp(v.k, MIN_ZOOM, MAX_ZOOM)
     // A map larger than the view must cover it; a smaller one may slide up to
     // half its size off an edge, so a crisis can be framed beside the docked card
-    const fit = (lo, hi, size, offset) => {
+    // While a card is docked on the right, the map's east edge may stop short of
+    // the view by the card's width, so places like Taiwan can be framed beside it
+    const fit = (lo, hi, size, offset, slack = 0) => {
       const span = (hi - lo) * k
-      if (span > size) return clamp(offset, size - hi * k, -lo * k)
-      return clamp(offset, -span / 2 - lo * k, size + span / 2 - hi * k)
+      if (span > size) return clamp(offset, size - hi * k - slack, -lo * k)
+      return clamp(offset, -span / 2 - lo * k - slack, size + span / 2 - hi * k)
     }
     return {
       k,
-      x: fit(crop.left, crop.right, w, v.x),
+      x: fit(crop.left, crop.right, w, v.x, edgeSlack),
       y: fit(crop.top, crop.bottom, h, v.y),
     }
   }
@@ -440,6 +456,7 @@ export function createMap(canvas, data) {
   function followCard(card) {
     const id = card?.def.id ?? null
     if (id === lastCardId) return
+    edgeSlack = id && w - CARD_SPACE > 240 ? CARD_SPACE : 0
     if (id && card.def.mapView) {
       if (!lastCardId) viewBeforeCard = { ...view }
       userMovedDuringCard = false
@@ -484,15 +501,24 @@ export function createMap(canvas, data) {
       return
     }
     const info = hovered.info
-    const groups = info?.groups?.length
+    let groups = info?.groups?.length
       ? info.groups.join(' · ')
       : 'Outside the three blocs'
-    const you = info?.tie === 'leader' && info.bloc === 'nato' ? ' (you)' : ''
-    const trust =
-      info?.trust != null
-        ? `<span class="trust ${info.mood}">Trust ${Math.round(info.trust)} · ${info.mood === 'steady' ? info.stance : info.mood}</span>`
+    if (info?.wildcard) {
+      const leans = info.leans.length
+        ? ` · leans to ${info.leans.join(' and ')}`
         : ''
-    tooltip.innerHTML = `<strong>${hovered.label}${you}</strong><span>${groups}</span>${trust}`
+      groups = `Wildcard state${leans}`
+    }
+    const you = info?.tie === 'leader' && info.bloc === side ? ' (you)' : ''
+    // A bargain partner's loyalty is bought; its number tells you little
+    let trust = ''
+    if (info?.trust != null && info.bargain)
+      trust = `<span class="trust ${info.mood}">Loyalty: a bargain</span>`
+    else if (info?.trust != null)
+      trust = `<span class="trust ${info.mood}">Trust ${Math.round(info.trust)} · ${info.mood === 'steady' ? info.stance : info.mood}</span>`
+    const note = info?.note ? `<span class="note">${info.note}</span>` : ''
+    tooltip.innerHTML = `<strong>${hovered.label}${you}</strong><span>${groups}</span>${note}${trust}`
     const flip = pointer[0] > w - 220
     tooltip.style.left = flip ? 'auto' : `${pointer[0] + 14}px`
     tooltip.style.right = flip ? `${w - pointer[0] + 14}px` : 'auto'
@@ -532,7 +558,7 @@ export function createMap(canvas, data) {
     ctx.lineTo(x - 5, y)
     ctx.closePath()
     ctx.stroke()
-    if (active) {
+    if (active && active !== 'warm') {
       const phase = (t / 1400) % 1
       ctx.globalAlpha = 1 - phase
       ctx.beginPath()
@@ -540,9 +566,33 @@ export function createMap(canvas, data) {
       ctx.stroke()
       ctx.globalAlpha = 1
     }
+    if (!active && view.k < REGION_LABEL_ZOOM) return
     ctx.fillStyle = active ? COLOURS[active] : COLOURS.quiet
     ctx.font = `9.5px ${MONO}`
-    ctx.fillText(region.label.toUpperCase(), x + region.dx, y + region.dy)
+    ctx.fillText(
+      region.label.toUpperCase(),
+      x + (region.dx ?? 9),
+      y + (region.dy ?? 14),
+    )
+  }
+
+  // A flashpoint glows warmer as it heats up, and throbs once it is at war
+  function drawHotspot(id, h, t) {
+    const region = REGIONS[data.hotspots[id].region]
+    if (!region) return
+    const [x, y] = project(region.lon, region.lat)
+    const heat = clamp((h.level - 25) / 70, 0, 1)
+    if (heat <= 0 && !h.war) return
+    const rgb = h.war ? [224, 71, 58] : [224, 164 - heat * 80, 58]
+    const pulse = h.war ? 0.75 + 0.25 * Math.sin(t / 260) : 1
+    const r = (14 + heat * 26) * Math.sqrt(view.k) * pulse
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, rgba(rgb, 0.1 + heat * 0.35))
+    g.addColorStop(1, rgba(rgb, 0))
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, Math.PI * 2)
+    ctx.fill()
   }
 
   function drawSubContact(card, t) {
@@ -563,8 +613,12 @@ export function createMap(canvas, data) {
   // Great-circle tracks: on a flat map they arc north over the Arctic
   function drawLaunchTracks(card, t) {
     const progress = 1 - card.remaining / card.def.deadlineMinutes
-    const from = [REGIONS.barents.lon, REGIONS.barents.lat]
-    const targets = [
+    // An event can set its own tracks; by default, from the Barents Sea to the US
+    const from = card.def.tracks?.from ?? [
+      REGIONS.barents.lon,
+      REGIONS.barents.lat,
+    ]
+    const targets = card.def.tracks?.to ?? [
       [-104, 47],
       [-101, 42],
       [-97, 45],
@@ -677,9 +731,14 @@ export function createMap(canvas, data) {
     }
 
     const card = state?.card
+    const hot = new Set()
+    for (const [id, h] of Object.entries(state?.hotspots ?? {})) {
+      drawHotspot(id, h, t)
+      if (h.war || h.level >= 70) hot.add(data.hotspots[id].region)
+    }
     for (const [id, region] of Object.entries(REGIONS)) {
       const active = card && card.def.region === id ? card.def.band : null
-      drawRegion(region, active, t)
+      drawRegion(region, active ?? (hot.has(id) ? 'warm' : null), t)
     }
     for (const c of CAPITALS) drawCapital(c)
 
@@ -709,5 +768,16 @@ export function createMap(canvas, data) {
     drawBase()
   }
 
-  return { draw, resize, setAllies }
+  // The side you play: its leader country is marked "(you)" in tooltips
+  function setSide(id) {
+    side = id
+    allyKey = ''
+    // Forget the last game's trust shading
+    for (const info of Object.values(byAllyId)) {
+      delete info.trust
+      delete info.mood
+    }
+  }
+
+  return { draw, resize, setAllies, setSide }
 }

@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "central_asia_pipeline",
+  "region": "central_asia",
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "confidence": 85,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [64, 41],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "variants": {
+    "nato": {
+      "title": "A new route out of Central Asia",
+      "source": "State Department",
+      "briefing": "A Central Asian president, long in Moscow’s camp, is weighing a new pipeline that would send his gas west across the Caspian rather than through Russia. Moscow is pressing him not to.",
+      "options": [
+        {
+          "id": "back",
+          "label": "Back the pipeline with loans",
+          "advice": "Secretary of State: \"Give him a door that doesn’t open into Russia.\"",
+          "outcome": {
+            "text": "Western banks line up. Moscow warns of \"consequences\".",
+            "effects": {
+              "strongmen": {
+                "central_asia_president": -12
+              },
+              "tension": 2,
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Encourage quietly, spend nothing",
+          "advice": "Treasury Secretary: \"Let Europe pay for it.\"",
+          "outcome": {
+            "text": "He listens politely.",
+            "effects": {
+              "strongmen": {
+                "central_asia_president": -4
+              }
+            }
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Stay out",
+          "advice": "National Security Adviser: \"Do not make him choose in public.\"",
+          "outcome": {
+            "text": "Nothing changes."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, the US will encourage it quietly.",
+      "timeoutNote": "The US encourages it quietly."
+    },
+    "russia": {
+      "title": "Central Asia looks elsewhere",
+      "source": "Foreign Ministry",
+      "briefing": "A Central Asian president is about to sign a Chinese pipeline deal that bypasses Russia. He hints he would reconsider for a large Russian loan. Millions of his citizens work in Russia.",
+      "options": [
+        {
+          "id": "loan",
+          "label": "Lend him the money",
+          "advice": "Finance Minister: \"Cheaper than losing him.\"",
+          "outcome": {
+            "text": "He shelves the Chinese deal, for now.",
+            "effects": {
+              "strongmen": {
+                "central_asia_president": 18
+              },
+              "economy": -3
+            }
+          }
+        },
+        {
+          "id": "pressure",
+          "label": "Remind him about his migrant workers",
+          "advice": "Security Council Secretary: \"His remittances come from us.\"",
+          "outcome": {
+            "text": "He backs down in public and turns to Beijing in private.",
+            "effects": {
+              "strongmen": {
+                "central_asia_president": -15
+              },
+              "support": 2,
+              "allies": {
+                "kazakhstan": -4
+              }
+            }
+          }
+        },
+        {
+          "id": "accept",
+          "label": "Let it go",
+          "advice": "Foreign Minister: \"China is our partner. Let it have this one.\"",
+          "outcome": {
+            "text": "The deal is signed. Moscow’s influence shrinks.",
+            "effects": {
+              "strongmen": {
+                "central_asia_president": -8
+              },
+              "economy": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "accept",
+      "defaultNote": "If you do not decide, Moscow will let it go.",
+      "timeoutNote": "Moscow lets it go."
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "baltic": {
+    "label": "Baltic Sea",
+    "lon": 19.5,
+    "lat": 57.4,
+    "dx": -30,
+    "dy": 22
+  },
+  "gulf_of_finland": {
+    "label": "Gulf of Finland",
+    "lon": 25.5,
+    "lat": 59.8,
+    "dx": 9,
+    "dy": -8
+  },
+  "kaliningrad": {
+    "label": "Kaliningrad",
+    "lon": 21.5,
+    "lat": 54.7,
+    "dx": -80,
+    "dy": 14
+  },
+  "barents": {
+    "label": "Barents Sea",
+    "lon": 38,
+    "lat": 72,
+    "dx": 9,
+    "dy": 14
+  },
+  "svalbard": {
+    "label": "Svalbard",
+    "lon": 16,
+    "lat": 77.8,
+    "dx": 9,
+    "dy": -8
+  },
+  "bering": {
+    "label": "Bering Sea",
+    "lon": -166,
+    "lat": 59,
+    "dx": 9,
+    "dy": -8
+  },
+  "taiwan": {
+    "label": "Taiwan Strait",
+    "lon": 119.5,
+    "lat": 24.5,
+    "dx": 9,
+    "dy": 14
+  },
+  "south_china_sea": {
+    "label": "South China Sea",
+    "lon": 115.8,
+    "lat": 9.7,
+    "dx": 9,
+    "dy": 14
+  },
+  "us_east": {
+    "label": "Eastern United States",
+    "lon": -79,
+    "lat": 40.5,
+    "dx": 9,
+    "dy": 16
+  },
+  "kola": {
+    "label": "Kola Peninsula",
+    "lon": 33.1,
+    "lat": 69.1,
+    "dx": 9,
+    "dy": -8
+  },
+  "finland_border": {
+    "label": "Finnish border",
+    "lon": 29.5,
+    "lat": 63,
+    "dx": 9,
+    "dy": 14
+  },
+  "northern_sea_route": {
+    "label": "Northern Sea Route",
+    "lon": 100,
+    "lat": 76,
+    "dx": 9,
+    "dy": 14
+  },
+  "kazakhstan": {
+    "label": "Kazakhstan",
+    "lon": 67,
+    "lat": 48,
+    "dx": 9,
+    "dy": 14
+  },
+  "kashmir": {
+    "label": "Kashmir",
+    "lon": 75.5,
+    "lat": 34.0,
+    "dx": 9,
+    "dy": 14
+  },
+  "hormuz": {
+    "label": "Strait of Hormuz",
+    "lon": 56.4,
+    "lat": 26.5,
+    "dx": 9,
+    "dy": 14
+  },
+  "red_sea": {
+    "label": "Bab el-Mandeb",
+    "lon": 43.3,
+    "lat": 12.6,
+    "dx": -92,
+    "dy": 14
+  },
+  "korea": {
+    "label": "Korean Peninsula",
+    "lon": 127.3,
+    "lat": 38.3,
+    "dx": 9,
+    "dy": -8
+  },
+  "caribbean": {
+    "label": "Caribbean",
+    "lon": -75,
+    "lat": 17,
+    "dx": 9,
+    "dy": 14
+  },
+  "north_caucasus": {
+    "label": "North Caucasus",
+    "lon": 45.7,
+    "lat": 43.3,
+    "dx": 9,
+    "dy": 14
+  },
+  "central_asia": {
+    "label": "Central Asia",
+    "lon": 63.5,
+    "lat": 40.5,
+    "dx": 9,
+    "dy": 14
+  },
+  "balkans": {
+    "label": "Western Balkans",
+    "lon": 18.4,
+    "lat": 43.9,
+    "dx": -104,
+    "dy": 4
+  },
+  "sahel": {
+    "label": "Sahel",
+    "lon": 1,
+    "lat": 15,
+    "dx": 9,
+    "dy": 14
+  },
+  "libya": {
+    "label": "Eastern Libya",
+    "lon": 21,
+    "lat": 31,
+    "dx": 9,
+    "dy": 14
+  },
+  "central_africa": {
+    "label": "Central African Republic",
+    "lon": 20.9,
+    "lat": 6.6,
+    "dx": 9,
+    "dy": 14
+  },
+  "horn_of_africa": {
+    "label": "Horn of Africa",
+    "lon": 47,
+    "lat": 6,
+    "dx": 9,
+    "dy": 14
+  },
+  "central_america": {
+    "label": "Central America",
+    "lon": -88.9,
+    "lat": 13.9,
+    "dx": -112,
+    "dy": 14
+  },
+  "myanmar": {
+    "label": "Myanmar",
+    "lon": 96,
+    "lat": 20,
+    "dx": 9,
+    "dy": 14
+  },
+  "solomon_sea": {
+    "label": "Solomon Islands",
+    "lon": 160,
+    "lat": -9.5,
+    "dx": -110,
+    "dy": 14
+  },
+  "belarus": {
+    "label": "Belarus",
+    "lon": 28,
+    "lat": 53.7,
+    "dx": 9,
+    "dy": 14
+  }
+}

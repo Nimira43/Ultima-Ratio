@@ -17,13 +17,20 @@ import {
   gameDate,
   minutesPerRealSecond,
 } from './clock.js'
-import { DATA } from './engine/loader.js'
+import { DATA, useSide } from './engine/loader.js'
+import { hotspotWord, loyaltyWord, reviewWorld } from './engine/world.js'
 import { validate } from './engine/validate.js'
 import { resolveChance } from './engine/conditions.js'
 import { applyEffects, applyOutcome, outcomeFor } from './engine/effects.js'
-import { startScenario, afterCard, scheduledEnding } from './engine/director.js'
 import {
-  POSTURE,
+  startScenario,
+  afterCard,
+  scheduledEnding,
+  initDirector,
+  cardOpened,
+  directorTick,
+} from './engine/director.js'
+import {
   initSim,
   stepHour,
   reviewAllies,
@@ -31,20 +38,29 @@ import {
   standDown,
   raiseStatus,
   standDownStatus,
+  applyIndecision,
+  consensusNeeded,
+  rulesFor,
 } from './engine/sim.js'
+import { initCalendar, calendarTick, nextMilestone } from './engine/calendar.js'
 import { createMap } from './map.js'
 import { sound } from './audio.js'
 
-const SCENARIO_ID = 'baltic-crisis'
+// The side chosen on the title screen (remembered between games)
+let chosenSide = 'nato'
+const scenarioFor = (side) =>
+  Object.values(DATA.scenarios).find((s) => s.side === side)
 
 const $ = (sel) => document.querySelector(sel)
 
 const el = {
   date: $('#game-date'),
+  calendar: $('#calendar'),
   band: $('#band'),
   gaugeFill: $('#gauge-fill'),
   gaugeText: $('#gauge-text'),
   pause: $('#pause'),
+  skip: $('#skip'),
   speeds: $('#speeds'),
   feed: $('#feed-list'),
   status: $('#status-list'),
@@ -80,8 +96,8 @@ if (import.meta.env.DEV) {
 
 // ---------- state ----------
 
-function newState(ironClock) {
-  const scenario = DATA.scenarios[SCENARIO_ID]
+function newState(side, ironClock) {
+  const scenario = scenarioFor(side)
   const power = DATA.powers[scenario.side]
   const start = new Date()
   start.setHours(scenario.startHour ?? 6, 0, 0, 0)
@@ -108,8 +124,16 @@ function newState(ironClock) {
     endingChoices: null,
     simCarry: 0,
   }
+  useSide(scenario.side)
   initSim(s, DATA)
+  initCalendar(s, DATA, start)
+  initDirector(s)
   startScenario(s, scenario, DATA)
+  // Dev only: ?event=<id> brings that event in one game hour after you take office
+  const testEvent =
+    import.meta.env.DEV && new URLSearchParams(location.search).get('event')
+  if (testEvent && DATA.events[testEvent])
+    s.schedule.unshift({ id: testEvent, atMinutes: 60 })
   return s
 }
 
@@ -125,6 +149,10 @@ function refreshEstimate() {
 function update(realMs) {
   const dt = advanceClock(state.clock, realMs)
   if (dt === 0) return
+  if (!state.card) state.director.realSinceCard += realMs
+  // Skipping means "bring on the next crisis": no need to wait out the real-time breather
+  if (state.clock.skipping) state.director.realSinceCard = Infinity
+  state.director.realSinceBulletin += realMs
   const now = state.clock.minutes
 
   // Timed reports
@@ -138,14 +166,16 @@ function update(realMs) {
   // The simulation runs once per game hour
   if (runSim(dt)) return
 
-  // Scheduled crisis cards
+  // Scheduled crisis cards. A card opened this frame starts its countdown next
+  // frame, so a frame's worth of fast background time never eats into it
+  const cardBefore = state.card
   if (!state.card) {
     const due = state.schedule.findIndex((s) => now >= s.atMinutes)
     if (due !== -1) openCard(state.schedule.splice(due, 1)[0].id)
   }
 
   // Card countdown: doing nothing is a decision
-  if (state.card) {
+  if (state.card && state.card === cardBefore) {
     state.card.remaining -= dt
     if (state.card.remaining <= 0)
       resolveCard(state.card.def.defaultOption, true)
@@ -165,18 +195,20 @@ function runSim(minutes) {
   state.simCarry += minutes
   while (state.simCarry >= 60) {
     state.simCarry -= 60
-    const ending = stepHour(state, DATA, logSim)
+    const ending =
+      stepHour(state, DATA, logSim) ?? calendarTick(state, DATA, logSim)
     if (ending) {
       finish(DATA.endings[ending])
       return true
     }
+    directorTick(state, DATA)
   }
   return false
 }
 
 // Simulation messages go to the feed
 function logSim(entry) {
-  pushFeed({ kind: entry.kind, text: entry.text })
+  pushFeed({ kind: entry.kind, text: entry.text, src: entry.src })
 }
 
 function updateBand() {
@@ -198,6 +230,9 @@ function updateBand() {
 
 function openCard(id) {
   const def = DATA.events[id]
+  cardOpened(state, id)
+  state.director.realSinceCard = 0
+  state.clock.skipping = false
   state.card = {
     def,
     truth: Math.random() < resolveChance(def.truthChance, state),
@@ -234,7 +269,7 @@ function runInfoAction(card, action) {
 function infoAction(id) {
   const card = state.card
   if (!card || card.used.has(id) || state.phase !== 'playing') return
-  const action = card.def.infoActions.find((a) => a.id === id)
+  const action = (card.def.infoActions ?? []).find((a) => a.id === id)
   card.used.add(id)
   // Information costs time: the deadline shrinks and the world moves on
   card.remaining -= action.cost
@@ -261,12 +296,15 @@ function resolveCard(optionId, timedOut) {
   })
   state.card = null
   el.cardLayer.innerHTML = ''
+  // A decision can push a flashpoint over the edge, or calm a war
+  reviewWorld(state, DATA, logSim)
   if (timedOut)
     pushFeed({
       kind: 'system',
       text: `No decision in time. ${card.def.timeoutNote}`,
     })
   pushFeed({ kind: 'outcome', text: outcome.text })
+  if (timedOut) applyIndecision(state, DATA, logSim)
   showToast(outcome.text)
   refreshEstimate()
 
@@ -280,6 +318,13 @@ function resolveCard(optionId, timedOut) {
 }
 
 // ---------- pause and speed ----------
+
+function onSkip() {
+  if (!state || state.phase !== 'playing' || state.card) return
+  state.clock.skipping = !state.clock.skipping
+  if (state.clock.skipping && state.clock.paused)
+    togglePause(state.clock, performance.now())
+}
 
 function onPause() {
   if (!state || state.phase !== 'playing') return
@@ -371,7 +416,7 @@ function renderCard() {
       <div class="card-timer"><div class="card-timer-fill" id="timer-fill"></div></div>
       <header class="card-head">
         <div>
-          <span class="card-kicker">${BANDS[def.band].label} · ${def.regionLabel}</span>
+          <span class="card-kicker">${BANDS[def.band].label} · ${def.regionLabel ?? DATA.regions[def.region].label}</span>
           <h2>${def.title}</h2>
         </div>
         <div class="card-countdown">
@@ -382,17 +427,21 @@ function renderCard() {
       <p class="card-brief">${def.briefing}</p>
       <p class="card-source">Source: ${def.source} · <span id="card-confidence"></span></p>
       <ul class="card-intel" id="card-intel"></ul>
-      <section class="card-section">
+      ${
+        def.infoActions?.length
+          ? `<section class="card-section">
         <h3>Find out more <span>costs time</span></h3>
         <div class="info-actions">
-          ${def.infoActions
+          ${(def.infoActions ?? [])
             .map(
               (a) =>
                 `<button class="info" data-info="${a.id}">${a.label}<span class="cost">−${fmtCost(a.cost)}</span></button>`,
             )
             .join('')}
         </div>
-      </section>
+      </section>`
+          : ''
+      }
       <section class="card-section">
         <h3>Decide</h3>
         <div class="options">
@@ -440,6 +489,10 @@ function renderTopbar() {
   const { clock } = state
   const tight = clock.band === 'crisis' || clock.band === 'critical'
   el.date.textContent = fmtDate(gameDate(clock), tight)
+  const milestone = nextMilestone(state)
+  el.calendar.textContent = milestone
+    ? `${milestone.label} in ${Math.max(0, Math.ceil(milestone.minutes / 1440))} d`
+    : ''
   el.band.textContent = BANDS[clock.band].label
   el.band.className = `band band-${clock.band}`
   el.gaugeFill.style.width = `${state.estimate}%`
@@ -454,6 +507,9 @@ function renderTopbar() {
     el.pause.disabled = state.phase !== 'playing'
   }
   el.pause.classList.toggle('active', clock.paused)
+  el.skip.disabled = state.phase !== 'playing' || !!state.card
+  el.skip.classList.toggle('active', clock.skipping)
+  el.skip.textContent = clock.skipping ? '» Skipping…' : '» Skip ahead'
   for (const btn of el.speeds.children) {
     btn.classList.toggle('active', Number(btn.dataset.speed) === clock.speed)
   }
@@ -474,6 +530,7 @@ function ladder(rung, small = false) {
 // The panel is built once per game; each frame only updates what changed, so
 // the posture buttons are never replaced under the player's pointer
 function buildStatus() {
+  const rules = rulesFor(state, DATA)
   el.status.innerHTML = `
     <section class="st">
       <h3>Your posture</h3>
@@ -481,26 +538,34 @@ function buildStatus() {
       <div class="st-value"><span data-st="rung"></span> <small data-st="rungNum"></small></div>
       <div class="posture-actions">
         <button data-posture="raise" title="Tension rises. Firm allies approve; cautious and independent allies object, more so the higher you go. Rung 5 and above needs allied consent.">▲ Raise</button>
-        <button data-posture="down" title="Takes ${POSTURE.standDownHours} hours. Tension falls. Looks weak at home if rivals stay higher; firm allies object.">▼ Stand down</button>
+        <button data-posture="down" title="Takes ${rules.posture.standDownHours} hours. Tension falls. Looks weak at home if rivals stay higher; firm allies object.">▼ Stand down</button>
       </div>
       <p class="st-note" data-st="note"></p>
     </section>
     <section class="st">
-      <h3>Rivals (assessed)</h3>
+      <h3>Other powers (assessed)</h3>
       <div data-st="rivals"></div>
     </section>
     <section class="st">
+      <h3>Flashpoints</h3>
+      <div data-st="hotspots"></div>
+    </section>
+    <section class="st">
       <h3>Home front</h3>
-      <div class="metric"><span>Public support</span><b data-st="support"></b></div>
+      <div class="metric"><span>${rules.homeLabel}</span><b data-st="support"></b></div>
       <div class="meter" data-st="supportMeter"><span></span></div>
       <div class="metric"><span>Economy</span><b data-st="economy"></b></div>
       <div class="meter" data-st="economyMeter"><span></span></div>
     </section>
     <section class="st">
-      <h3>Alliance</h3>
+      <h3>${rules.allianceLabel}</h3>
       <div class="metric"><span>Cohesion</span><b data-st="cohesion"></b></div>
       <div class="meter" data-st="cohesionMeter"><span></span></div>
       <div data-st="strained"></div>
+    </section>
+    <section class="st" data-st="bargainsBox">
+      <h3>Bargains</h3>
+      <div data-st="bargains"></div>
     </section>
     <section class="st record">
       <div class="metric"><span>Decisions</span><b data-st="decisions"></b></div>
@@ -539,7 +604,7 @@ function renderStatus() {
   const { clock } = state
   const raise = raiseStatus(state)
   const down = standDownStatus(state)
-  const nextNeed = POSTURE.consensus[state.rung + 1]
+  const nextNeed = consensusNeeded(state, DATA, state.rung + 1)
   const strained = Object.values(state.allies)
     .filter((a) => a.tie === 'member' && a.mood !== 'steady')
     .sort((a, b) => a.trust - b.trust)
@@ -591,6 +656,27 @@ function renderStatus() {
           .join('')}</ul>`
       : '<p class="st-note">All allies steady</p>',
   )
+  setPart(
+    'hotspots',
+    Object.entries(state.hotspots)
+      .map(([id, h]) => {
+        const word = hotspotWord(h)
+        return `<div class="hotspot ${word.toLowerCase().replace(' ', '-')}"><span>${DATA.hotspots[id].name}</span><small>${word}</small></div>`
+      })
+      .join(''),
+  )
+  // Only your own bargains are known to you, and only as a feeling
+  const bargains = DATA.strongmen.filter((sm) => sm.patron === state.side)
+  setPart('bargainsBox', !bargains.length, 'hidden')
+  setPart(
+    'bargains',
+    bargains
+      .map((sm) => {
+        const word = loyaltyWord(state.strongmen[sm.id])
+        return `<div class="bargain ${word.toLowerCase()}" title="${sm.deal}"><span>${sm.label}</span><small>${word}</small></div>`
+      })
+      .join(''),
+  )
   setPart('decisions', `${state.decisions.length}`, 'textContent')
   setPart(
     'pauses',
@@ -600,7 +686,8 @@ function renderStatus() {
 }
 
 function frame(now) {
-  const realMs = Math.min(now - last, 100)
+  // Clamped: the first frame after starting a game can report a time before it began
+  const realMs = clamp(now - last, 0, 100)
   last = now
   if (state?.phase === 'playing') update(realMs)
   if (state && state.phase !== 'ended') {
@@ -622,32 +709,51 @@ function dataErrorsHtml() {
 }
 
 function showIntro() {
-  const power = DATA.powers[DATA.scenarios[SCENARIO_ID].side]
   state = null
   el.feed.innerHTML = ''
   el.cardLayer.innerHTML = ''
   el.pauseOverlay.hidden = true
+  el.calendar.textContent = ''
   el.screen.hidden = false
+  const sides = Object.entries(DATA.powers)
+    .map(
+      ([id, p]) => `
+      <button class="side${id === chosenSide ? ' chosen' : ''}" data-side="${id}" ${p.playable && scenarioFor(id) ? '' : 'disabled'}>
+        <strong>${p.name}</strong>
+        <span>${p.playable && scenarioFor(id) ? p.leaderTitle : 'Coming later'}</span>
+      </button>`,
+    )
+    .join('')
   el.screen.innerHTML = `
     <div class="screen-inner">
       ${dataErrorsHtml()}
       <h1>Ultima Ratio</h1>
       <p class="subtitle">A simulation of the Third World War · Prototype</p>
-      <p>You are the ${power.leaderTitle}, leading the ${power.name} alliance. It is the present day.</p>
+      <div class="sides">${sides}</div>
+      <p id="side-intro">${DATA.powers[chosenSide].intro}</p>
       <p>The clock is running. When danger rises, time slows down. Every crisis has a deadline, and if you do not decide, your government will decide for you.</p>
-      <p class="muted">Press Space to pause. Real presidents cannot.</p>
+      <p class="muted">Press Space to pause. Real leaders cannot.</p>
       <label class="iron"><input type="checkbox" id="iron" /> Iron Clock: play without a pause button</label>
       <button id="begin" class="primary">Take office</button>
-      <p class="disclaimer">This is a work of fiction. Its people are invented and its scenarios are not predictions.</p>
+      <p class="disclaimer">This is a work of fiction set in an alternate present: real countries and alliances, but invented people and events. It is not today’s news, and its scenarios are not predictions.</p>
     </div>`
+  el.screen.querySelector('.sides').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-side]:not([disabled])')
+    if (!btn) return
+    chosenSide = btn.dataset.side
+    for (const b of el.screen.querySelectorAll('[data-side]'))
+      b.classList.toggle('chosen', b === btn)
+    $('#side-intro').textContent = DATA.powers[chosenSide].intro
+  })
   $('#begin').addEventListener('click', () => {
     sound.unlock()
-    start($('#iron').checked)
+    start(chosenSide, $('#iron').checked)
   })
 }
 
-function start(ironClock) {
-  state = newState(ironClock)
+function start(side, ironClock) {
+  state = newState(side, ironClock)
+  map.setSide(side)
   statusCache.clear()
   buildStatus()
   el.screen.hidden = true
@@ -658,6 +764,12 @@ function start(ironClock) {
     text: 'You take the oath of office. Your first intelligence briefing is waiting.',
   })
   last = performance.now()
+}
+
+function electionLine() {
+  const c = state.calendar
+  if (!c?.result) return ''
+  return `<p class="pauses">${c.result === 'won' ? 'You won re-election.' : 'You lost the election.'}</p>`
 }
 
 function finish(ending) {
@@ -672,10 +784,10 @@ function finish(ending) {
   let pauses
   if (clock.ironClock) pauses = 'Iron Clock: you played without a pause button.'
   else if (clock.pauseCount === 0)
-    pauses = 'You never paused. Neither do real presidents.'
+    pauses = 'You never paused. Neither do real leaders.'
   else {
     const times = clock.pauseCount === 1 ? 'once' : `${clock.pauseCount} times`
-    pauses = `Real presidents get no pause button. You used it ${times}, for ${fmtDuration(clock.pausedMs)} in total.`
+    pauses = `Real leaders get no pause button. You used it ${times}, for ${fmtDuration(clock.pausedMs)} in total.`
   }
 
   el.screen.innerHTML = `
@@ -687,9 +799,9 @@ function finish(ending) {
         <dt>Time in office</dt><dd>${fmtGameSpan(clock.minutes)}</dd>
         <dt>Peak tension</dt><dd>${Math.round(state.peakTension)} / 100</dd>
         <dt>Your posture at the end</dt><dd>${DATA.rungs[state.rung - 1]}</dd>
-        <dt>Public support</dt><dd>${Math.round(state.support)}%</dd>
+        <dt>${rulesFor(state, DATA).homeLabel}</dt><dd>${Math.round(state.support)}%</dd>
         <dt>Economy</dt><dd>${Math.round(state.economy)}</dd>
-        <dt>Alliance cohesion</dt><dd>${Math.round(state.cohesion)}%</dd>
+        <dt>${rulesFor(state, DATA).allianceLabel} cohesion</dt><dd>${Math.round(state.cohesion)}%</dd>
       </dl>
       <h3>Key decisions</h3>
       <ol class="decisions">
@@ -700,6 +812,7 @@ function finish(ending) {
           )
           .join('')}
       </ol>
+      ${electionLine()}
       <p class="pauses">${pauses}</p>
       <button id="again" class="primary">Play again</button>
     </div>`
@@ -710,6 +823,7 @@ function finish(ending) {
 // ---------- input ----------
 
 el.pause.addEventListener('click', onPause)
+el.skip.addEventListener('click', onSkip)
 el.speeds.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-speed]')
   if (btn) setSpeed(Number(btn.dataset.speed))

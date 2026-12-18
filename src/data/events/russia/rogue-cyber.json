@@ -1,0 +1,97 @@
+{
+  "id": "rogue_cyber_unit",
+  "title": "Accused of a blackout in America",
+  "region": "us_east",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 60,
+  "briefing": "Washington says your military intelligence attacked its power grid and threatens to retaliate. Your own services deny it to you, but one of their units has acted on its own before.",
+  "source": "Washington, via the hotline",
+  "confidence": 50,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-40, 50],
+    "zoom": 1.2
+  },
+  "conditions": {
+    "tension": [25, null]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "infoActions": [
+    {
+      "id": "internal",
+      "label": "Order a quiet internal check",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "The unit’s servers show the attack was theirs.",
+      "negative": "There is no trace of the attack in the unit’s systems."
+    }
+  ],
+  "options": [
+    {
+      "id": "deny",
+      "label": "Deny everything",
+      "advice": "Security Council Secretary: \"Admit nothing. Ever.\"",
+      "ifTrue": {
+        "text": "Washington publishes evidence, and retaliates against a Russian city’s power grid.",
+        "effects": {
+          "tension": 10,
+          "rivals": {
+            "nato": 4
+          },
+          "economy": -2,
+          "support": 1
+        }
+      },
+      "ifFalse": {
+        "text": "Washington cannot prove its claim and backs down from retaliation.",
+        "effects": {
+          "tension": 2,
+          "support": 3
+        }
+      }
+    },
+    {
+      "id": "purge",
+      "label": "Investigate and offer cooperation",
+      "advice": "Foreign Minister: \"If someone acted without orders, that is our problem too.\"",
+      "ifTrue": {
+        "text": "You find the unit, purge its commanders, and tell Washington. It works, but the security services resent you.",
+        "effects": {
+          "tension": -6,
+          "support": -6
+        }
+      },
+      "ifFalse": {
+        "text": "You find nothing, and say so. Washington is not entirely convinced, but holds off.",
+        "effects": {
+          "tension": -3,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "warn",
+      "label": "Warn that any retaliation will be answered",
+      "advice": "Defence Minister: \"They threaten us? We threaten back.\"",
+      "outcome": {
+        "text": "Both sides now have cyber units poised against each other’s infrastructure.",
+        "effects": {
+          "tension": 10,
+          "rung": 3,
+          "rivals": {
+            "nato": 4
+          },
+          "support": 4
+        }
+      }
+    }
+  ],
+  "defaultOption": "deny",
+  "defaultNote": "If you do not decide, the Kremlin will deny everything.",
+  "timeoutNote": "The Kremlin denies everything."
+}

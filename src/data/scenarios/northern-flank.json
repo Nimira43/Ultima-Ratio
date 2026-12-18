@@ -1,0 +1,14 @@
+{
+  "id": "northern-flank",
+  "title": "Northern flank",
+  "side": "russia",
+  "startHour": 6,
+  "startTension": 20,
+  "feeds": ["opening-northern-flank"],
+  "schedule": [
+    {
+      "event": "nato_exercise_alarm",
+      "atHours": 66
+    }
+  ]
+}

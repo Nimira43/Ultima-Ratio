@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "korea_test",
+  "region": "korea",
+  "hotspot": "korea",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "confidence": 70,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [132, 39],
+    "zoom": 3.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "variants": {
+    "nato": {
+      "title": "Missile over Japan",
+      "source": "INDOPACOM",
+      "briefing": "North Korea has fired a ballistic missile over Japan, sending millions to shelters. Satellite images also suggest preparations at its nuclear test site. Tokyo and Seoul want a strong, visible response.",
+      "options": [
+        {
+          "id": "bombers",
+          "label": "Fly bombers over the peninsula with Japan and South Korea",
+          "advice": "Secretary of Defense: \"Reassure the allies. Make the point in the sky.\"",
+          "outcome": {
+            "text": "Allied jets escort American bombers near the DMZ. Pyongyang promises \"merciless\" retaliation.",
+            "effects": {
+              "hotspots": {
+                "korea": 10
+              },
+              "tension": 4,
+              "allies": {
+                "japan": 5,
+                "south_korea": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "un",
+          "label": "Push China to restrain Pyongyang at the UN",
+          "advice": "UN Ambassador: \"Beijing holds the keys to North Korea’s economy.\"",
+          "outcome": {
+            "text": "Beijing agrees to \"consultations\". Seoul and Tokyo wanted more.",
+            "effects": {
+              "hotspots": {
+                "korea": -6
+              },
+              "allies": {
+                "japan": -3,
+                "south_korea": -3
+              }
+            }
+          }
+        },
+        {
+          "id": "talks",
+          "label": "Offer talks without preconditions",
+          "advice": "Secretary of State: \"Every test is a message. Answer it with a meeting.\"",
+          "outcome": {
+            "text": "Pyongyang says it will think about it. Tokyo is dismayed.",
+            "effects": {
+              "hotspots": {
+                "korea": -10
+              },
+              "support": -3,
+              "allies": {
+                "japan": -5
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "un",
+      "defaultNote": "If you do not decide, the US will take the matter to the UN.",
+      "timeoutNote": "The US takes the matter to the UN."
+    },
+    "russia": {
+      "title": "Pyongyang wants its reward",
+      "source": "GRU",
+      "briefing": "North Korea has fired a missile over Japan. It has also sent Russia millions of artillery shells, and now wants Russian satellite and submarine technology in return. Beijing, its traditional patron, would not welcome that.",
+      "options": [
+        {
+          "id": "deliver",
+          "label": "Deliver the technology",
+          "advice": "Defence Minister: \"They paid in shells. We pay in kind.\"",
+          "outcome": {
+            "text": "Russian engineers arrive in Pyongyang. Seoul and Tokyo are alarmed, Beijing displeased.",
+            "effects": {
+              "hotspots": {
+                "korea": 12
+              },
+              "tension": 4,
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "delay",
+          "label": "Delay politely",
+          "advice": "Foreign Minister: \"Promise much. Deliver slowly.\"",
+          "outcome": {
+            "text": "Pyongyang notices, and fires another missile to remind Moscow it exists.",
+            "effects": {
+              "hotspots": {
+                "korea": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "restrain",
+          "label": "Urge restraint jointly with Beijing",
+          "advice": "Security Council Secretary: \"A war in Korea would bring American forces right up to our Pacific border.\"",
+          "outcome": {
+            "text": "A joint Russian–Chinese statement calls for \"calm on all sides\".",
+            "effects": {
+              "hotspots": {
+                "korea": -8
+              },
+              "tension": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "delay",
+      "defaultNote": "If you do not decide, Moscow will delay politely.",
+      "timeoutNote": "Moscow delays politely."
+    }
+  }
+}

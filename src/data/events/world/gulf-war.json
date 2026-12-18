@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "gulf_war",
+  "region": "hormuz",
+  "hotspot": "gulf",
+  "band": "critical",
+  "deadlineMinutes": 40,
+  "confidence": 90,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [54, 26],
+    "zoom": 3.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "variants": {
+    "nato": {
+      "title": "War in the Gulf",
+      "source": "Central Command",
+      "briefing": "Iran and its neighbours are at war. The Strait of Hormuz is closed and oil has doubled. Gulf rulers invoke their security agreements with Washington. American bases in the region are under missile attack.",
+      "options": [
+        {
+          "id": "reopen",
+          "label": "Fight to reopen the strait",
+          "advice": "Chairman of the Joint Chiefs: \"The world economy runs through those 21 miles.\"",
+          "outcome": {
+            "text": "American warships and minesweepers fight their way in. The strait reopens, at a cost.",
+            "effects": {
+              "hotspots": {
+                "gulf": -10
+              },
+              "tension": 8,
+              "economy": 4,
+              "strongmen": {
+                "gulf_monarch": 10
+              },
+              "rung": 4
+            }
+          }
+        },
+        {
+          "id": "defend",
+          "label": "Defend the bases and partners, but do not attack Iran",
+          "advice": "Secretary of Defense: \"Protect what is ours. Do not own this war.\"",
+          "outcome": {
+            "text": "Missile defences hold the line. Oil stays painfully high.",
+            "effects": {
+              "hotspots": {
+                "gulf": -4
+              },
+              "tension": 3,
+              "economy": -3
+            }
+          }
+        },
+        {
+          "id": "ceasefire",
+          "label": "Release oil reserves and push for a ceasefire",
+          "advice": "Treasury Secretary: \"Calm the markets first. Then talk.\"",
+          "outcome": {
+            "text": "Reserves soften the blow. Gulf rulers say Washington’s promises are worth less than they thought.",
+            "effects": {
+              "hotspots": {
+                "gulf": -12
+              },
+              "economy": 2,
+              "support": -3,
+              "strongmen": {
+                "gulf_monarch": -15
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "defend",
+      "defaultNote": "If you do not decide, US forces will defend their bases and partners only.",
+      "timeoutNote": "US forces defend their bases and partners, and nothing more."
+    },
+    "russia": {
+      "title": "War in the Gulf",
+      "source": "GRU",
+      "briefing": "War has broken out in the Gulf and Hormuz is closed. Oil has doubled: Russia’s budget has never looked better. But Beijing faces an oil shock, Tehran begs for weapons, and American carriers are converging.",
+      "options": [
+        {
+          "id": "profit",
+          "label": "Sell oil, stay out, and call for peace",
+          "advice": "Finance Minister: \"The war pays our bills. We need do nothing at all.\"",
+          "outcome": {
+            "text": "Money pours in. Beijing notes that Moscow did nothing to help.",
+            "effects": {
+              "economy": 6,
+              "tension": 2
+            }
+          }
+        },
+        {
+          "id": "arm",
+          "label": "Send Iran weapons",
+          "advice": "Defence Minister: \"Every American missile fired at Iran is one not aimed at us.\"",
+          "outcome": {
+            "text": "Russian weapons reach Iran by the Caspian. Washington accuses Moscow of joining the war.",
+            "effects": {
+              "hotspots": {
+                "gulf": 10
+              },
+              "tension": 7,
+              "economy": 3
+            }
+          }
+        },
+        {
+          "id": "broker",
+          "label": "Broker a ceasefire with Beijing",
+          "advice": "Foreign Minister: \"Be the power that ended the Gulf war.\"",
+          "outcome": {
+            "text": "Moscow and Beijing put a ceasefire plan on the table. Both sides listen.",
+            "effects": {
+              "hotspots": {
+                "gulf": -15
+              },
+              "tension": -3,
+              "economy": 2,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "profit",
+      "defaultNote": "If you do not decide, Russia will stay out of the war.",
+      "timeoutNote": "Russia stays out of the war, and sells oil."
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "shadow_fleet_detained",
+  "title": "Tanker detained in the Gulf of Finland",
+  "region": "gulf_of_finland",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 60,
+  "briefing": "Estonia’s navy has detained one of your oil tankers in the Gulf of Finland, saying it is uninsured and unsafe. Western officials call it part of your \"shadow fleet\" for evading sanctions. The crew asks for help.",
+  "source": "Navy and Foreign Ministry",
+  "confidence": 85,
+  "truthChance": 0.4,
+  "mapView": {
+    "center": [25, 59.6],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [15, 85]
+  },
+  "weight": 3,
+  "repeatable": true,
+  "repeatAfterDays": 12,
+  "infoActions": [
+    {
+      "id": "intent",
+      "label": "Ask intelligence whether more seizures are planned",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "NATO navies have orders to inspect every tanker that fails insurance checks.",
+      "negative": "This was Estonia’s own decision. The others are uneasy about it."
+    }
+  ],
+  "options": [
+    {
+      "id": "escort",
+      "label": "Send warships to escort tankers through the Gulf",
+      "advice": "Navy Commander-in-Chief: \"Not one more tanker.\"",
+      "ifTrue": {
+        "text": "Allied and Russian warships now sail side by side in a narrow sea. The tankers keep moving, for now.",
+        "effects": {
+          "tension": 10,
+          "rung": 4,
+          "rivals": {
+            "nato": 4
+          },
+          "support": 4
+        }
+      },
+      "ifFalse": {
+        "text": "Your escorts deter any further boardings. Estonia releases the tanker after a week.",
+        "effects": {
+          "tension": 6,
+          "rung": 4,
+          "rivals": {
+            "nato": 3
+          },
+          "support": 4,
+          "economy": 1
+        }
+      }
+    },
+    {
+      "id": "airspace",
+      "label": "Fly a fighter through Estonian airspace as a warning",
+      "advice": "Defence Minister: \"Remind them how small their country is.\"",
+      "outcome": {
+        "text": "The jet is in Estonian airspace for under a minute. NATO calls an emergency meeting.",
+        "effects": {
+          "tension": 8,
+          "rivals": {
+            "nato": 3
+          },
+          "support": 2,
+          "allies": {
+            "kazakhstan": -2
+          }
+        }
+      }
+    },
+    {
+      "id": "legal",
+      "label": "Protest and fight it in the courts",
+      "advice": "Foreign Minister: \"Let them break their own laws in public.\"",
+      "ifTrue": {
+        "text": "More tankers are stopped. Oil exports through the Baltic slow to a trickle.",
+        "effects": {
+          "economy": -4,
+          "support": -3
+        }
+      },
+      "ifFalse": {
+        "text": "The tanker is released after weeks of legal argument.",
+        "effects": {
+          "economy": -1,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "legal",
+  "defaultNote": "If you do not decide, the Foreign Ministry will protest and go to court.",
+  "timeoutNote": "The Foreign Ministry protests and goes to court."
+}

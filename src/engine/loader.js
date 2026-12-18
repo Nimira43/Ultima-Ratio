@@ -6,6 +6,12 @@ import powers from '../data/powers.json'
 import allies from '../data/allies.json'
 import rungs from '../data/rungs.json'
 import reactions from '../data/reactions.json'
+import regions from '../data/regions.json'
+import bulletinList from '../data/bulletins.json'
+import hotspots from '../data/hotspots.json'
+import strongmen from '../data/strongmen.json'
+import wildcards from '../data/wildcards.json'
+import { eventsForSide } from './variants.js'
 
 const eventFiles = import.meta.glob('../data/events/**/*.json', {
   eager: true,
@@ -42,6 +48,8 @@ const feeds = index(feedFiles)
 const scenarios = index(scenarioFiles)
 
 export const DATA = {
+  // Every event as written; "events" is the set the current side plays (useSide)
+  allEvents: events.byId,
   events: events.byId,
   feeds: feeds.byId,
   scenarios: scenarios.byId,
@@ -50,6 +58,12 @@ export const DATA = {
   allies,
   rungs,
   reactions,
+  regions,
+  hotspots,
+  strongmen,
+  wildcards,
+  bulletins: Object.fromEntries(bulletinList.map((b) => [b.id, b])),
+  bulletinList,
   files: {
     events: events.fileOf,
     feeds: feeds.fileOf,
@@ -60,4 +74,9 @@ export const DATA = {
     ...feeds.duplicates,
     ...scenarios.duplicates,
   ],
+}
+
+// Shared events become the version the chosen side sees
+export function useSide(side) {
+  DATA.events = eventsForSide(DATA.allEvents, side)
 }

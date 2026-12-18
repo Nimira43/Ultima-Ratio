@@ -1,0 +1,94 @@
+{
+  "id": "us_sub_off_kola",
+  "title": "Foreign submarine off the Kola Peninsula",
+  "region": "kola",
+  "audience": ["russia"],
+  "band": "crisis",
+  "deadlineMinutes": 60,
+  "briefing": "Your navy has detected a foreign submarine near the Kola Peninsula, close to the bases of your missile submarines. It is almost certainly American.",
+  "source": "Northern Fleet sonar",
+  "confidence": 70,
+  "truthChance": 0.15,
+  "mapView": {
+    "center": [35, 69],
+    "zoom": 4.5
+  },
+  "conditions": {
+    "tension": [15, 90]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 14,
+  "infoActions": [
+    {
+      "id": "pattern",
+      "label": "Analyse what it has been doing",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 75,
+      "positive": "It has been mapping the routes your missile submarines use to reach the ice.",
+      "negative": "It is gathering routine intelligence, as both navies do."
+    }
+  ],
+  "options": [
+    {
+      "id": "hunt",
+      "label": "Hunt it and drop warning charges",
+      "advice": "Navy Commander-in-Chief: \"Chase it out of our waters.\"",
+      "ifTrue": {
+        "text": "The submarine runs for open sea. Washington says nothing, which tells you everything.",
+        "effects": {
+          "tension": 8,
+          "rivals": {
+            "nato": 3
+          },
+          "support": 3
+        }
+      },
+      "ifFalse": {
+        "text": "The submarine leaves at speed. Washington protests about \"reckless\" charges.",
+        "effects": {
+          "tension": 7,
+          "rivals": {
+            "nato": 3
+          },
+          "support": 3
+        }
+      }
+    },
+    {
+      "id": "shadow",
+      "label": "Shadow it quietly",
+      "advice": "Chief of the General Staff: \"Learn more about them than they learn about us.\"",
+      "ifTrue": {
+        "text": "Your submarines trail it for days. What it was mapping worries your admirals.",
+        "effects": {
+          "tension": 3,
+          "support": -1
+        }
+      },
+      "ifFalse": {
+        "text": "After a week it leaves. Your crews gained valuable practice.",
+        "effects": {
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "publish",
+      "label": "Publish the sonar recordings and protest",
+      "advice": "Foreign Minister: \"Show the world who is provoking whom.\"",
+      "outcome": {
+        "text": "State media run the recordings for days. Western media call it routine.",
+        "effects": {
+          "tension": 2,
+          "support": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "shadow",
+  "defaultNote": "If you do not decide, the Navy will shadow it quietly.",
+  "timeoutNote": "The Navy shadows it quietly."
+}

@@ -1,0 +1,90 @@
+{
+  "id": "alaska_bomber_intercept",
+  "title": "Bombers off Alaska",
+  "region": "bering",
+  "audience": ["nato"],
+  "band": "crisis",
+  "deadlineMinutes": 20,
+  "briefing": "Four Russian strategic bombers with two fighters are heading for the air defence zone off Alaska. Such flights happen a few times a year, but these are lower and closer than usual, and one aircraft has its transponder off.",
+  "source": "NORAD radar",
+  "confidence": 85,
+  "truthChance": 0.3,
+  "mapView": {
+    "center": [-165, 62],
+    "zoom": 3.5
+  },
+  "conditions": {
+    "tension": [20, 90]
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 12,
+  "infoActions": [
+    {
+      "id": "track",
+      "label": "Ask NORAD for the full track picture",
+      "cost": 4,
+      "type": "sensor",
+      "accuracy": 0.85,
+      "confidence": 85,
+      "positive": "The formation is heading straight for the edge of US airspace.",
+      "negative": "The formation is turning to fly along the coast, as on past flights."
+    }
+  ],
+  "options": [
+    {
+      "id": "intercept",
+      "label": "Routine intercept and escort",
+      "advice": "Chairman of the Joint Chiefs: \"We do this every year. Keep it routine.\"",
+      "ifTrue": {
+        "text": "Fighters escort the bombers along the edge of US airspace. A Russian fighter makes an unsafe pass, and the video is everywhere by morning.",
+        "effects": {
+          "tension": 4
+        }
+      },
+      "ifFalse": {
+        "text": "A routine intercept. The bombers turn for home.",
+        "effects": {
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "alert",
+      "label": "Raise NORAD readiness and move more fighters north",
+      "advice": "Defence Secretary: \"Show them we are watching, and ready.\"",
+      "outcome": {
+        "text": "More fighters move to Alaska and NORAD raises its alert level. The public approves; Moscow complains of \"hysteria\".",
+        "effects": {
+          "tension": 6,
+          "rung": 3,
+          "support": 2,
+          "rivals": {
+            "russia": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "label": "Shadow them quietly and say nothing",
+      "advice": "National Security Adviser: \"Don’t give them the headlines they want.\"",
+      "ifTrue": {
+        "text": "Russian media publish photos of bombers near Alaska. Critics ask why you said nothing.",
+        "effects": {
+          "tension": 2,
+          "support": -4
+        }
+      },
+      "ifFalse": {
+        "text": "Nobody notices. That was the point.",
+        "effects": {
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "intercept",
+  "defaultNote": "If you do not decide, NORAD will carry out a routine intercept.",
+  "timeoutNote": "NORAD carries out a routine intercept."
+}

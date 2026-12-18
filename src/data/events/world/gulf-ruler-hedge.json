@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "gulf_ruler_hedge",
+  "region": "hormuz",
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [50, 25],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "variants": {
+    "nato": {
+      "title": "A Gulf ruler wants a treaty",
+      "source": "State Department",
+      "briefing": "A Gulf monarch wants a formal defence treaty with the United States, ratified by the Senate. Without one, he says, he will sell oil to China in yuan and let a Chinese navy base be built on his coast.",
+      "options": [
+        {
+          "id": "treaty",
+          "label": "Offer the treaty",
+          "advice": "Secretary of State: \"Lock him in. A treaty outlasts every administration.\"",
+          "outcome": {
+            "text": "The Senate fight is ugly. The monarch is delighted.",
+            "effects": {
+              "strongmen": {
+                "gulf_monarch": 25
+              },
+              "support": -3,
+              "tension": 1
+            }
+          }
+        },
+        {
+          "id": "arms",
+          "label": "Offer advanced weapons instead",
+          "advice": "Secretary of Defense: \"Give him the jets. Keep the treaty in your pocket.\"",
+          "outcome": {
+            "text": "He takes the jets and keeps talking to Beijing.",
+            "effects": {
+              "strongmen": {
+                "gulf_monarch": 10
+              },
+              "economy": 1
+            }
+          }
+        },
+        {
+          "id": "bluff",
+          "label": "Call his bluff",
+          "advice": "National Security Adviser: \"He needs our protection more than we need his oil.\"",
+          "outcome": {
+            "text": "He signs a memorandum with Beijing the next week.",
+            "effects": {
+              "strongmen": {
+                "gulf_monarch": -20
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "arms",
+      "defaultNote": "If you do not decide, the Pentagon will offer weapons instead.",
+      "timeoutNote": "The Pentagon offers weapons instead."
+    },
+    "russia": {
+      "title": "A Gulf ruler hedges",
+      "source": "Foreign Ministry",
+      "briefing": "A Gulf monarch, long tied to Washington, is bargaining for a defence treaty. Moscow could quietly offer him an alternative: closer coordination on oil output, and arms without American conditions.",
+      "options": [
+        {
+          "id": "opec",
+          "label": "Offer to cut oil output together",
+          "advice": "Finance Minister: \"Higher prices for both of us. Washington will hate it.\"",
+          "outcome": {
+            "text": "The cut is announced. Prices rise, and the White House is furious.",
+            "effects": {
+              "economy": 4,
+              "strongmen": {
+                "gulf_monarch": -10
+              },
+              "tension": 1
+            }
+          }
+        },
+        {
+          "id": "arms",
+          "label": "Offer arms with no conditions",
+          "advice": "Defence Minister: \"Show him there is another seller.\"",
+          "outcome": {
+            "text": "He accepts a demonstration flight, and uses it to bargain with Washington.",
+            "effects": {
+              "strongmen": {
+                "gulf_monarch": -6
+              }
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Let him bargain alone",
+          "advice": "Foreign Minister: \"He will use us as a lever and give us nothing.\"",
+          "outcome": {
+            "text": "Nothing changes."
+          }
+        }
+      ],
+      "defaultOption": "nothing",
+      "defaultNote": "If you do not decide, Moscow will do nothing.",
+      "timeoutNote": "Moscow does nothing."
+    }
+  }
+}
