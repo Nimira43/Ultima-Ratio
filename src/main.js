@@ -715,6 +715,7 @@ function showIntro() {
   el.pauseOverlay.hidden = true
   el.calendar.textContent = ''
   el.screen.hidden = false
+  el.screen.scrollTop = 0
   const sides = Object.entries(DATA.powers)
     .map(
       ([id, p]) => `
@@ -817,6 +818,7 @@ function finish(ending) {
       <button id="again" class="primary">Play again</button>
     </div>`
   el.screen.hidden = false
+  el.screen.scrollTop = 0
   $('#again').addEventListener('click', showIntro)
 }
 
