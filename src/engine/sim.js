@@ -12,6 +12,7 @@
 
 import { applyEffects, recomputeCohesion } from './effects.js'
 import { hotspotPressure, initWorld, stepWorld } from './world.js'
+import { initThreat, stepThreat } from './threat.js'
 
 // Nuclear rungs (8+) come only through crisis decisions
 export const MANUAL_MAX_RUNG = 7
@@ -57,6 +58,7 @@ export function initSim(state, data) {
   }
   recomputeCohesion(state)
   if (data.hotspots) initWorld(state, data)
+  initThreat(state)
   state.posture = { pending: null, raiseReadyAt: 0 }
   state.home = {
     lowSupportHours: 0,
@@ -69,13 +71,13 @@ export function initSim(state, data) {
 
 // ---------- the hourly step ----------
 
-export function tensionBaseline(state) {
+export function tensionBaseline(state, data) {
   const rivals = Object.values(state.rivals).reduce(
     (sum, rung) => sum + (rung - 1),
     0,
   )
   return clamp(
-    10 + 4 * (state.rung - 1) + 3 * rivals + hotspotPressure(state),
+    10 + 4 * (state.rung - 1) + 3 * rivals + hotspotPressure(state, data),
     0,
     95,
   )
@@ -207,7 +209,7 @@ export function stepHour(state, data, log, rand = Math.random) {
   const texts = textsFor(state, data).home
 
   // Tension relaxes towards what everyone's posture implies (about 9% of the gap a day)
-  const baseline = tensionBaseline(state)
+  const baseline = tensionBaseline(state, data)
   state.tension = clamp(
     state.tension + (baseline - state.tension) * 0.004,
     0,
@@ -215,7 +217,12 @@ export function stepHour(state, data, log, rand = Math.random) {
   )
 
   // Economy: mobilisation costs money; peace slowly repairs it
-  const drain = Math.max(0, state.rung - 4) * 0.05
+  // A trading superpower also bleeds when the world is merely tense: orders,
+  // investment and shipping dry up (rules.tradeExposure, China only for now)
+  const exposure = rulesFor(state, data).tradeExposure ?? 0
+  const drain =
+    Math.max(0, state.rung - 4) * 0.05 +
+    Math.max(0, state.tension - 35) * exposure
   if (drain) state.economy = clamp(state.economy - drain, 0, 100)
   else state.economy = clamp(state.economy + 0.02, 0, 100)
 
@@ -232,6 +239,7 @@ export function stepHour(state, data, log, rand = Math.random) {
   recomputeCohesion(state)
 
   rivalsAct(state, data, log, rand)
+  stepThreat(state, data, log, rand)
   if (state.hotspots) stepWorld(state, data, log, rand)
   finishStandDown(state, data, log)
   reviewAllies(state, data, log)
@@ -261,7 +269,9 @@ export function stepHour(state, data, log, rand = Math.random) {
     state.rung <= 2 &&
     Object.values(state.rivals).every((r) => r <= 2) &&
     state.support >= DETENTE_MIN_SUPPORT &&
-    state.cohesion >= DETENTE_MIN_COHESION
+    state.cohesion >= DETENTE_MIN_COHESION &&
+    // No lasting peace while a flashpoint burns or is about to
+    Object.values(state.hotspots ?? {}).every((h) => !h.war && h.level < 70)
   home.calmHours = calm ? home.calmHours + 1 : 0
 
   state.peakTension = Math.max(state.peakTension, state.tension)

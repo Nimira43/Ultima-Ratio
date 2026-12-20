@@ -145,6 +145,58 @@
       "defaultOption": "warn",
       "defaultNote": "If you do not decide, the Security Council Secretary will warn Tehran privately.",
       "timeoutNote": "A private warning goes to Tehran."
+    },
+    "china": {
+      "title": "Iran’s hidden site",
+      "source": "Ministry of State Security",
+      "briefing": "Washington says Iran is enriching uranium at a hidden site, and is drafting a UN resolution. Israel and Gulf states talk of strikes. Iran sells China much of its oil and wants China’s veto. A war in the Gulf would hurt China more than almost anyone.",
+      "options": [
+        {
+          "id": "veto",
+          "label": "Veto the resolution",
+          "advice": "Foreign Minister: \"We will not let Washington use the UN as a weapon.\"",
+          "outcome": {
+            "text": "The resolution fails. Strikes look more likely, not less.",
+            "effects": {
+              "hotspots": {
+                "gulf": 8
+              },
+              "tension": 2
+            }
+          }
+        },
+        {
+          "id": "mediate",
+          "label": "Offer to mediate, as China did between Riyadh and Tehran",
+          "advice": "Director of the Middle East Department: \"We brought the Saudis and Iranians together once.\"",
+          "outcome": {
+            "text": "Both sides agree to talks in Beijing. China’s standing rises.",
+            "effects": {
+              "hotspots": {
+                "gulf": -14
+              },
+              "tension": -2,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Tehran privately that China will not protect a bomb",
+          "advice": "Minister of State Security: \"A nuclear Iran means war in the Gulf. Our oil runs through it.\"",
+          "outcome": {
+            "text": "Tehran slows down. It does not say so publicly.",
+            "effects": {
+              "hotspots": {
+                "gulf": -6
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "warn",
+      "defaultNote": "If you do not decide, Beijing will warn Tehran privately.",
+      "timeoutNote": "Beijing warns Tehran privately."
     }
   }
 }

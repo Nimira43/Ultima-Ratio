@@ -118,6 +118,56 @@
       "defaultOption": "pay",
       "defaultNote": "If you do not decide, the owners will pay.",
       "timeoutNote": "The owners pay the ransom."
+    },
+    "china": {
+      "title": "Pirates seize a cargo ship",
+      "source": "PLA Navy",
+      "briefing": "Pirates have seized a bulk carrier off Somalia with seven Chinese sailors aboard. A Chinese frigate from Djibouti is nearby. So are American and Russian warships.",
+      "options": [
+        {
+          "id": "storm",
+          "label": "Order the frigate’s marines to retake the ship",
+          "advice": "PLA Navy commander: \"Our marines have trained for this.\"",
+          "ifTrue": {
+            "text": "The marines retake the ship. Every crew member survives, and the footage goes viral at home.",
+            "effects": {
+              "support": 5
+            }
+          },
+          "ifFalse": {
+            "text": "The assault goes wrong. A Chinese sailor is killed.",
+            "effects": {
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "pay",
+          "label": "Let the owners pay",
+          "advice": "Foreign Minister: \"Lives first.\"",
+          "outcome": {
+            "text": "The sailors come home.",
+            "effects": {
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "joint",
+          "label": "Propose a joint operation with the Americans and Russians",
+          "advice": "Director of the Africa Department: \"Show the world we can work with anyone.\"",
+          "outcome": {
+            "text": "Three navies patrol together for a week.",
+            "effects": {
+              "tension": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "pay",
+      "defaultNote": "If you do not decide, the owners will pay.",
+      "timeoutNote": "The owners pay the ransom."
     }
   }
 }

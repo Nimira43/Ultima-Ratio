@@ -120,6 +120,59 @@
       "defaultOption": "refuse",
       "defaultNote": "If you do not decide, Moscow will decline.",
       "timeoutNote": "Moscow declines."
+    },
+    "china": {
+      "title": "A tanker stopped in the Caribbean",
+      "source": "Ministry of Commerce",
+      "briefing": "The US Coast Guard has stopped a Chinese-chartered tanker carrying oil from a Caribbean state that repays its Chinese loans in oil. Washington says the cargo breaks its sanctions. China does not recognise them.",
+      "options": [
+        {
+          "id": "protest",
+          "label": "Protest and demand its release",
+          "advice": "Foreign Minister: \"Unilateral sanctions have no standing in international law.\"",
+          "outcome": {
+            "text": "The tanker is held for a month, then released without its cargo.",
+            "effects": {
+              "tension": 2,
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "escort",
+          "label": "Ask Moscow to escort future tankers",
+          "advice": "Minister of Commerce: \"If we cannot protect our supply, others will notice.\"",
+          "outcome": {
+            "text": "Moscow agrees to consider it. The Caribbean grows tense.",
+            "effects": {
+              "hotspots": {
+                "caribbean": 8
+              },
+              "tension": 4,
+              "strongmen": {
+                "caribbean_leader": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "drop",
+          "label": "Quietly stop the oil-for-loans shipments",
+          "advice": "Governor of the People’s Bank: \"The loans are not worth a fight at sea.\"",
+          "outcome": {
+            "text": "Shipments are paused. The Caribbean leader feels abandoned.",
+            "effects": {
+              "strongmen": {
+                "caribbean_leader": -12
+              },
+              "economy": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "protest",
+      "defaultNote": "If you do not decide, the Foreign Ministry will protest.",
+      "timeoutNote": "The Foreign Ministry protests."
     }
   }
 }

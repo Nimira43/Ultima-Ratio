@@ -134,6 +134,68 @@
       "defaultOption": "words",
       "defaultNote": "If you do not decide, Russia will condemn the war and send nothing.",
       "timeoutNote": "Russia condemns the war and sends nothing."
+    },
+    "china": {
+      "title": "War in Korea",
+      "source": "Central Military Commission",
+      "briefing": "War has broken out in Korea. American forces are fighting the North. China’s treaty with Pyongyang promises help. The Yalu River border is 700 km from Beijing, and China fought the Americans there once before.",
+      "options": [
+        {
+          "id": "border",
+          "label": "Mass troops on the Yalu as a warning",
+          "advice": "Commander of the Northern Theatre: \"Make it clear we will not accept American troops on our border.\"",
+          "outcome": {
+            "text": "American commanders halt short of the North. The front freezes.",
+            "effects": {
+              "hotspots": {
+                "korea": -8
+              },
+              "tension": 8,
+              "allies": {
+                "north_korea": 6
+              },
+              "rung": 5
+            }
+          }
+        },
+        {
+          "id": "broker",
+          "label": "Broker a ceasefire with Moscow",
+          "advice": "Foreign Minister: \"End it before it reaches our river.\"",
+          "outcome": {
+            "text": "Beijing and Moscow press Pyongyang hard. The shelling slackens.",
+            "effects": {
+              "hotspots": {
+                "korea": -18
+              },
+              "tension": -3,
+              "allies": {
+                "north_korea": -4
+              }
+            }
+          }
+        },
+        {
+          "id": "supply",
+          "label": "Supply the North, but send no troops",
+          "advice": "Minister of National Defence: \"Keep it standing. Keep us out.\"",
+          "outcome": {
+            "text": "Chinese supplies cross the Yalu. Washington warns Beijing directly.",
+            "effects": {
+              "hotspots": {
+                "korea": 4
+              },
+              "tension": 6,
+              "allies": {
+                "north_korea": 5
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "border",
+      "defaultNote": "If you do not decide, troops will mass on the Yalu.",
+      "timeoutNote": "Troops mass on the Yalu."
     }
   }
 }

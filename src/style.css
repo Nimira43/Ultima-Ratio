@@ -867,6 +867,15 @@ h2 {
   margin-bottom: 6px;
 }
 
+.decisions .reveal {
+  display: block;
+  margin-top: 2px;
+  font-family: inherit;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--crisis);
+}
+
 .decisions li::marker {
   color: var(--faint);
   font-family: var(--mono);

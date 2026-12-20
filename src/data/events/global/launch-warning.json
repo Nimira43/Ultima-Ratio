@@ -9,17 +9,16 @@
   "briefing": "Early-warning radar reports three ballistic missile tracks rising from the Barents Sea. One satellite sensor agrees; the second has not reported. Flight time to the continental United States is short.",
   "source": "Early-warning radar and one satellite sensor",
   "confidence": 55,
-  "truthChance": [
-    {
-      "when": {
-        "tension": [85, null]
-      },
-      "chance": 0.3
-    },
-    {
-      "chance": 0.04
+  "truthChance": {
+    "threat": {
+      "base": 0.02,
+      "perPoint": 0.006
     }
-  ],
+  },
+  "reveal": {
+    "true": "It was real: a deliberate strike.",
+    "false": "It was a false alarm."
+  },
   "mapOverlay": "launch-tracks",
   "mapView": {
     "center": [-33, 38],

@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_arms_sale",
+  "title": "Arms for Taipei",
+  "region": "taiwan",
+  "audience": ["china"],
+  "hotspot": "taiwan",
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Washington has approved its largest arms package for Taiwan in decades: anti-ship missiles, drones and air defences. The Taiwan Affairs Office wants a strong answer. The Commerce Ministry notes that several American defence firms also sell to Chinese customers.",
+  "source": "Foreign Ministry",
+  "confidence": 95,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [121, 24],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "sanction",
+      "label": "Sanction the defence firms involved",
+      "advice": "Minister of Commerce: \"Make it cost them, not us.\"",
+      "outcome": {
+        "text": "The firms are barred from Chinese markets. Washington shrugs; the firms complain loudly.",
+        "effects": {
+          "tension": 2,
+          "support": 2,
+          "rung": 2
+        }
+      }
+    },
+    {
+      "id": "exercise",
+      "label": "Answer with air incursions near the island",
+      "advice": "Commander of the Eastern Theatre: \"Words have not stopped the arms. Aircraft might.\"",
+      "outcome": {
+        "text": "Dozens of aircraft cross the median line. Taipei scrambles its jets.",
+        "effects": {
+          "tension": 6,
+          "support": 3,
+          "hotspots": {
+            "taiwan": 10
+          },
+          "rivals": {
+            "nato": 2
+          },
+          "rung": 4
+        }
+      }
+    },
+    {
+      "id": "restrained",
+      "label": "Protest, and offer Taipei trade concessions instead",
+      "advice": "Director of the Taiwan Affairs Office: \"Win the island’s businesses, not just its arguments.\"",
+      "outcome": {
+        "text": "The concessions win some friends in Taipei and some critics in Beijing.",
+        "effects": {
+          "tension": -2,
+          "support": -3,
+          "economy": -1,
+          "hotspots": {
+            "taiwan": -6
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "sanction",
+  "defaultNote": "If you do not decide, the Commerce Ministry will sanction the firms.",
+  "timeoutNote": "The Commerce Ministry sanctions the firms."
+}

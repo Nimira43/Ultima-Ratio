@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_single_missile",
+  "title": "One missile",
+  "region": "western_pacific",
+  "audience": ["china"],
+  "band": "critical",
+  "deadlineMinutes": 4,
+  "briefing": "Your radars report a single missile launched from the Philippine Sea towards Hainan, where your submarine base is. One missile is not how a war with America would begin. It could be a fault, a misfire, or someone acting without orders. Flight time is under 15 minutes.",
+  "source": "Early-warning radar network",
+  "confidence": 45,
+  "truthChance": {
+    "threat": {
+      "base": 0.15,
+      "perPoint": 0.003
+    }
+  },
+  "reveal": {
+    "true": "It was real: a single missile fired without orders.",
+    "false": "It was a fault in the warning system."
+  },
+  "mapView": {
+    "center": [125, 22],
+    "zoom": 2
+  },
+  "mapOverlay": "launch-tracks",
+  "tracks": {
+    "from": [136, 18],
+    "to": [[109.5, 18.2]]
+  },
+  "conditions": {
+    "tension": [60, null]
+  },
+  "weight": 0.3,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "infoActions": [
+    {
+      "id": "radars",
+      "label": "Wait for the ground stations",
+      "cost": 1.5,
+      "type": "sensor",
+      "accuracy": 0.9,
+      "confidence": 85,
+      "positive": "The ground radars confirm one missile on a ballistic path.",
+      "negative": "The ground radars see nothing."
+    },
+    {
+      "id": "hotline",
+      "label": "Call Washington",
+      "cost": 2,
+      "type": "statement",
+      "ifTrue": {
+        "text": "A shaken officer in Washington answers: \"One missile. It was not ordered. We are trying to destroy it in flight. Do not answer it.\""
+      },
+      "ifFalse": {
+        "text": "Washington answers at once: \"We have launched nothing. Check your systems.\"",
+        "effects": {
+          "tension": -4
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "hold",
+      "label": "Hold: one missile is not an attack",
+      "advice": "Duty officer: \"One missile is not a war. Not yet.\"",
+      "ifTrue": {
+        "text": "One warhead detonates over a remote military base.",
+        "effects": {
+          "tension": 25,
+          "rung": 5
+        },
+        "ending": "one_warhead"
+      },
+      "ifFalse": {
+        "text": "Engineers trace the track to a fault. Nothing else happens.",
+        "effects": {
+          "tension": -8
+        }
+      }
+    },
+    {
+      "id": "alert",
+      "label": "Put strategic forces on full alert",
+      "advice": "Commander of the Rocket Force: \"Mate the warheads. Then decide.\"",
+      "ifTrue": {
+        "text": "One warhead detonates over a remote military base. Your forces are already on alert.",
+        "effects": {
+          "tension": 35,
+          "rung": 8
+        },
+        "ending": "one_warhead_alert"
+      },
+      "ifFalse": {
+        "text": "Your forces go on alert. Hours later the track is traced to a fault, and your adversary, who saw your alert, stands down warily.",
+        "effects": {
+          "tension": 12,
+          "rung": 8,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "launch",
+      "label": "Order a retaliatory launch",
+      "advice": "Minister of National Defence: \"Our restraint must not look like weakness.\"",
+      "ifTrue": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "tension": 100
+        },
+        "ending": "annihilation_accident"
+      },
+      "ifFalse": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "tension": 100
+        },
+        "ending": "annihilation_single_false"
+      }
+    }
+  ],
+  "defaultOption": "alert",
+  "defaultNote": "If you do not decide, strategic forces will go on full alert.",
+  "timeoutNote": "Strategic forces go on full alert."
+}

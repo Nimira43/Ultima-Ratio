@@ -64,6 +64,34 @@
         "economyStrain": "The rouble slides and oligarchs complain that the confrontation is ruining them.",
         "indecision": "Your hesitation is noticed in the Kremlin's corridors."
       }
+    },
+    "china": {
+      "allies": {
+        "strained": {
+          "firm": "{name} asks why Beijing is not standing up for its friends.",
+          "cautious": "{name} quietly asks Beijing not to drag it into a confrontation.",
+          "independent": "{name} keeps its distance from Beijing’s line."
+        },
+        "breaking": {
+          "firm": "{name} hints it could manage without Beijing’s protection.",
+          "cautious": "{name} opens talks with Washington behind Beijing’s back.",
+          "independent": "{name} says its friendship with China “has limits”."
+        },
+        "recovered": "{name} reaffirms its friendship with Beijing."
+      },
+      "posture": {
+        "raise": "You order the People’s Liberation Army to: {rung}.",
+        "blocked": "Your partners balk: {list} refuse to back the move.",
+        "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
+        "standDownDone": "Forces stand down to: {rung}.",
+        "standDownCancelled": "The stand-down is cancelled as events overtake it."
+      },
+      "home": {
+        "lowSupport": "Standing Committee members are meeting without you. Old rivals are being rehabilitated.",
+        "supportRecovered": "The Standing Committee closes ranks behind you again.",
+        "economyStrain": "Factories are idle and exporters are failing. Provincial leaders warn of unrest.",
+        "indecision": "Your hesitation is noticed in Zhongnanhai."
+      }
     }
   }
 }

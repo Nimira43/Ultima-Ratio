@@ -230,7 +230,7 @@
     },
     "hotspot": {
       "type": "string",
-      "enum": ["caribbean", "gulf", "kashmir", "korea", "red_sea"],
+      "enum": ["caribbean", "gulf", "kashmir", "korea", "red_sea", "taiwan"],
       "description": "The flashpoint this event belongs to: it comes up more often while that flashpoint runs hot."
     },
     "variants": {
@@ -241,6 +241,20 @@
       },
       "additionalProperties": {
         "$ref": "#/definitions/variant"
+      }
+    },
+    "reveal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["true", "false"],
+      "description": "What it really was, shown in the final report.",
+      "properties": {
+        "true": {
+          "type": "string"
+        },
+        "false": {
+          "type": "string"
+        }
       }
     }
   },
@@ -277,7 +291,14 @@
           "type": "object",
           "description": "A flashpoint’s level must be in range.",
           "propertyNames": {
-            "enum": ["caribbean", "gulf", "kashmir", "korea", "red_sea"]
+            "enum": [
+              "caribbean",
+              "gulf",
+              "kashmir",
+              "korea",
+              "red_sea",
+              "taiwan"
+            ]
           },
           "additionalProperties": {
             "$ref": "#/definitions/range"
@@ -350,6 +371,29 @@
               "type": "number",
               "minimum": 0,
               "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["threat"],
+          "properties": {
+            "threat": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "base + the adversary’s strike preparation (0–100) × perPoint, capped at max.",
+              "properties": {
+                "base": {
+                  "type": "number"
+                },
+                "perPoint": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
+              }
             }
           }
         }
@@ -430,7 +474,14 @@
           "type": "object",
           "description": "Change a flashpoint’s level (hotspots.json).",
           "propertyNames": {
-            "enum": ["caribbean", "gulf", "kashmir", "korea", "red_sea"]
+            "enum": [
+              "caribbean",
+              "gulf",
+              "kashmir",
+              "korea",
+              "red_sea",
+              "taiwan"
+            ]
           },
           "additionalProperties": {
             "type": "number"

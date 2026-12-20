@@ -46,10 +46,11 @@ export function initWorld(state, data) {
 }
 
 // How much the world's flashpoints add to the tension everyone's posture implies
-export function hotspotPressure(state) {
+export function hotspotPressure(state, data) {
   let extra = 0
-  for (const h of Object.values(state.hotspots ?? {})) {
-    extra += Math.max(0, h.level - 60) * 0.12
+  for (const [id, h] of Object.entries(state.hotspots ?? {})) {
+    const weight = data?.hotspots[id]?.pressure ?? 1
+    extra += Math.max(0, h.level - 60) * 0.12 * weight
     if (h.war) extra += 5
   }
   return extra
@@ -79,6 +80,9 @@ export function hotspotWeight(state, id) {
 function boilOver(state, data, id, log) {
   const def = data.hotspots[id]
   const h = state.hotspots[id]
+  // Some flashpoints (Taiwan) never become someone else's war: they stay
+  // a crisis between the big powers themselves
+  if (def.noWar) return
   if (!h.war && h.level >= def.warAt) {
     h.war = true
     state.flags.add(`war_${id}`)

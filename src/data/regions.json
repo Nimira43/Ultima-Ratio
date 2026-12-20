@@ -201,5 +201,33 @@
     "lat": 53.7,
     "dx": 9,
     "dy": 14
+  },
+  "east_china_sea": {
+    "label": "East China Sea",
+    "lon": 124,
+    "lat": 26,
+    "dx": 9,
+    "dy": 14
+  },
+  "shanghai": {
+    "label": "Shanghai",
+    "lon": 121.5,
+    "lat": 31.2,
+    "dx": 9,
+    "dy": 14
+  },
+  "moscow": {
+    "label": "Moscow",
+    "lon": 37.6,
+    "lat": 55.75,
+    "dx": 9,
+    "dy": -8
+  },
+  "western_pacific": {
+    "label": "Western Pacific",
+    "lon": 150,
+    "lat": 22,
+    "dx": 9,
+    "dy": 14
   }
 }

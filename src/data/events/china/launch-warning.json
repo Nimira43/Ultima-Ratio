@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_launch_warning",
+  "title": "Launch warning",
+  "region": "western_pacific",
+  "audience": ["china"],
+  "band": "critical",
+  "deadlineMinutes": 4,
+  "briefing": "Your new early-warning radars report four missiles launched from the western Pacific towards China, apparently from an American submarine. China’s warheads are normally stored apart from its missiles; joining them takes time you may not have. Ground stations have not yet confirmed the tracks. Flight time is under 30 minutes.",
+  "source": "Early-warning radar network",
+  "confidence": 50,
+  "truthChance": {
+    "threat": {
+      "base": 0.02,
+      "perPoint": 0.006
+    }
+  },
+  "mapView": {
+    "center": [130, 30],
+    "zoom": 1.3
+  },
+  "mapOverlay": "launch-tracks",
+  "tracks": {
+    "from": [142, 22],
+    "to": [
+      [116.4, 39.9],
+      [101.8, 36.6],
+      [98.5, 39.7],
+      [112, 34.7]
+    ]
+  },
+  "reveal": {
+    "true": "It was real: a deliberate strike.",
+    "false": "It was a false alarm."
+  },
+  "conditions": {
+    "tension": [75, null]
+  },
+  "weight": 1,
+  "infoActions": [
+    {
+      "id": "ground",
+      "label": "Wait for the ground stations",
+      "cost": 1.5,
+      "type": "sensor",
+      "accuracy": 0.95,
+      "confidence": 90,
+      "positive": "Ground stations confirm four missiles on a ballistic path.",
+      "negative": "Ground stations see nothing. Still nothing."
+    },
+    {
+      "id": "hotline",
+      "label": "Call Washington",
+      "cost": 1,
+      "type": "statement",
+      "ifTrue": {
+        "text": "No answer."
+      },
+      "ifFalse": {
+        "text": "An American duty officer answers at once: \"We have launched nothing. Check your systems.\"",
+        "effects": {
+          "tension": -5
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "hold",
+      "label": "Treat it as a false alarm and wait",
+      "advice": "Duty officer: \"Four missiles is not how anyone starts a war with us.\"",
+      "ifTrue": {
+        "text": "Detonations are reported at missile bases in the western desert.",
+        "effects": {
+          "rung": 9
+        },
+        "ending": "limited_war_chn"
+      },
+      "ifFalse": {
+        "text": "The tracks were debris from a failed satellite launch. Nothing else happens.",
+        "effects": {
+          "tension": -12
+        },
+        "ending": "detente_chn_false_alarm"
+      }
+    },
+    {
+      "id": "mate",
+      "label": "Mate warheads to missiles and disperse them",
+      "advice": "Commander of the Rocket Force: \"Make sure we can answer. Decide the rest later.\"",
+      "ifTrue": {
+        "text": "Detonations are reported in the western desert. Your dispersed missiles survive.",
+        "effects": {
+          "rung": 8,
+          "rivals": {
+            "nato": 8
+          }
+        },
+        "ending": "limited_war_chn"
+      },
+      "ifFalse": {
+        "text": "Your forces disperse with warheads mated. The alarm is traced to satellite debris.",
+        "effects": {
+          "rung": 8,
+          "rivals": {
+            "nato": 8
+          },
+          "tension": 18
+        },
+        "ending": "cold_peace_chn_alert"
+      }
+    },
+    {
+      "id": "launch",
+      "label": "Order a retaliatory launch",
+      "advice": "Minister of National Defence: \"No first use means nothing if we are never allowed a second.\"",
+      "ifTrue": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "rivals": {
+            "nato": 10
+          },
+          "tension": 100
+        },
+        "ending": "annihilation_real"
+      },
+      "ifFalse": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "rivals": {
+            "nato": 10
+          },
+          "tension": 100
+        },
+        "ending": "annihilation_chn_false_alarm"
+      }
+    }
+  ],
+  "defaultOption": "mate",
+  "defaultNote": "If you do not decide, the Rocket Force will mate warheads and disperse.",
+  "timeoutNote": "The Rocket Force mates warheads and disperses."
+}

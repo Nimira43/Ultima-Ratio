@@ -128,6 +128,63 @@
       "defaultOption": "delay",
       "defaultNote": "If you do not decide, Moscow will delay politely.",
       "timeoutNote": "Moscow delays politely."
+    },
+    "china": {
+      "title": "Pyongyang fires over Japan",
+      "source": "Ministry of State Security",
+      "briefing": "North Korea, China’s treaty ally, has fired a missile over Japan and may be preparing a nuclear test. Tokyo and Seoul are demanding action and Washington is flying bombers. Pyongyang has also been trading weapons with Moscow behind Beijing’s back.",
+      "options": [
+        {
+          "id": "restrain",
+          "label": "Cut oil deliveries until Pyongyang stops",
+          "advice": "Director of the Asia Department: \"They depend on us for fuel. Remind them.\"",
+          "outcome": {
+            "text": "The tests stop. Pyongyang is sullen, and leans further towards Moscow.",
+            "effects": {
+              "hotspots": {
+                "korea": -12
+              },
+              "allies": {
+                "north_korea": -8
+              }
+            }
+          }
+        },
+        {
+          "id": "shield",
+          "label": "Block action at the UN",
+          "advice": "Foreign Minister: \"We will not let Washington use this to build its alliance.\"",
+          "outcome": {
+            "text": "The UN does nothing. Japan and South Korea draw closer to Washington.",
+            "effects": {
+              "hotspots": {
+                "korea": 6
+              },
+              "tension": 2,
+              "allies": {
+                "north_korea": 5
+              }
+            }
+          }
+        },
+        {
+          "id": "talks",
+          "label": "Propose six-party talks again",
+          "advice": "Foreign Minister: \"Put everyone in a room in Beijing.\"",
+          "outcome": {
+            "text": "Nobody says no. Nobody says yes.",
+            "effects": {
+              "hotspots": {
+                "korea": -4
+              },
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "talks",
+      "defaultNote": "If you do not decide, Beijing will propose talks.",
+      "timeoutNote": "Beijing proposes talks."
     }
   }
 }

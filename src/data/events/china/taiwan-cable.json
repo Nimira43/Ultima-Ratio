@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_taiwan_cable",
+  "title": "A cut cable off Taiwan",
+  "region": "taiwan",
+  "audience": ["china"],
+  "hotspot": "taiwan",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "Taiwan accuses a Chinese-crewed cargo ship of dragging its anchor across an undersea cable, cutting internet links to an outlying island. Taiwan’s coast guard has boarded the ship. Your security ministry says it was not an operation. It cannot say whether someone acted without orders.",
+  "source": "Ministry of State Security",
+  "confidence": 60,
+  "truthChance": 0.4,
+  "mapView": {
+    "center": [120.5, 25],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 35,
+  "infoActions": [
+    {
+      "id": "crew",
+      "label": "Ask State Security who owns the ship",
+      "cost": 25,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 70,
+      "positive": "The ship’s real owner has links to a military contractor.",
+      "negative": "The ship belongs to an ordinary shipping company in Fujian."
+    }
+  ],
+  "options": [
+    {
+      "id": "deny",
+      "label": "Deny everything and demand the crew’s release",
+      "advice": "Foreign Minister: \"A Chinese ship in Chinese waters. They have no right to board it.\"",
+      "ifTrue": {
+        "text": "Investigators later find evidence the anchor was dropped on purpose. Your denial looks like a lie.",
+        "effects": {
+          "tension": 4,
+          "support": -2
+        }
+      },
+      "ifFalse": {
+        "text": "The investigation finds an accident. Your firm line is vindicated.",
+        "effects": {
+          "tension": 2,
+          "support": 3
+        }
+      }
+    },
+    {
+      "id": "investigate",
+      "label": "Promise a joint investigation",
+      "advice": "Director of the Taiwan Affairs Office: \"Look reasonable. Let them look aggressive.\"",
+      "outcome": {
+        "text": "Taipei refuses a joint inquiry but the temperature drops.",
+        "effects": {
+          "tension": -2
+        }
+      }
+    },
+    {
+      "id": "coastguard",
+      "label": "Send coast guard ships to escort the cargo ship home",
+      "advice": "China Coast Guard commander: \"Our citizens, our ship.\"",
+      "outcome": {
+        "text": "Two coast guard cutters face down Taiwan’s. The cargo ship sails home.",
+        "effects": {
+          "tension": 6,
+          "support": 3,
+          "hotspots": {
+            "taiwan": 8
+          },
+          "rivals": {
+            "nato": 2
+          },
+          "rung": 4
+        }
+      }
+    }
+  ],
+  "defaultOption": "deny",
+  "defaultNote": "If you do not decide, the Foreign Ministry will deny any involvement.",
+  "timeoutNote": "The Foreign Ministry denies any involvement."
+}

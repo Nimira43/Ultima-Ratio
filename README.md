@@ -1,6 +1,4 @@
-# Ultima Ratio
-
-## by Nick Rabone
+# Ultima Ratio — prototype
 
 A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
 
@@ -165,20 +163,34 @@ On the map, allies you lead fade as their trust in you falls, and their tooltip 
 
 Pick a side on the title screen. Each playable side has a scenario (`scenarios/`, matched by `side`), its own events (`"audience": ["russia"]`) and its own rules in `powers.json → rules`:
 
-|                         | NATO (United States)                   | Russia               |
-| ----------------------- | -------------------------------------- | -------------------- |
-| Home front              | Public support                         | Elite loyalty        |
-| Collapse ending         | Removed from power                     | Palace coup          |
-| Raising to rungs 5–7    | Needs alliance cohesion of 55, 62, 70% | No consent needed    |
-| Forces move again after | 6 h                                    | 4 h                  |
-| Standing down takes     | 12 h                                   | 8 h                  |
-| Standing down costs     | 2 (6 if outmatched)                    | 4 (10 if outmatched) |
-| Looking outmatched      | −1 a rung, beyond the first            | −4 a rung            |
-| Elections               | Yes                                    | No                   |
-
-China is listed on the title screen but not yet playable.
+|                         | NATO (United States)                   | Russia               | China                                   |
+| ----------------------- | -------------------------------------- | -------------------- | --------------------------------------- |
+| Home front              | Public support                         | Elite loyalty        | Politburo confidence                    |
+| Collapse ending         | Removed from power                     | Palace coup          | Retired for health reasons              |
+| Raising to rungs 5–7    | Needs alliance cohesion of 55, 62, 70% | No consent needed    | No consent needed                       |
+| Forces move again after | 6 h                                    | 4 h                  | 8 h                                     |
+| Standing down takes     | 12 h                                   | 8 h                  | 10 h                                    |
+| Standing down costs     | 2 (6 if outmatched)                    | 4 (10 if outmatched) | 2 (5 if outmatched)                     |
+| Looking outmatched      | −1 a rung, beyond the first            | −4 a rung            | −3 a rung                               |
+| Trade exposure          | —                                      | —                    | economy drains while tension is over 35 |
+| Elections               | Yes                                    | No                   | No                                      |
 
 The Russian campaign opens with the mirror image of the American one: a huge NATO exercise that the General Staff fears is cover for a real attack, as Soviet officers did in 1983. Its crises include US bases on the Finnish border, a tanker detained by Estonia, Kaliningrad cut off, a US submarine off the Kola Peninsula, Kazakhstan siding with the sanctions, Beijing's offer for the Northern Sea Route, a rogue cyber unit, and a Petrov-style launch warning.
+
+The Chinese campaign opens with an American carrier group sailing through the Taiwan Strait. Its crises include encircling Taiwan with exercises, an American arms package for Taipei, a cut undersea cable, resupply of a grounded ship on a disputed shoal, a fishing captain arrested near the Diaoyu/Senkaku islands, a ban on chip-making machines, a property developer's collapse, Moscow asking for weapon parts, a submarine collision, riots in a Pacific partner's capital, rebels near the Myanmar pipeline, and a launch warning against a force whose warheads are normally stored apart from its missiles. China also has its own version of 14 of the world crises: Pakistan is its partner in Kashmir, North Korea its treaty ally, and Gulf oil its lifeline.
+
+The **Taiwan Strait** is a flashpoint for every side, but it never becomes someone else's war (`"noWar": true`): it stays a crisis between the big powers, and it weighs 2.5 times as heavily on world tension as the others. Beijing's hawkish choices now draw an American answer (`rivals`), and a lasting détente is impossible while any flashpoint is at war or volatile (70+).
+
+## Is it real?
+
+Most launch warnings in history were faults, and so are most of the game's. But a warning only tests judgement if it could be real (`src/engine/threat.js`, `data/warnings.json`).
+
+- **Context decides.** Each side watches one adversary (NATO watches Russia; Russia and China watch the US). That adversary's hidden _strike preparation_ (0–100) builds while its forces stand at a blockade or worse, fast at war or on nuclear alert, and fades when they step back. A launch warning's truth chance is `{ "threat": { "base": 0.02, "perPoint": 0.006 } }`: about 2% out of a calm sky, over 50% after days of preparation. If preparation stays at its peak, the attack comes regardless.
+- **Warning signs.** Preparation shows in the feed as warning indicators: leaders out of sight, submarines sailing together, embassies sending staff home. They are evidence, not proof: in a tense but innocent world the same signs occasionally appear (at most one every ten days).
+- **One missile.** A new crisis for each side: a single missile, which could be a fault or a real launch nobody ordered (about 15% real). The hotline matters here: the other side will tell you. Holding back at a real one is survivable (the _One warhead_ ending); answering it with everything is not.
+- **The truth comes out.** The final report says what each warning really was.
+
+In simulated 150-day NATO games, warnings out of a calm sky were real 2% of the time and those after preparation 54%; three in four warning signs were genuine.
 
 ## US electoral calendar
 
@@ -210,6 +222,8 @@ The game is set in an **alternate present**: real countries, alliances and fault
 
 In 150-day simulated campaigns, a regional war broke out in roughly one NATO game in six (mostly the Gulf, after hawkish choices) and rarely for Russia; a bargain broke in about one game in five.
 
-## Next (milestone 6)
+## Next
 
-China as a playable side, with Politburo confidence, Taiwan and the South China Sea from Beijing's side, and the economic weapons of a trading superpower.
+- **Save anywhere**, as the design document promised.
+- **Standing**: how the world sees each country, as something events can move (Rwanda's story).
+- More of each campaign, so long games repeat less.

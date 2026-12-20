@@ -114,6 +114,58 @@
       "defaultOption": "accept",
       "defaultNote": "If you do not decide, Moscow will let it go.",
       "timeoutNote": "Moscow lets it go."
+    },
+    "china": {
+      "title": "A new pipeline in Central Asia",
+      "source": "Ministry of Commerce",
+      "briefing": "A Central Asian president, long in Moscow’s camp, is ready to sign a Chinese pipeline that bypasses Russia. Moscow is pressing him not to, and is offering him a loan. He would sign with Beijing for better terms.",
+      "options": [
+        {
+          "id": "sign",
+          "label": "Sweeten the terms and sign",
+          "advice": "Minister of Commerce: \"Energy security, on our doorstep.\"",
+          "outcome": {
+            "text": "The deal is signed. Moscow is cold; the gas will flow east.",
+            "effects": {
+              "economy": 2,
+              "strongmen": {
+                "central_asia_president": -12
+              },
+              "tension": 1
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait, to spare Moscow’s feelings",
+          "advice": "Foreign Minister: \"We need Russia more than one pipeline.\"",
+          "outcome": {
+            "text": "The president waits, and takes Moscow’s loan.",
+            "effects": {
+              "strongmen": {
+                "central_asia_president": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "share",
+          "label": "Offer Moscow a share of the pipeline",
+          "advice": "Director of the Eurasia Department: \"Make it a project for both of us.\"",
+          "outcome": {
+            "text": "Moscow accepts, grudgingly. The pipeline goes ahead.",
+            "effects": {
+              "economy": 1,
+              "strongmen": {
+                "central_asia_president": -4
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide, Beijing will wait.",
+      "timeoutNote": "Beijing waits."
     }
   }
 }

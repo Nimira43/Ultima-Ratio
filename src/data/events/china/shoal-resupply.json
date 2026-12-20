@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_shoal_resupply",
+  "title": "Resupply at the shoal",
+  "region": "south_china_sea",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 90,
+  "briefing": "Philippine boats are again trying to resupply marines living on a rusting ship grounded on a shoal China claims. Last time your coast guard used water cannon and a Filipino sailor lost a thumb. Manila has a defence treaty with Washington, and an American destroyer is watching from 20 miles away.",
+  "source": "China Coast Guard",
+  "confidence": 90,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [116, 10],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 20,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "block",
+      "label": "Block the boats with water cannon",
+      "advice": "China Coast Guard commander: \"If we let them through, the shoal is theirs.\"",
+      "outcome": {
+        "text": "The boats turn back, battered. Manila summons your ambassador; Washington reaffirms its treaty.",
+        "effects": {
+          "tension": 5,
+          "support": 3,
+          "allies": {
+            "cambodia": 1
+          },
+          "rivals": {
+            "nato": 2
+          },
+          "rung": 4
+        }
+      }
+    },
+    {
+      "id": "let",
+      "label": "Let them through, but film every move",
+      "advice": "Foreign Minister: \"A grounded ship is rusting away. Let it. Time works for us.\"",
+      "outcome": {
+        "text": "The resupply goes ahead peacefully. Nationalist bloggers call it a surrender.",
+        "effects": {
+          "tension": -3,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "deal",
+      "label": "Offer a quiet arrangement: supplies only, no building materials",
+      "advice": "Director of the Asia Department: \"Give them food, not concrete.\"",
+      "outcome": {
+        "text": "Manila accepts, privately. For a while, the shoal is quiet.",
+        "effects": {
+          "tension": -2,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "block",
+  "defaultNote": "If you do not decide, the coast guard will block the boats.",
+  "timeoutNote": "The coast guard blocks the boats."
+}

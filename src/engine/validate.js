@@ -17,6 +17,7 @@ const EVENT_KEYS = [
   'source',
   'confidence',
   'truthChance',
+  'reveal',
   'mapOverlay',
   'mapView',
   'tracks',
@@ -116,8 +117,17 @@ export function validate(data) {
       return
     }
     if (chance?.scaleTension) return
+    if (chance?.threat) {
+      for (const [k, v] of Object.entries(chance.threat)) {
+        if (!['base', 'perPoint', 'max'].includes(k) || !isNum(v))
+          errors.push(
+            `${where}: threat.${k} must be base, perPoint or max, as a number`,
+          )
+      }
+      return
+    }
     errors.push(
-      `${where}: chance must be a number, a list of { when, chance }, or { scaleTension }`,
+      `${where}: chance must be a number, a list of { when, chance }, { scaleTension } or { threat }`,
     )
   }
 
@@ -317,6 +327,10 @@ export function validate(data) {
         )
     }
     checkChance(e.truthChance, `${file}: truthChance`)
+    if (e.reveal !== undefined) {
+      if (!isText(e.reveal?.true) || !isText(e.reveal?.false))
+        errors.push(`${file}: "reveal" needs "true" and "false" texts`)
+    }
     checkWhen(e.conditions, `${file}: conditions`)
 
     const actions = e.infoActions ?? []
@@ -594,13 +608,18 @@ export function validate(data) {
     if (!isText(h.name)) errors.push(`${where}: missing "name"`)
     if (!data.regions[h.region])
       errors.push(`${where}: region "${h.region}" not found in regions.json`)
-    for (const key of ['start', 'base', 'noise', 'warAt', 'peaceAt']) {
+    for (const key of ['start', 'base', 'noise']) {
       if (!isNum(h[key])) errors.push(`${where}: needs a numeric "${key}"`)
     }
-    if (h.peaceAt >= h.warAt)
-      errors.push(`${where}: "peaceAt" must be below "warAt"`)
-    for (const key of ['warText', 'peaceText']) {
-      if (!isText(h[key])) errors.push(`${where}: missing "${key}"`)
+    if (!h.noWar) {
+      for (const key of ['warAt', 'peaceAt']) {
+        if (!isNum(h[key])) errors.push(`${where}: needs a numeric "${key}"`)
+      }
+      if (h.peaceAt >= h.warAt)
+        errors.push(`${where}: "peaceAt" must be below "warAt"`)
+      for (const key of ['warText', 'peaceText']) {
+        if (!isText(h[key])) errors.push(`${where}: missing "${key}"`)
+      }
     }
     if (h.warEvent && !events[h.warEvent])
       errors.push(`${where}: warEvent "${h.warEvent}" not found`)
@@ -642,6 +661,16 @@ export function validate(data) {
       if (!powerIds.includes(who))
         errors.push(`${where}: leans to unknown power "${who}"`)
     }
+  }
+
+  for (const [side, w] of Object.entries(data.warnings ?? {})) {
+    const where = `warnings.json: "${side}"`
+    if (!powerIds.includes(side)) errors.push(`${where}: unknown side`)
+    if (!powerIds.includes(w.from))
+      errors.push(`${where}: unknown adversary "${w.from}"`)
+    if (!events[w.event]) errors.push(`${where}: event "${w.event}" not found`)
+    if (!Array.isArray(w.signs) || w.signs.length < 3 || !w.signs.every(isText))
+      errors.push(`${where}: needs at least three "signs"`)
   }
 
   // ---------- flags ----------

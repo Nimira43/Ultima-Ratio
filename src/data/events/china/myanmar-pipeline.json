@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_myanmar_pipeline",
+  "title": "Rebels near the pipeline",
+  "region": "myanmar",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Rebel armies are closing on a town where China’s oil and gas pipelines cross from Myanmar. The general who rules the country says he can hold it, if Beijing sends drones and money. Some rebel leaders have quietly asked Beijing for a deal of their own.",
+  "source": "Ministry of State Security",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [96, 21],
+    "zoom": 5
+  },
+  "conditions": {
+    "notFlags": ["adrift_myanmar_general"]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "back",
+      "label": "Back the general with drones and money",
+      "advice": "Minister of National Defence: \"Our bargain is with him. Keep it.\"",
+      "outcome": {
+        "text": "The town holds. The general is more dependent on you than ever.",
+        "effects": {
+          "strongmen": {
+            "myanmar_general": 15
+          },
+          "economy": -1
+        }
+      }
+    },
+    {
+      "id": "broker",
+      "label": "Broker a ceasefire with the rebels too",
+      "advice": "Foreign Minister: \"Whoever wins, they must need us.\"",
+      "outcome": {
+        "text": "Both sides come to talks in Kunming. The general resents it.",
+        "effects": {
+          "strongmen": {
+            "myanmar_general": -10
+          },
+          "tension": -1
+        }
+      }
+    },
+    {
+      "id": "protect",
+      "label": "Protect only the pipeline, with private security",
+      "advice": "Minister of Commerce: \"Guard what is ours and nothing else.\"",
+      "outcome": {
+        "text": "Chinese security contractors deploy along the pipeline. Both sides see it as interference.",
+        "effects": {
+          "strongmen": {
+            "myanmar_general": -4
+          },
+          "economy": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "back",
+  "defaultNote": "If you do not decide, China will back the general.",
+  "timeoutNote": "China backs the general."
+}

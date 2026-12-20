@@ -153,6 +153,67 @@
       "defaultOption": "summit",
       "defaultNote": "If you do not decide, the Foreign Ministry will offer a summit in Moscow.",
       "timeoutNote": "The Foreign Ministry offers a summit in Moscow."
+    },
+    "china": {
+      "title": "India strikes inside Pakistan",
+      "source": "Ministry of State Security",
+      "briefing": "India has struck inside Pakistan, which says it shot down two jets using Chinese-built fighters. Pakistan’s nuclear-capable missile units are moving. Islamabad asks for satellite intelligence on Indian positions. Washington proposes a joint US–China call for a ceasefire.",
+      "options": [
+        {
+          "id": "intel",
+          "label": "Give Pakistan the satellite intelligence",
+          "advice": "Chief of the Joint Staff: \"If they can see India coming, they will not need nuclear weapons.\"",
+          "outcome": {
+            "text": "Pakistan gets the images. Delhi suspects, and is furious.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 6
+              },
+              "tension": 3,
+              "allies": {
+                "pakistan": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "joint",
+          "label": "Join Washington in a ceasefire call",
+          "advice": "Foreign Minister: \"A war between two nuclear powers on our border helps no one.\"",
+          "outcome": {
+            "text": "A rare joint US–China call lands in both capitals. The shooting stops.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -22
+              },
+              "tension": -4,
+              "allies": {
+                "pakistan": -3
+              }
+            }
+          }
+        },
+        {
+          "id": "alone",
+          "label": "Press Pakistan alone, privately, to stand its missiles down",
+          "advice": "Director of the Asia Department: \"Restrain our friend without being seen to.\"",
+          "outcome": {
+            "text": "Islamabad listens. The missile units return to base.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -14
+              },
+              "tension": -2,
+              "allies": {
+                "pakistan": -2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "alone",
+      "defaultNote": "If you do not decide, Beijing will privately press Islamabad.",
+      "timeoutNote": "Beijing privately presses Islamabad."
     }
   }
 }

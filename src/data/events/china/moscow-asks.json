@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_moscow_asks",
+  "title": "Moscow asks for more",
+  "region": "moscow",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Russia wants Chinese components for its drones and missiles, and more purchases of its oil. Moscow is the partner China needs against Washington. But Brussels and Washington warn that Chinese banks will be cut off if they help Russia’s war machine, and Europe is China’s largest market.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [60, 50],
+    "zoom": 2
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "help",
+      "label": "Supply the components quietly",
+      "advice": "Minister of State Security: \"A weakened Russia is a lonelier China.\"",
+      "outcome": {
+        "text": "The components flow through third countries. Two Chinese banks are sanctioned.",
+        "effects": {
+          "economy": -5,
+          "tension": 3,
+          "support": 1,
+          "rivals": {
+            "nato": 2
+          },
+          "rung": 3
+        }
+      }
+    },
+    {
+      "id": "oil",
+      "label": "Buy more oil, but no military parts",
+      "advice": "Premier: \"Help them with money, not weapons.\"",
+      "outcome": {
+        "text": "Moscow gets its customer, not its components. It is grateful, and a little resentful.",
+        "effects": {
+          "economy": 2
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Decline, citing China’s neutrality",
+      "advice": "Foreign Minister: \"Our neutrality is worth more in Europe than in Moscow.\"",
+      "outcome": {
+        "text": "Moscow is cold for a month. Brussels is warmer.",
+        "effects": {
+          "economy": 2,
+          "tension": -1,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "oil",
+  "defaultNote": "If you do not decide, China will buy more oil and send nothing else.",
+  "timeoutNote": "China buys more oil and sends nothing else."
+}

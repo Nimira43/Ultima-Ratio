@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_sub_incident",
+  "title": "Collision at sea",
+  "region": "south_china_sea",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 60,
+  "briefing": "One of your submarines has surfaced damaged in the South China Sea after an underwater collision. Three sailors are injured. The navy says an American submarine was shadowing it. Washington says none of its submarines were involved.",
+  "source": "PLA Navy",
+  "confidence": 55,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [114, 15],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [
+    {
+      "id": "acoustic",
+      "label": "Check the submarine’s acoustic recordings",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 70,
+      "positive": "The recordings capture another submarine’s propeller just before the collision.",
+      "negative": "The recordings show no other vessel. The sea floor here is badly charted."
+    }
+  ],
+  "options": [
+    {
+      "id": "accuse",
+      "label": "Accuse Washington publicly",
+      "advice": "PLA Navy commander: \"Their submarines haunt our waters. Say so.\"",
+      "ifTrue": {
+        "text": "American officials later admit one of their submarines was nearby. Your accusation stands.",
+        "effects": {
+          "tension": 5,
+          "support": 4,
+          "rung": 2
+        }
+      },
+      "ifFalse": {
+        "text": "The damage was caused by an uncharted seamount. Your accusation embarrasses you.",
+        "effects": {
+          "tension": 4,
+          "support": -4,
+          "rung": 2
+        }
+      }
+    },
+    {
+      "id": "hotline",
+      "label": "Raise it privately on the military hotline",
+      "advice": "Chief of the Joint Staff: \"Find out before we accuse.\"",
+      "outcome": {
+        "text": "The Americans agree to compare records. Nobody says anything in public.",
+        "effects": {
+          "tension": -2
+        }
+      }
+    },
+    {
+      "id": "silent",
+      "label": "Say nothing until the inquiry is complete",
+      "advice": "Minister of National Defence: \"A damaged submarine is not something to advertise.\"",
+      "outcome": {
+        "text": "The incident leaks anyway, without your version of it.",
+        "effects": {
+          "support": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "hotline",
+  "defaultNote": "If you do not decide, the matter will go to the military hotline.",
+  "timeoutNote": "The matter goes to the military hotline."
+}

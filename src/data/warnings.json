@@ -1,0 +1,38 @@
+{
+  "nato": {
+    "from": "russia",
+    "event": "launch_warning",
+    "signs": [
+      "Russia’s president has not been seen in public for two days. A scheduled televised address is cancelled.",
+      "Several Russian ballistic-missile submarines leave port within hours of each other.",
+      "Russian strategic bombers are dispersed to airfields far from their home bases.",
+      "Moscow’s government and military networks fall unusually quiet.",
+      "Russian mobile missile launchers are leaving their garrisons in Siberia.",
+      "Senior Russian officials’ families are reported leaving Moscow."
+    ]
+  },
+  "russia": {
+    "from": "nato",
+    "event": "launch_warning_rus",
+    "signs": [
+      "The American president’s airborne command post is airborne and has not landed.",
+      "Several US ballistic-missile submarines sail from Kings Bay and Bangor at once.",
+      "US bombers are being loaded at bases in North Dakota and Louisiana.",
+      "American command networks switch to unusual encrypted traffic patterns.",
+      "The US Vice-President has been moved to an undisclosed location.",
+      "Western embassies in Moscow are quietly sending staff home."
+    ]
+  },
+  "china": {
+    "from": "nato",
+    "event": "chn_launch_warning",
+    "signs": [
+      "The American president’s airborne command post is airborne and has not landed.",
+      "Two US ballistic-missile submarines have dropped out of contact in the western Pacific.",
+      "US bombers on Guam are being loaded and moved to readiness.",
+      "American forces in Japan and South Korea switch to unusual communications patterns.",
+      "The US embassy in Beijing is quietly sending staff home.",
+      "American satellites are being moved to cover your western missile bases."
+    ]
+  }
+}

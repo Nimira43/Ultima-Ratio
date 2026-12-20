@@ -99,7 +99,7 @@
     "iso": "156",
     "groups": ["SCO", "BRICS"],
     "start": {
-      "support": 65,
+      "support": 56,
       "economy": 100,
       "rung": 1
     },
@@ -113,8 +113,8 @@
     },
     "rules": {
       "homeLabel": "Politburo confidence",
-      "collapseEnding": "economic_collapse",
-      "weaknessPenalty": 2,
+      "collapseEnding": "politburo_removed",
+      "weaknessPenalty": 3,
       "posture": {
         "consensus": {},
         "raiseCooldownHours": 8,
@@ -123,13 +123,18 @@
         "outmatchedCost": 5
       },
       "indecision": {
-        "support": -4,
-        "tension": 3
+        "support": -5,
+        "tension": 3,
+        "alliesByStance": {
+          "firm": -3,
+          "cautious": -2
+        }
       },
       "elections": false,
-      "allianceLabel": "Partners"
+      "allianceLabel": "Partners",
+      "tradeExposure": 0.0025
     },
-    "playable": false,
-    "intro": "You are the President of the People's Republic of China."
+    "playable": true,
+    "intro": "You are the President of the People's Republic of China. Your authority rests on the Politburo Standing Committee's confidence, and on growth. Taiwan, the seas off your coast and a trading economy the whole world depends on are your strengths and your exposures. Washington is your great rival; Moscow is a partner you need but do not fully trust."
   }
 }

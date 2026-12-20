@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_pacific_police",
+  "title": "Riots in a Pacific capital",
+  "region": "solomon_sea",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Riots have broken out in the capital of a Pacific island state whose premier signed a security pact with Beijing. Chinese-owned shops are burning. The premier asks for Chinese police. Australia has offered its own and is ready to fly them in tomorrow.",
+  "source": "Ministry of Public Security",
+  "confidence": 85,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [160, -9],
+    "zoom": 5
+  },
+  "conditions": {
+    "notFlags": ["adrift_pacific_premier"]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "send",
+      "label": "Send Chinese police",
+      "advice": "Minister of Public Security: \"We promised him protection. Deliver it.\"",
+      "outcome": {
+        "text": "Chinese police land first. Canberra is alarmed; the premier is grateful.",
+        "effects": {
+          "strongmen": {
+            "pacific_premier": 15
+          },
+          "tension": 3
+        }
+      }
+    },
+    {
+      "id": "evacuate",
+      "label": "Evacuate Chinese citizens and leave it to Australia",
+      "advice": "Foreign Minister: \"Do not turn a riot into a contest.\"",
+      "outcome": {
+        "text": "Australian police restore order. The premier wonders what Beijing’s pact was worth.",
+        "effects": {
+          "strongmen": {
+            "pacific_premier": -15
+          },
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "joint",
+      "label": "Propose a joint mission with Australia",
+      "advice": "Director of the Asia Department: \"Make Canberra share the stage.\"",
+      "outcome": {
+        "text": "Canberra declines but the offer looks good to the region.",
+        "effects": {
+          "strongmen": {
+            "pacific_premier": -5
+          },
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "send",
+  "defaultNote": "If you do not decide, Chinese police will be sent.",
+  "timeoutNote": "Chinese police are sent."
+}

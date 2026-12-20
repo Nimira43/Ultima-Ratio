@@ -76,5 +76,14 @@
     },
     "warText": "Fighting breaks out in the Caribbean. Navies of the great powers are in the same waters.",
     "peaceText": "The Caribbean crisis cools. Warships head home."
+  },
+  "taiwan": {
+    "name": "Taiwan Strait",
+    "region": "taiwan",
+    "start": 55,
+    "base": 54,
+    "noise": 2.6,
+    "pressure": 2.5,
+    "noWar": true
   }
 }

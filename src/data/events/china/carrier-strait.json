@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_carrier_strait",
+  "title": "Carrier in the Strait",
+  "region": "taiwan",
+  "audience": ["china"],
+  "hotspot": "taiwan",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "An American aircraft carrier group is sailing through the Taiwan Strait, the first carrier transit in years. Washington calls it routine freedom of navigation. Taipei welcomes it. Your Eastern Theatre commander has destroyers and aircraft ready, and state media are asking what Beijing will do.",
+  "source": "Eastern Theatre Command",
+  "confidence": 95,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [120, 24],
+    "zoom": 4.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "after": {
+    "followUps": [
+      {
+        "event": "chn_taiwan_drills",
+        "afterHours": 48,
+        "chance": [
+          {
+            "when": {
+              "tension": [35, null]
+            },
+            "chance": 0.6
+          },
+          {
+            "chance": 0.25
+          }
+        ]
+      }
+    ]
+  },
+  "infoActions": [],
+  "options": [
+    {
+      "id": "shadow",
+      "label": "Shadow the group closely and professionally",
+      "advice": "Chief of the Joint Staff: \"Let them see every ship we have. Do not touch them.\"",
+      "outcome": {
+        "text": "PLA destroyers sail alongside the carrier through the Strait. Nobody fires; everybody films.",
+        "effects": {
+          "tension": 2,
+          "support": 2,
+          "hotspots": {
+            "taiwan": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "drill",
+      "label": "Announce live-fire drills in its path",
+      "advice": "Commander of the Eastern Theatre: \"Their navy should learn whose waters these are.\"",
+      "outcome": {
+        "text": "The drills force the carrier group to change course. Washington calls it reckless; nationalists online are delighted.",
+        "effects": {
+          "tension": 7,
+          "support": 4,
+          "hotspots": {
+            "taiwan": 12
+          },
+          "rivals": {
+            "nato": 3
+          },
+          "rung": 4
+        }
+      }
+    },
+    {
+      "id": "protest",
+      "label": "Protest through diplomatic channels only",
+      "advice": "Foreign Minister: \"Do not let them write the script. A calm China is a confident China.\"",
+      "outcome": {
+        "text": "The Foreign Ministry delivers a stern protest. Some in the Politburo think you look weak.",
+        "effects": {
+          "tension": -1,
+          "support": -4,
+          "hotspots": {
+            "taiwan": -4
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "shadow",
+  "defaultNote": "If you do not decide, the Eastern Theatre will shadow the carrier group.",
+  "timeoutNote": "The Eastern Theatre shadows the carrier group."
+}

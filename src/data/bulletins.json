@@ -100,7 +100,8 @@
     "conditions": {
       "tension": [40, null]
     },
-    "weight": 2
+    "weight": 2,
+    "audience": ["nato", "russia"]
   },
   {
     "id": "sanctions_blocked",
@@ -132,10 +133,15 @@
     "src": "Open source",
     "conf": "medium",
     "effects": {
-      "tension": 1
+      "tension": 1,
+      "hotspots": {
+        "taiwan": 5
+      }
     },
     "repeatable": true,
-    "repeatAfterDays": 8
+    "repeatAfterDays": 8,
+    "audience": ["nato", "russia"],
+    "hotspot": "taiwan"
   },
   {
     "id": "joint_patrol",
@@ -257,7 +263,9 @@
     "conditions": {
       "flags": ["strait_blockade"]
     },
-    "weight": 4
+    "weight": 4,
+    "audience": ["nato", "russia"],
+    "hotspot": "taiwan"
   },
   {
     "id": "sabotage_trial",
@@ -656,6 +664,198 @@
     "effects": {
       "hotspots": {
         "caribbean": -7
+      }
+    },
+    "repeatable": true,
+    "repeatAfterDays": 12
+  },
+  {
+    "id": "chn_yuan",
+    "text": "The yuan weakens past a level the central bank has defended for years.",
+    "src": "People’s Bank of China",
+    "conf": "medium",
+    "effects": {
+      "economy": -2
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_exports",
+    "text": "Export figures beat expectations. Ports in Shenzhen and Ningbo are at full stretch.",
+    "src": "National Bureau of Statistics",
+    "conf": "high",
+    "effects": {
+      "economy": 2,
+      "support": 1
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_youth",
+    "text": "Youth unemployment hits a new high. Censors remove posts mocking the official figures.",
+    "src": "Ministry of State Security",
+    "conf": "medium",
+    "effects": {
+      "support": -2
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_taiwan_poll",
+    "text": "A Taiwanese opinion poll shows record support for keeping things as they are, and record distrust of Beijing.",
+    "src": "Taiwan Affairs Office",
+    "conf": "medium",
+    "effects": {
+      "tension": 1
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_philippines_patrol",
+    "text": "Philippine and Japanese coast guards hold their first joint patrol in the South China Sea.",
+    "src": "China Coast Guard",
+    "conf": "medium",
+    "effects": {
+      "tension": 2
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_beltroad",
+    "text": "A Belt and Road partner asks to reschedule its loans for the third time.",
+    "src": "Ministry of Finance",
+    "conf": "medium",
+    "effects": {
+      "economy": -1
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_rare_earths",
+    "text": "Western buyers scramble for rare earths after Beijing tightens export licences.",
+    "src": "Ministry of Commerce",
+    "conf": "medium",
+    "effects": {
+      "economy": 1,
+      "tension": 1
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_quad",
+    "text": "The Quad holds a naval exercise in the Bay of Bengal. Beijing’s media call it a “mini-NATO”.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "tension": 2
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_moscow_discount",
+    "text": "Russia offers more oil at a deeper discount. Refiners in Shandong are buying.",
+    "src": "National Energy Administration",
+    "conf": "medium",
+    "effects": {
+      "economy": 2
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_hotline",
+    "text": "American and Chinese defence officials hold their first video call in months.",
+    "src": "Ministry of National Defence",
+    "conf": "high",
+    "effects": {
+      "tension": -3
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_floods",
+    "text": "Floods in the south displace a million people. The army is sent in.",
+    "src": "State Council",
+    "conf": "medium",
+    "effects": {
+      "support": 1,
+      "economy": -1
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "chn_carrier",
+    "text": "China’s newest aircraft carrier completes its first long-range patrol.",
+    "src": "PLA Navy",
+    "conf": "high",
+    "effects": {
+      "support": 2,
+      "tension": 1
+    },
+    "audience": ["china"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "tw_median",
+    "hotspot": "taiwan",
+    "text": "Dozens of PLA aircraft cross the median line of the Taiwan Strait in a single day.",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "hotspots": {
+        "taiwan": 6
+      },
+      "tension": 1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "tw_flights",
+    "hotspot": "taiwan",
+    "text": "Direct flights and student exchanges across the Taiwan Strait resume after a long pause.",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "hotspots": {
+        "taiwan": -7
+      },
+      "tension": -1
+    },
+    "repeatable": true,
+    "repeatAfterDays": 20
+  },
+  {
+    "id": "tw_balloons",
+    "hotspot": "taiwan",
+    "text": "Taiwan reports Chinese surveillance balloons over the island for a fifth night.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "hotspots": {
+        "taiwan": 4
       }
     },
     "repeatable": true,

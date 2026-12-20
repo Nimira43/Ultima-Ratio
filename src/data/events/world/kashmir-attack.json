@@ -173,6 +173,62 @@
       "defaultOption": "silent",
       "defaultNote": "If you do not decide, Moscow will say nothing for now.",
       "timeoutNote": "Moscow says nothing."
+    },
+    "china": {
+      "title": "Massacre in Kashmir",
+      "source": "Ministry of State Security",
+      "briefing": "Gunmen have killed 31 pilgrims in Indian-administered Kashmir. India blames a group based in Pakistan, China’s closest partner, and is readying strikes. China also has its own disputed border with India high in the Himalayas. Islamabad asks for Beijing’s public support.",
+      "options": [
+        {
+          "id": "back",
+          "label": "Back Pakistan publicly",
+          "advice": "Foreign Minister: \"Pakistan has stood by us for 70 years. Stand by it now.\"",
+          "outcome": {
+            "text": "Islamabad is grateful. Delhi accuses Beijing of shielding terrorists.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 10
+              },
+              "tension": 2,
+              "allies": {
+                "pakistan": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "restrain",
+          "label": "Privately press Islamabad to rein in the militants",
+          "advice": "Minister of State Security: \"These groups threaten our own projects in Pakistan too.\"",
+          "outcome": {
+            "text": "Pakistan arrests a few militants. Delhi notices, grudgingly.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -10
+              },
+              "allies": {
+                "pakistan": -4
+              }
+            }
+          }
+        },
+        {
+          "id": "neutral",
+          "label": "Call for restraint on both sides",
+          "advice": "Director of the Asia Department: \"Do not become a party to this.\"",
+          "outcome": {
+            "text": "A careful statement. Neither side is satisfied.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "neutral",
+      "defaultNote": "If you do not decide, the Foreign Ministry will call for restraint.",
+      "timeoutNote": "The Foreign Ministry calls for restraint."
     }
   }
 }

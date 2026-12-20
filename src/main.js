@@ -293,6 +293,8 @@ function resolveCard(optionId, timedOut) {
     title: card.def.title,
     choice: option.label,
     timedOut,
+    // What it really was, told only in the final report
+    reveal: card.def.reveal?.[card.truth ? 'true' : 'false'],
   })
   state.card = null
   el.cardLayer.innerHTML = ''
@@ -798,7 +800,7 @@ function finish(ending) {
       <p class="epilogue">${ending.text}</p>
       <dl class="stats">
         <dt>Time in office</dt><dd>${fmtGameSpan(clock.minutes)}</dd>
-        <dt>Peak tension</dt><dd>${Math.round(state.peakTension)} / 100</dd>
+        <dt>Peak tension</dt><dd>${Math.round(Math.max(state.peakTension, state.tension))} / 100</dd>
         <dt>Your posture at the end</dt><dd>${DATA.rungs[state.rung - 1]}</dd>
         <dt>${rulesFor(state, DATA).homeLabel}</dt><dd>${Math.round(state.support)}%</dd>
         <dt>Economy</dt><dd>${Math.round(state.economy)}</dd>
@@ -809,7 +811,7 @@ function finish(ending) {
         ${state.decisions
           .map(
             (d) =>
-              `<li><span>${fmtDate(d.when)}</span>${d.title}: <strong>${d.choice}</strong>${d.timedOut ? ' <em>(no decision in time; default applied)</em>' : ''}</li>`,
+              `<li><span>${fmtDate(d.when)}</span>${d.title}: <strong>${d.choice}</strong>${d.timedOut ? ' <em>(no decision in time; default applied)</em>' : ''}${d.reveal ? `<span class="reveal">${d.reveal}</span>` : ''}</li>`,
           )
           .join('')}
       </ol>

@@ -130,6 +130,61 @@
       "defaultOption": "profit",
       "defaultNote": "If you do not decide, Russia will stay out of the war.",
       "timeoutNote": "Russia stays out of the war, and sells oil."
+    },
+    "china": {
+      "title": "War in the Gulf",
+      "source": "Ministry of Commerce",
+      "briefing": "War in the Gulf has closed the Strait of Hormuz. Half of China’s imported oil has stopped. Factories along the coast have weeks of fuel. Washington’s navy is fighting to reopen the strait; Moscow is selling oil at record prices.",
+      "options": [
+        {
+          "id": "broker",
+          "label": "Broker a ceasefire with Moscow",
+          "advice": "Foreign Minister: \"Be the power that ended it.\"",
+          "outcome": {
+            "text": "Beijing and Moscow put a ceasefire plan on the table. Both sides listen.",
+            "effects": {
+              "hotspots": {
+                "gulf": -15
+              },
+              "tension": -3,
+              "support": 2,
+              "economy": -2
+            }
+          }
+        },
+        {
+          "id": "russia",
+          "label": "Buy everything Russia can sell",
+          "advice": "Premier: \"Keep the factories running, whatever the price.\"",
+          "outcome": {
+            "text": "Russian oil floods east at a premium. Factories run; the bill is enormous.",
+            "effects": {
+              "economy": -3,
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "navy",
+          "label": "Send the navy to escort tankers through",
+          "advice": "PLA Navy commander: \"Our first war-zone escort. We must be ready one day.\"",
+          "outcome": {
+            "text": "Chinese warships escort tankers through the fighting. One is hit by a drone.",
+            "effects": {
+              "hotspots": {
+                "gulf": 4
+              },
+              "tension": 5,
+              "economy": 2,
+              "support": 3,
+              "rung": 4
+            }
+          }
+        }
+      ],
+      "defaultOption": "russia",
+      "defaultNote": "If you do not decide, China will buy all the Russian oil it can.",
+      "timeoutNote": "China buys all the Russian oil it can."
     }
   }
 }

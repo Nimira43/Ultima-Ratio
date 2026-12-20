@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_property_crash",
+  "title": "A developer collapses",
+  "region": "shanghai",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "briefing": "One of the country’s largest property developers has defaulted. Two million unfinished flats are already paid for by families who may never get them. Protests have begun outside its offices. The Politburo is divided between a bailout and discipline.",
+  "source": "People’s Bank of China",
+  "confidence": 95,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [118, 31],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "rescue",
+      "label": "Fund the completion of every flat",
+      "advice": "Premier: \"The people bought homes, not bonds. Finish the homes.\"",
+      "outcome": {
+        "text": "Construction restarts. The protests fade; the debt does not.",
+        "effects": {
+          "economy": -4,
+          "support": 4
+        }
+      }
+    },
+    {
+      "id": "discipline",
+      "label": "Let it fail; protect only the buyers",
+      "advice": "Governor of the People’s Bank: \"Bail out one and we must bail out all.\"",
+      "outcome": {
+        "text": "Investors take heavy losses. Buyers get a promise and a long wait.",
+        "effects": {
+          "economy": -2,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "stimulus",
+      "label": "Launch a broad stimulus for the whole economy",
+      "advice": "Minister of Finance: \"Lift every boat. Worry about debt later.\"",
+      "outcome": {
+        "text": "Markets rally. Economists abroad warn of a reckoning.",
+        "effects": {
+          "economy": 3,
+          "support": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "discipline",
+  "defaultNote": "If you do not decide, the central bank will let the developer fail.",
+  "timeoutNote": "The central bank lets the developer fail."
+}

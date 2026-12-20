@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_chip_controls",
+  "title": "Cut off from chips",
+  "region": "us_east",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "briefing": "Washington has banned the export of advanced chip-making machines to China, and is pressing the Netherlands and Japan to do the same. Your technology champions warn they have perhaps a year of stock. The Commerce Ministry has options of its own.",
+  "source": "Ministry of Commerce",
+  "confidence": 95,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-40, 35],
+    "zoom": 1.2
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "minerals",
+      "label": "Ban exports of critical minerals",
+      "advice": "Minister of Commerce: \"They have the machines. We have what the machines are made of.\"",
+      "outcome": {
+        "text": "Prices of gallium and graphite triple. Western firms lobby their governments; the dispute widens.",
+        "effects": {
+          "tension": 4,
+          "economy": -3,
+          "support": 3,
+          "rivals": {
+            "nato": 2
+          },
+          "rung": 2
+        }
+      }
+    },
+    {
+      "id": "invest",
+      "label": "Pour money into making our own",
+      "advice": "Premier: \"Every ban makes us more self-reliant. Pay for it.\"",
+      "outcome": {
+        "text": "A vast new chip fund is announced. It will take years.",
+        "effects": {
+          "economy": -3,
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "talk",
+      "label": "Offer talks on export rules",
+      "advice": "Foreign Minister: \"Split them. The Dutch and Japanese do not want this either.\"",
+      "outcome": {
+        "text": "The Netherlands and Japan delay joining. Washington is irritated with them.",
+        "effects": {
+          "tension": -2,
+          "economy": 1,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "invest",
+  "defaultNote": "If you do not decide, the State Council will fund home-grown chips.",
+  "timeoutNote": "The State Council funds home-grown chips."
+}

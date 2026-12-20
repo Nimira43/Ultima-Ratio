@@ -153,6 +153,57 @@
       "defaultOption": "un",
       "defaultNote": "If you do not decide, the Foreign Ministry will call for a UN investigation.",
       "timeoutNote": "The Foreign Ministry calls for a UN investigation."
+    },
+    "china": {
+      "title": "Tanker mined near Hormuz",
+      "source": "Ministry of Commerce",
+      "briefing": "A tanker has struck a mine at the mouth of the Strait of Hormuz. China buys more Gulf oil than anyone, and prices are climbing. Washington is organising convoys. Tehran, which sells China most of its oil, denies laying the mine.",
+      "options": [
+        {
+          "id": "escort",
+          "label": "Send PLA Navy ships to escort Chinese tankers",
+          "advice": "PLA Navy commander: \"Our oil, our navy. We cannot rely on the Americans.\"",
+          "outcome": {
+            "text": "Chinese destroyers escort tankers alongside American ones. A first.",
+            "effects": {
+              "hotspots": {
+                "gulf": 3
+              },
+              "tension": 2,
+              "support": 3,
+              "economy": 1
+            }
+          }
+        },
+        {
+          "id": "tehran",
+          "label": "Quietly tell Tehran to stop",
+          "advice": "Foreign Minister: \"They need our money more than we need their oil.\"",
+          "outcome": {
+            "text": "Tehran’s patrol boats pull back.",
+            "effects": {
+              "hotspots": {
+                "gulf": -10
+              },
+              "economy": 1
+            }
+          }
+        },
+        {
+          "id": "reserves",
+          "label": "Release oil reserves and wait",
+          "advice": "Director of the National Energy Administration: \"Our reserves exist for weeks like this.\"",
+          "outcome": {
+            "text": "Prices ease at home. China is seen as standing aside.",
+            "effects": {
+              "economy": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "reserves",
+      "defaultNote": "If you do not decide, China will release oil reserves.",
+      "timeoutNote": "China releases oil reserves."
     }
   }
 }

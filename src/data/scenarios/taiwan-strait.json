@@ -1,0 +1,14 @@
+{
+  "id": "taiwan-strait",
+  "title": "The Strait",
+  "side": "china",
+  "startHour": 6,
+  "startTension": 26,
+  "feeds": ["opening-taiwan-strait"],
+  "schedule": [
+    {
+      "event": "chn_carrier_strait",
+      "atHours": 66
+    }
+  ]
+}

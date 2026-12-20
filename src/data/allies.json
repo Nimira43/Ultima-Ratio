@@ -470,7 +470,7 @@
     "tie": "member",
     "groups": ["Treaty ally of China", "Treaty ally of Russia"],
     "stance": "firm",
-    "trust": 50,
+    "trust": 58,
     "weight": 1
   },
   {
@@ -493,6 +493,28 @@
     "groups": ["SCO", "BRICS", "Quad"],
     "stance": "independent",
     "trust": 50,
+    "weight": 1
+  },
+  {
+    "id": "cambodia",
+    "name": "Cambodia",
+    "iso": "116",
+    "bloc": "china",
+    "tie": "partner",
+    "groups": ["ASEAN", "Belt and Road"],
+    "stance": "firm",
+    "trust": 70,
+    "weight": 1
+  },
+  {
+    "id": "laos",
+    "name": "Laos",
+    "iso": "418",
+    "bloc": "china",
+    "tie": "partner",
+    "groups": ["ASEAN", "Belt and Road"],
+    "stance": "cautious",
+    "trust": 65,
     "weight": 1
   }
 ]

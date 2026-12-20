@@ -8,21 +8,21 @@
   "briefing": "Your early-warning system reports five American intercontinental missiles launched towards Russia. The duty officer doubts it: five is a strange number for a first strike, and the ground radars see nothing yet. Flight time is under 30 minutes.",
   "source": "Satellite early-warning system",
   "confidence": 50,
-  "truthChance": [
-    {
-      "when": {
-        "tension": [85, null]
-      },
-      "chance": 0.3
-    },
-    {
-      "chance": 0.04
+  "truthChance": {
+    "threat": {
+      "base": 0.02,
+      "perPoint": 0.006
     }
-  ],
+  },
+  "reveal": {
+    "true": "It was real: a deliberate strike.",
+    "false": "It was a false alarm."
+  },
   "mapView": {
     "center": [-20, 35],
     "zoom": 1
   },
+  "mapOverlay": "launch-tracks",
   "tracks": {
     "from": [-104, 47],
     "to": [

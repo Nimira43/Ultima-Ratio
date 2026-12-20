@@ -70,5 +70,41 @@
   "annihilation_rus_false_alarm": {
     "title": "Annihilation",
     "text": "The alarm was sunlight on high cloud, as it was in 1983. Your missiles were not. Washington saw them coming, and its doctrine did the rest. There is no epilogue."
+  },
+  "politburo_removed": {
+    "title": "Retired for health reasons",
+    "text": "The Standing Committee met without you. The official announcement thanked you for your service and cited your health. Your successor promised continuity, and the world read it as a change of course. Whatever you began is now someone else’s to finish."
+  },
+  "limited_war_chn": {
+    "title": "Limited nuclear war",
+    "text": "American warheads have struck missile bases in the western desert. Washington says a submarine commander acted without orders and begs you not to answer. Your doctrine says China never uses nuclear weapons first. It says nothing about what comes second."
+  },
+  "detente_chn_false_alarm": {
+    "title": "Détente",
+    "text": "The radars were tracking debris from a failed satellite launch. Because you waited, nothing else happened. Washington, shaken, proposes the crisis hotline Beijing has refused for years. This time, you agree."
+  },
+  "cold_peace_chn_alert": {
+    "title": "Cold peace",
+    "text": "Warheads were mated to missiles for the first time in China’s history. Washington’s satellites saw it, and the Americans raised their own alert. The fault was found by morning, but every capital now knows how fast China can move."
+  },
+  "annihilation_chn_false_alarm": {
+    "title": "Annihilation",
+    "text": "The radars were tracking debris from a failed satellite launch. Your missiles were real. Washington saw them rise, and its doctrine did the rest. There is no epilogue."
+  },
+  "one_warhead": {
+    "title": "One warhead",
+    "text": "A single warhead detonated over a remote military base. Within minutes, your adversary called it an unauthorised launch, and you chose to believe them. For the first time since 1945, a nuclear weapon has gone off in a conflict. You held back. Historians will argue for a century about whether that was wisdom or luck."
+  },
+  "one_warhead_alert": {
+    "title": "One warhead",
+    "text": "A single warhead detonated over a remote military base: an unauthorised launch, your adversary insisted. Your forces were already on full alert, and theirs answered yours. For two days both arsenals stood ready. Then, slowly, they stood down. The world has learned how close an accident comes to a war."
+  },
+  "annihilation_accident": {
+    "title": "Annihilation",
+    "text": "It was one missile, launched by mistake. Your answer was not a mistake: it was everything. Your adversary’s doctrine did the rest. There is no epilogue."
+  },
+  "annihilation_single_false": {
+    "title": "Annihilation",
+    "text": "There was no missile. A fault in the warning system showed one track, and your answer was real. There is no epilogue."
   }
 }

@@ -167,7 +167,10 @@
       "rivalLost": "A Caribbean oil state has cancelled its oil deal with {patron}.",
       "returned": "A Caribbean oil state renews its oil-for-loans deal with {patron}."
     },
-    "onLost": {},
+    "onLost": {
+      "economy": -2,
+      "support": -2
+    },
     "onRivalLost": {
       "tension": -1
     }
@@ -186,7 +189,10 @@
       "rivalLost": "A South-East Asian general has turned on {patron}.",
       "returned": "A South-East Asian general returns the pipelines to {patron}."
     },
-    "onLost": {},
+    "onLost": {
+      "economy": -3,
+      "tension": 1
+    },
     "onRivalLost": {
       "tension": 1
     }
@@ -205,7 +211,9 @@
       "rivalLost": "A Pacific island state has sent {patron}’s police trainers home.",
       "returned": "A Pacific island state welcomes {patron}’s police trainers back."
     },
-    "onLost": {},
+    "onLost": {
+      "support": -2
+    },
     "onRivalLost": {
       "cohesion": 1
     }

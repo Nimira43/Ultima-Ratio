@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_taiwan_drills",
+  "title": "Encircle the island?",
+  "region": "taiwan",
+  "audience": ["china"],
+  "hotspot": "taiwan",
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "After the carrier transit, the Eastern Theatre proposes large exercises around Taiwan: warships and aircraft on every side, and missile tests into the sea. It would rehearse a blockade without declaring one. Markets in Taipei and Tokyo are nervous. The US Navy is close.",
+  "source": "Central Military Commission",
+  "confidence": 85,
+  "truthChance": 0.4,
+  "mapView": {
+    "center": [121, 24],
+    "zoom": 4.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [
+    {
+      "id": "us_intent",
+      "label": "Ask how the Americans will respond",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 70,
+      "positive": "Intercepts suggest the US Navy would sail into the exercise zones.",
+      "negative": "Intercepts suggest Washington will protest and keep its ships outside."
+    }
+  ],
+  "options": [
+    {
+      "id": "full",
+      "label": "Approve the full exercise",
+      "advice": "Commander of the Eastern Theatre: \"Show them the island can be closed whenever we choose.\"",
+      "outcome": {
+        "text": "Warships ring the island for four days. Shipping waits outside the zones; chip prices spike worldwide.",
+        "effects": {
+          "tension": 10,
+          "support": 4,
+          "economy": -2,
+          "hotspots": {
+            "taiwan": 18
+          },
+          "rivals": {
+            "nato": 4
+          },
+          "rung": 5
+        }
+      }
+    },
+    {
+      "id": "limited",
+      "label": "A smaller exercise, no missile tests",
+      "advice": "Chief of the Joint Staff: \"Make the point. Leave them no excuse.\"",
+      "outcome": {
+        "text": "A two-day exercise makes the point. Taipei protests; Washington calls it “unhelpful”.",
+        "effects": {
+          "tension": 4,
+          "support": 2,
+          "hotspots": {
+            "taiwan": 8
+          },
+          "rivals": {
+            "nato": 2
+          },
+          "rung": 4
+        }
+      }
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel it and propose talks on a code of conduct",
+      "advice": "Foreign Minister: \"Our strength is time. Every crisis pushes Taiwan closer to Washington.\"",
+      "outcome": {
+        "text": "The exercise is shelved. Hardliners grumble; foreign investors relax.",
+        "effects": {
+          "tension": -4,
+          "support": -5,
+          "economy": 2,
+          "hotspots": {
+            "taiwan": -10
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "limited",
+  "defaultNote": "If you do not decide, a smaller exercise will go ahead.",
+  "timeoutNote": "A smaller exercise goes ahead."
+}

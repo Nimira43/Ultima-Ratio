@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_senkaku_captain",
+  "title": "A captain arrested",
+  "region": "east_china_sea",
+  "audience": ["china"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Japan’s coast guard has arrested a Chinese fishing captain near islands both countries claim, which China calls the Diaoyu and Japan the Senkaku. He rammed a Japanese patrol boat. Crowds are gathering outside Japanese businesses in three cities.",
+  "source": "Foreign Ministry",
+  "confidence": 95,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [124, 26],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 35,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "rareearth",
+      "label": "Halt rare-earth exports to Japan until he is freed",
+      "advice": "Minister of Commerce: \"Tokyo’s factories run on our minerals.\"",
+      "outcome": {
+        "text": "Japanese factories panic. The captain is freed within a week, and Japan starts looking for other suppliers.",
+        "effects": {
+          "tension": 5,
+          "support": 4,
+          "economy": -1,
+          "rung": 2
+        }
+      }
+    },
+    {
+      "id": "coastguard",
+      "label": "Send coast guard ships into the islands’ waters",
+      "advice": "China Coast Guard commander: \"Show that these waters are administered by China.\"",
+      "outcome": {
+        "text": "Your cutters and Japan’s circle each other for days.",
+        "effects": {
+          "tension": 6,
+          "support": 3,
+          "rivals": {
+            "nato": 3
+          },
+          "rung": 4
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "label": "Negotiate quietly, and calm the protests",
+      "advice": "Foreign Minister: \"Protests get out of hand. Let diplomats bring him home.\"",
+      "outcome": {
+        "text": "The protests are dispersed. The captain comes home a month later.",
+        "effects": {
+          "tension": -2,
+          "support": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "quiet",
+  "defaultNote": "If you do not decide, diplomats will negotiate quietly.",
+  "timeoutNote": "Diplomats negotiate quietly."
+}

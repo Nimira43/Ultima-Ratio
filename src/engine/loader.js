@@ -11,6 +11,7 @@ import bulletinList from '../data/bulletins.json'
 import hotspots from '../data/hotspots.json'
 import strongmen from '../data/strongmen.json'
 import wildcards from '../data/wildcards.json'
+import warnings from '../data/warnings.json'
 import { eventsForSide } from './variants.js'
 
 const eventFiles = import.meta.glob('../data/events/**/*.json', {
@@ -62,6 +63,7 @@ export const DATA = {
   hotspots,
   strongmen,
   wildcards,
+  warnings,
   bulletins: Object.fromEntries(bulletinList.map((b) => [b.id, b])),
   bulletinList,
   files: {

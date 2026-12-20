@@ -40,6 +40,11 @@ export function pick(entries, state) {
 export function resolveChance(chance, state) {
   if (typeof chance === 'number') return chance
   if (Array.isArray(chance)) return pick(chance, state)?.chance ?? 0
+  // Rises with the adversary's hidden preparation for a strike (threat.js)
+  if (chance?.threat) {
+    const { base = 0, perPoint = 0, max = 0.9 } = chance.threat
+    return clamp(base + (state.threat?.prep ?? 0) * perPoint, 0, max)
+  }
   if (chance?.scaleTension) {
     const [from, to] = chance.scaleTension
     const raw = (state.tension - from) / (to - from)

@@ -119,6 +119,55 @@
       "defaultOption": "demand",
       "defaultNote": "If you do not decide, the Foreign Ministry will accept the apology.",
       "timeoutNote": "The Foreign Ministry accepts the apology."
+    },
+    "china": {
+      "title": "Ships under fire in the Red Sea",
+      "source": "Ministry of Transport",
+      "briefing": "Drones from northern Yemen have set a container ship ablaze in the Bab el-Mandeb. Chinese-owned ships have been left alone so far, but Chinese exports to Europe are taking the long way round Africa. China has a naval base in nearby Djibouti.",
+      "options": [
+        {
+          "id": "escort",
+          "label": "Escort Chinese ships from the Djibouti base",
+          "advice": "PLA Navy commander: \"We built the base for this.\"",
+          "outcome": {
+            "text": "Chinese frigates escort Chinese ships. Others ask to join the convoys.",
+            "effects": {
+              "hotspots": {
+                "red_sea": 2
+              },
+              "support": 2,
+              "economy": 1
+            }
+          }
+        },
+        {
+          "id": "tehran",
+          "label": "Ask Tehran to rein in the attacks",
+          "advice": "Foreign Minister: \"Their friends listen to Tehran. Tehran listens to us.\"",
+          "outcome": {
+            "text": "The attacks slow for a while.",
+            "effects": {
+              "hotspots": {
+                "red_sea": -8
+              }
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Stay out; our ships are not being hit",
+          "advice": "Minister of Commerce: \"Europe’s problem is not ours.\"",
+          "outcome": {
+            "text": "China stays out. European governments notice.",
+            "effects": {
+              "economy": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "tehran",
+      "defaultNote": "If you do not decide, Beijing will ask Tehran to rein the attacks in.",
+      "timeoutNote": "Beijing asks Tehran to rein the attacks in."
     }
   }
 }

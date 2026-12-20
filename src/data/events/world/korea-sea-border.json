@@ -136,6 +136,62 @@
       "defaultOption": "restraint",
       "defaultNote": "If you do not decide, Moscow will call for calm.",
       "timeoutNote": "Moscow calls for calm."
+    },
+    "china": {
+      "title": "Shelling on the Korean sea border",
+      "source": "Ministry of State Security",
+      "briefing": "North and South Korea have exchanged artillery fire near their disputed sea border. Washington asks Beijing to call Pyongyang. Pyongyang asks Beijing to blame Seoul.",
+      "options": [
+        {
+          "id": "call",
+          "label": "Call Pyongyang and tell it to stop",
+          "advice": "Director of the Asia Department: \"We are the only call they cannot ignore.\"",
+          "outcome": {
+            "text": "The shelling stops. Washington owes you one.",
+            "effects": {
+              "hotspots": {
+                "korea": -10
+              },
+              "tension": -1,
+              "allies": {
+                "north_korea": -4
+              }
+            }
+          }
+        },
+        {
+          "id": "blame",
+          "label": "Blame the American-led exercises",
+          "advice": "Foreign Minister: \"Every crisis there starts with their drills.\"",
+          "outcome": {
+            "text": "Pyongyang is pleased. Seoul is not.",
+            "effects": {
+              "hotspots": {
+                "korea": 4
+              },
+              "allies": {
+                "north_korea": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "calm",
+          "label": "Call on both sides to stay calm",
+          "advice": "Foreign Minister: \"Say little.\"",
+          "outcome": {
+            "text": "A short statement. Nothing changes.",
+            "effects": {
+              "hotspots": {
+                "korea": -2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "calm",
+      "defaultNote": "If you do not decide, Beijing will call for calm.",
+      "timeoutNote": "Beijing calls for calm."
     }
   }
 }

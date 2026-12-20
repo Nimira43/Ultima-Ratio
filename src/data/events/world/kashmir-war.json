@@ -122,6 +122,68 @@
       "defaultOption": "abstain",
       "defaultNote": "If you do not decide, Russia will abstain at the UN.",
       "timeoutNote": "Russia abstains at the UN."
+    },
+    "china": {
+      "title": "War between India and Pakistan",
+      "source": "Central Military Commission",
+      "briefing": "India and Pakistan are at war. Pakistani lines are breaking and its army chief speaks of using \"every weapon\". Islamabad invokes its friendship with Beijing and asks for help. Indian troops are also facing yours along the Himalayan border.",
+      "options": [
+        {
+          "id": "demand",
+          "label": "Join Washington and Moscow in demanding a ceasefire",
+          "advice": "Foreign Minister: \"For once, all three want the same thing.\"",
+          "outcome": {
+            "text": "The three capitals speak with one voice. Delhi halts.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -25
+              },
+              "tension": -4,
+              "allies": {
+                "pakistan": -2
+              }
+            }
+          }
+        },
+        {
+          "id": "border",
+          "label": "Move troops to the Himalayan border to tie India down",
+          "advice": "Commander of the Western Theatre: \"India cannot fight on two fronts.\"",
+          "outcome": {
+            "text": "Indian divisions are pulled north. Pakistan breathes; the world gasps.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -10
+              },
+              "tension": 8,
+              "allies": {
+                "pakistan": 8
+              },
+              "rung": 5
+            }
+          }
+        },
+        {
+          "id": "supply",
+          "label": "Resupply Pakistan with weapons",
+          "advice": "Minister of National Defence: \"Help it hold the line, so it never needs its last resort.\"",
+          "outcome": {
+            "text": "Chinese cargo planes land in Pakistan. Delhi calls it entering the war.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 4
+              },
+              "tension": 6,
+              "allies": {
+                "pakistan": 6
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "demand",
+      "defaultNote": "If you do not decide, China will join the call for a ceasefire.",
+      "timeoutNote": "China joins the call for a ceasefire."
     }
   }
 }
