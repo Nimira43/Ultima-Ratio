@@ -64,7 +64,9 @@ export function advanceClock(clock, realMs) {
 export function togglePause(clock, now) {
   if (clock.ironClock) return false
   if (clock.paused) {
-    clock.pausedMs += now - clock.pauseStartedAt
+    // A game loaded from a save starts paused; that wait is not the player's pause
+    if (!clock.freePause) clock.pausedMs += now - clock.pauseStartedAt
+    clock.freePause = false
     clock.paused = false
   } else {
     clock.paused = true

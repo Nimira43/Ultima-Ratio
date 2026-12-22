@@ -190,8 +190,6 @@ Most launch warnings in history were faults, and so are most of the game's. But 
 - **One missile.** A new crisis for each side: a single missile, which could be a fault or a real launch nobody ordered (about 15% real). The hotline matters here: the other side will tell you. Holding back at a real one is survivable (the _One warhead_ ending); answering it with everything is not.
 - **The truth comes out.** The final report says what each warning really was.
 
-In simulated 150-day NATO games, warnings out of a calm sky were real 2% of the time and those after preparation 54%; three in four warning signs were genuine.
-
 ## US electoral calendar
 
 `src/engine/calendar.js`. Your president is in a first term. The election falls on the first Tuesday after the first Monday in November of the next presidential year: 7 November 2028 for a game started today. The top bar counts down, and the feed reminds you at 180, 90, 30, 7 and 1 days.
@@ -203,8 +201,6 @@ In simulated 150-day NATO games, warnings out of a calm sky were real 2% of the 
 ## Indecision
 
 Letting a card's timer run out applies the side's `rules.indecision` effects (NATO: support −4, tension +4, firm allies −4, cautious −2) and adds one point of director **pressure**. Each point makes crises 50% more likely and fades over about four days. Lasting détente also now needs support of at least 40 and cohesion of at least 55, so a peace you can't sustain doesn't count.
-
-In simulated campaigns over 150 game days, a player who never decides no longer reaches détente on either side (0 of 80 runs; it was 63 for NATO). Those runs end in cold peace or carry on, while a Russian player who takes the moderate option reaches détente in 73 of 80.
 
 **Pacing**, measured over 60 simulated 90-day campaigns per side (real seconds of waiting between one card closing and the next opening): NATO median 20 s, 90% under 29 s; Russia median 25 s, 90% under 57 s. Before the change, 28% of NATO gaps were under 15 s and the longest drought was over half an hour.
 
@@ -220,10 +216,16 @@ The game is set in an **alternate present**: real countries, alliances and fault
 
 **Wildcard states** (`wildcards.json`) appear on the map with whom they lean towards and a one-line note.
 
-In 150-day simulated campaigns, a regional war broke out in roughly one NATO game in six (mostly the Gulf, after hawkish choices) and rarely for Russia; a bargain broke in about one game in five.
+## Saving
+
+**Save** in the top bar opens three save slots; the world waits while the panel is open. The game also autosaves to one slot after every decision and once a game day, and **Continue** on the title screen lists every save. A loaded game arrives paused so you can get your bearings (that wait does not count as a pause in the final report). Saves can be exported to a JSON file and loaded from one, which also works where the browser will not keep them.
+
+A save holds the whole game (`src/save.js`): the simulation state, with its Sets, Maps and infinities encoded; the open crisis card, stored by event id and rebound to the current data on load; and the last 80 feed items. Events that no longer exist are dropped from a save's schedule. A game saved and reloaded runs on identically: the same 60 further days, to the byte, in a seeded test for all three sides. A save is 3–7 KB.
+
+An **Iron Clock** game has no Save button: only its autosave, which lets you return to an interrupted game but never go back. A finished game's autosave is removed.
 
 ## Next
 
-- **Save anywhere**, as the design document promised.
+- **Middle powers**: the UK, then Belarus and Pakistan, built on one framework (the letter of last resort, standing with your patron, your own home front).
 - **Standing**: how the world sees each country, as something events can move (Rwanda's story).
 - More of each campaign, so long games repeat less.

@@ -19,6 +19,17 @@ import {
 } from './clock.js'
 import { DATA, useSide } from './engine/loader.js'
 import { hotspotWord, loyaltyWord, reviewWorld } from './engine/world.js'
+import {
+  AUTO_SLOT,
+  MANUAL_SLOTS,
+  decodeGame,
+  deleteSlot,
+  encodeGame,
+  listSaves,
+  readSlot,
+  storageWorks,
+  writeSlot,
+} from './save.js'
 import { validate } from './engine/validate.js'
 import { resolveChance } from './engine/conditions.js'
 import { applyEffects, applyOutcome, outcomeFor } from './engine/effects.js'
@@ -70,6 +81,8 @@ const el = {
   toast: $('#toast'),
   screen: $('#screen'),
   canvas: $('#map'),
+  save: $('#save'),
+  savePanel: $('#save-panel'),
 }
 
 const map = createMap(el.canvas, DATA)
@@ -123,6 +136,10 @@ function newState(side, ironClock) {
     endAt: null,
     endingChoices: null,
     simCarry: 0,
+    // Identifies this game across its saves; the feed is kept so a save can restore it
+    gameId: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+    feedLog: [],
+    lastAutosaveAt: 0,
   }
   useSide(scenario.side)
   initSim(s, DATA)
@@ -187,6 +204,8 @@ function update(realMs) {
   }
   if (state.phase === 'playing' && now - state.estimateAt >= 360)
     refreshEstimate()
+  if (state.phase === 'playing' && now - state.lastAutosaveAt >= 24 * 60)
+    autosave()
   updateBand()
 }
 
@@ -300,6 +319,7 @@ function resolveCard(optionId, timedOut) {
   el.cardLayer.innerHTML = ''
   // A decision can push a flashpoint over the edge, or calm a war
   reviewWorld(state, DATA, logSim)
+  queueMicrotask(autosave)
   if (timedOut)
     pushFeed({
       kind: 'system',
@@ -390,11 +410,20 @@ function pushFeed(entry) {
   ]
     .filter(Boolean)
     .join(' · ')
-  const li = document.createElement('li')
-  li.className = `feed-item ${entry.kind || 'report'}`
-  li.innerHTML = `<div class="feed-meta">${meta}</div><div class="feed-text">${entry.text}</div>`
-  el.feed.prepend(li)
+  const item = { kind: entry.kind || 'report', meta, text: entry.text }
+  state.feedLog.push(item)
+  if (state.feedLog.length > FEED_KEEP) state.feedLog.shift()
+  el.feed.prepend(feedItem(item))
   sound.click()
+}
+
+const FEED_KEEP = 80
+
+function feedItem({ kind, meta, text }) {
+  const li = document.createElement('li')
+  li.className = `feed-item ${kind}`
+  li.innerHTML = `<div class="feed-meta">${meta}</div><div class="feed-text">${text}</div>`
+  return li
 }
 
 function showBanner(text, band) {
@@ -691,7 +720,7 @@ function frame(now) {
   // Clamped: the first frame after starting a game can report a time before it began
   const realMs = clamp(now - last, 0, 100)
   last = now
-  if (state?.phase === 'playing') update(realMs)
+  if (state?.phase === 'playing' && el.savePanel.hidden) update(realMs)
   if (state && state.phase !== 'ended') {
     renderTopbar()
     renderStatus()
@@ -712,6 +741,8 @@ function dataErrorsHtml() {
 
 function showIntro() {
   state = null
+  el.save.hidden = true
+  closeSavePanel()
   el.feed.innerHTML = ''
   el.cardLayer.innerHTML = ''
   el.pauseOverlay.hidden = true
@@ -732,11 +763,12 @@ function showIntro() {
       ${dataErrorsHtml()}
       <h1>Ultima Ratio</h1>
       <p class="subtitle">A simulation of the Third World War · Prototype</p>
+      ${continueHtml()}
       <div class="sides">${sides}</div>
       <p id="side-intro">${DATA.powers[chosenSide].intro}</p>
       <p>The clock is running. When danger rises, time slows down. Every crisis has a deadline, and if you do not decide, your government will decide for you.</p>
       <p class="muted">Press Space to pause. Real leaders cannot.</p>
-      <label class="iron"><input type="checkbox" id="iron" /> Iron Clock: play without a pause button</label>
+      <label class="iron"><input type="checkbox" id="iron" /> Iron Clock: no pause button, and no saves to go back to (the game autosaves as you play)</label>
       <button id="begin" class="primary">Take office</button>
       <p class="disclaimer">This is a work of fiction set in an alternate present: real countries and alliances, but invented people and events. It is not today’s news, and its scenarios are not predictions.</p>
     </div>`
@@ -748,25 +780,214 @@ function showIntro() {
       b.classList.toggle('chosen', b === btn)
     $('#side-intro').textContent = DATA.powers[chosenSide].intro
   })
+  el.screen.querySelector('.continue')?.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-act]')?.dataset.act
+    const slot = e.target.closest('[data-slot]')?.dataset.slot
+    if (act === 'import') return importSave()
+    if (!slot) return
+    sound.unlock()
+    if (act === 'load') loadGame(readSlot(slot))
+    if (act === 'delete') {
+      deleteSlot(slot)
+      showIntro()
+    }
+  })
   $('#begin').addEventListener('click', () => {
     sound.unlock()
     start(chosenSide, $('#iron').checked)
   })
 }
 
+function continueHtml() {
+  const saves = listSaves()
+  const rows = saves.map((s) => saveRow(s, { load: true })).join('')
+  return `
+    <section class="continue">
+      ${saves.length ? `<h3>Continue</h3>${rows}` : ''}
+      <button data-act="import" class="link">Load a saved game from a file</button>
+    </section>`
+}
+
 function start(side, ironClock) {
   state = newState(side, ironClock)
-  map.setSide(side)
-  statusCache.clear()
-  buildStatus()
-  el.screen.hidden = true
-  el.screen.innerHTML = ''
+  enterGame()
   refreshEstimate()
   pushFeed({
     kind: 'system',
     text: 'You take the oath of office. Your first intelligence briefing is waiting.',
   })
+  autosave()
   last = performance.now()
+}
+
+// Shared by a new game and a loaded one
+function enterGame() {
+  useSide(state.side)
+  map.setSide(state.side)
+  statusCache.clear()
+  buildStatus()
+  el.feed.innerHTML = ''
+  el.cardLayer.innerHTML = ''
+  el.screen.hidden = true
+  el.screen.innerHTML = ''
+  closeSavePanel()
+  // Iron Clock games have no manual saves: no going back
+  el.save.hidden = state.clock.ironClock
+}
+
+// ---------- saving ----------
+
+function saveMeta(label) {
+  const power = DATA.powers[state.side]
+  return {
+    label,
+    gameId: state.gameId,
+    side: state.side,
+    sideName: power.name,
+    leader: power.leaderTitle,
+    gameDate: gameDate(state.clock).getTime(),
+    minutes: state.clock.minutes,
+    tension: state.estimate,
+    ironClock: state.clock.ironClock,
+    savedAt: Date.now(),
+  }
+}
+
+function autosave() {
+  if (!state || state.phase !== 'playing') return
+  state.lastAutosaveAt = state.clock.minutes
+  writeSlot(AUTO_SLOT, encodeGame(state, saveMeta('Autosave')))
+}
+
+function dropAutosave() {
+  const auto = listSaves().find((s) => s.slot === AUTO_SLOT)
+  if (auto?.meta.gameId === state.gameId) deleteSlot(AUTO_SLOT)
+}
+
+function saveTo(slot) {
+  const label = `Slot ${MANUAL_SLOTS.indexOf(slot) + 1}`
+  const ok = writeSlot(slot, encodeGame(state, saveMeta(label)))
+  showToast(
+    ok
+      ? `Game saved to ${label}.`
+      : 'This browser would not store the save. Export it to a file instead.',
+  )
+  if (ok) closeSavePanel()
+  else renderSavePanel()
+}
+
+function exportSave() {
+  const text = encodeGame(state, saveMeta('Exported'))
+  const blob = new Blob([text], { type: 'application/json' })
+  const a = document.createElement('a')
+  const day = gameDate(state.clock).toISOString().slice(0, 10)
+  a.href = URL.createObjectURL(blob)
+  a.download = `ultima-ratio-${state.side}-${day}.json`
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+
+function loadGame(text) {
+  let loaded
+  try {
+    loaded = decodeGame(text, eventsFor(JSON.parse(text)?.state?.side))
+  } catch (err) {
+    showToast(
+      err instanceof SyntaxError ? 'That file is not a save.' : err.message,
+    )
+    return
+  }
+  state = loaded.state
+  enterGame()
+  for (const item of state.feedLog) el.feed.prepend(feedItem(item))
+  if (state.card) renderCard()
+  // Arrive paused, to get your bearings, unless this is an Iron Clock game
+  const { clock } = state
+  if (!clock.ironClock && !clock.paused) {
+    clock.paused = true
+    clock.freePause = true
+    clock.pauseStartedAt = performance.now()
+  } else if (clock.paused) clock.pauseStartedAt = performance.now()
+  showToast(
+    clock.ironClock
+      ? 'Game loaded. The clock is running.'
+      : 'Game loaded. Press Space when you are ready.',
+  )
+  last = performance.now()
+}
+
+// The events a side plays, without switching the current game over to it
+function eventsFor(side) {
+  if (!DATA.powers[side])
+    throw new Error('This save is for a side this version does not know.')
+  useSide(side)
+  return DATA.events
+}
+
+const fmtSaved = (ms) =>
+  new Date(ms).toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+
+function saveRow({ slot, meta }, { load, overwrite }) {
+  return `
+    <div class="save-row" data-slot="${slot}">
+      <div class="save-what">
+        <strong>${meta.label}${meta.ironClock ? ' · Iron Clock' : ''}</strong>
+        <span>${meta.sideName} · ${fmtDate(new Date(meta.gameDate))} · ${fmtGameSpan(meta.minutes)} in office</span>
+        <small>Saved ${fmtSaved(meta.savedAt)}</small>
+      </div>
+      <div class="save-actions">
+        ${load ? '<button data-act="load">Continue</button>' : ''}
+        ${overwrite ? '<button data-act="save">Overwrite</button>' : ''}
+        <button data-act="delete" class="quiet" title="Delete this save">✕</button>
+      </div>
+    </div>`
+}
+
+function renderSavePanel() {
+  const saves = Object.fromEntries(listSaves().map((s) => [s.slot, s]))
+  const slots = MANUAL_SLOTS.map((slot, i) =>
+    saves[slot]
+      ? saveRow(saves[slot], { overwrite: true })
+      : `<div class="save-row empty" data-slot="${slot}"><div class="save-what"><strong>Slot ${i + 1}</strong><span>Empty</span></div><div class="save-actions"><button data-act="save">Save here</button></div></div>`,
+  ).join('')
+  el.savePanel.innerHTML = `
+    <div class="save-box">
+      <h2>Save game</h2>
+      <p class="muted">The world waits while you choose.</p>
+      ${storageWorks() ? slots : '<p class="warn">This browser will not keep saves here. Export the game to a file instead.</p>'}
+      <div class="save-foot">
+        <button data-act="export">Export to a file</button>
+        <button data-act="close" class="primary">Back to the crisis</button>
+      </div>
+    </div>`
+}
+
+function openSavePanel() {
+  if (!state || state.phase !== 'playing' || state.clock.ironClock) return
+  renderSavePanel()
+  el.savePanel.hidden = false
+}
+
+function closeSavePanel() {
+  el.savePanel.hidden = true
+  el.savePanel.innerHTML = ''
+  last = performance.now()
+}
+
+function importSave() {
+  const input = document.createElement('input')
+  input.type = 'file'
+  input.accept = '.json,application/json'
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0]
+    if (file) loadGame(await file.text())
+  })
+  input.click()
 }
 
 function electionLine() {
@@ -780,12 +1001,14 @@ function finish(ending) {
   const { clock } = state
   if (clock.paused) togglePause(clock, performance.now())
   state.phase = 'ended'
+  dropAutosave()
   state.card = null
   el.cardLayer.innerHTML = ''
   el.pauseOverlay.hidden = true
 
   let pauses
-  if (clock.ironClock) pauses = 'Iron Clock: you played without a pause button.'
+  if (clock.ironClock)
+    pauses = 'Iron Clock: you played without a pause button or a way back.'
   else if (clock.pauseCount === 0)
     pauses = 'You never paused. Neither do real leaders.'
   else {
@@ -827,6 +1050,18 @@ function finish(ending) {
 // ---------- input ----------
 
 el.pause.addEventListener('click', onPause)
+el.save.addEventListener('click', openSavePanel)
+el.savePanel.addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act
+  const slot = e.target.closest('[data-slot]')?.dataset.slot
+  if (act === 'close') closeSavePanel()
+  if (act === 'export') exportSave()
+  if (act === 'save' && slot) saveTo(slot)
+  if (act === 'delete' && slot) {
+    deleteSlot(slot)
+    renderSavePanel()
+  }
+})
 el.skip.addEventListener('click', onSkip)
 el.speeds.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-speed]')
@@ -847,6 +1082,8 @@ el.cardLayer.addEventListener('click', (e) => {
   if (option) resolveCard(option.dataset.option, false)
 })
 window.addEventListener('keydown', (e) => {
+  if (e.code === 'Escape' && !el.savePanel.hidden) return closeSavePanel()
+  if (!el.savePanel.hidden) return
   if (e.code !== 'Space' || !state || state.phase !== 'playing') return
   e.preventDefault()
   onPause()
