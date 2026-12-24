@@ -229,5 +229,61 @@
     "lat": 22,
     "dx": 9,
     "dy": 14
+  },
+  "faslane": {
+    "label": "Faslane",
+    "lon": -4.8,
+    "lat": 56.07,
+    "dx": 9,
+    "dy": 14
+  },
+  "giuk_gap": {
+    "label": "GIUK Gap",
+    "lon": -15,
+    "lat": 63,
+    "dx": 9,
+    "dy": 14
+  },
+  "fairford": {
+    "label": "RAF Fairford",
+    "lon": -1.79,
+    "lat": 51.68,
+    "dx": -104,
+    "dy": 14
+  },
+  "estonia": {
+    "label": "Tapa, Estonia",
+    "lon": 25.9,
+    "lat": 59.3,
+    "dx": 9,
+    "dy": -8
+  },
+  "akrotiri": {
+    "label": "RAF Akrotiri",
+    "lon": 32.98,
+    "lat": 34.59,
+    "dx": 9,
+    "dy": 14
+  },
+  "london": {
+    "label": "London",
+    "lon": -0.12,
+    "lat": 51.5,
+    "dx": 9,
+    "dy": 14
+  },
+  "shetland_cables": {
+    "label": "West of Shetland",
+    "lon": -3,
+    "lat": 60.5,
+    "dx": 9,
+    "dy": -8
+  },
+  "fylingdales": {
+    "label": "Fylingdales",
+    "lon": -0.67,
+    "lat": 54.36,
+    "dx": 9,
+    "dy": -8
   }
 }

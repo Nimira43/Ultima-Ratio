@@ -168,6 +168,56 @@
       "defaultOption": "pay",
       "defaultNote": "If you do not decide, the owners will pay.",
       "timeoutNote": "The owners pay the ransom."
+    },
+    "uk": {
+      "title": "Pirates seize a cargo ship",
+      "source": "Permanent Joint Headquarters",
+      "briefing": "Pirates have seized a bulk carrier off Somalia with three British sailors among its crew. A Royal Navy frigate and a Special Boat Service team are within range. American and Chinese warships are nearby too.",
+      "options": [
+        {
+          "id": "sbs",
+          "label": "Send in the Special Boat Service",
+          "advice": "Chief of the Defence Staff: \"The team is ready and the night is dark.\"",
+          "ifTrue": {
+            "text": "The SBS retakes the ship without a shot fired. The story leads every bulletin.",
+            "effects": {
+              "support": 5
+            }
+          },
+          "ifFalse": {
+            "text": "The assault turns into a firefight. A crew member is killed.",
+            "effects": {
+              "support": -6
+            }
+          }
+        },
+        {
+          "id": "ransom",
+          "label": "Let the owners negotiate",
+          "advice": "Foreign Secretary: \"Bring them home safely, however long it takes.\"",
+          "outcome": {
+            "text": "The crew comes home after a month.",
+            "effects": {
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "joint",
+          "label": "Ask the American ship to lead",
+          "advice": "Defence Secretary: \"Their ship is closer and better equipped.\"",
+          "outcome": {
+            "text": "The Americans lead a successful rescue. British sailors thank the US Navy on camera.",
+            "effects": {
+              "standing": 3,
+              "support": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "ransom",
+      "defaultNote": "If you do not decide, the owners will negotiate.",
+      "timeoutNote": "The owners negotiate."
     }
   }
 }

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_intel_cut",
+  "title": "Washington pulls back",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "The United States has quietly restricted the intelligence it shares with Britain on Russia. Officials in Washington say it is temporary. The Joint Intelligence Committee says Britain is now partly blind.",
+  "source": "Joint Intelligence Committee",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-30, 45],
+    "zoom": 1.6
+  },
+  "conditions": {
+    "standing": [null, 32]
+  },
+  "weight": 3,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "buy",
+      "label": "Buy more American weapons",
+      "advice": "Defence Secretary: \"Nothing repairs a friendship like a large order.\"",
+      "outcome": {
+        "text": "The order is announced. Washington restores access within weeks.",
+        "effects": {
+          "standing": 12,
+          "economy": -4
+        }
+      }
+    },
+    {
+      "id": "promise",
+      "label": "Promise to back Washington in the next crisis",
+      "advice": "National Security Adviser: \"Tell them they can count on us. Then mean it.\"",
+      "outcome": {
+        "text": "Washington accepts the promise. It will expect you to keep it.",
+        "effects": {
+          "standing": 8,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "europe",
+      "label": "Lean on European partners instead",
+      "advice": "Foreign Secretary: \"Paris and Berlin have intelligence too.\"",
+      "outcome": {
+        "text": "Paris and Berlin step in, partly. Washington notices.",
+        "effects": {
+          "standing": -5,
+          "support": 2,
+          "allies": {
+            "france": 6,
+            "germany": 5
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "promise",
+  "defaultNote": "If you do not decide, London will promise to back Washington next time.",
+  "timeoutNote": "London promises to back Washington next time."
+}

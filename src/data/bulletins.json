@@ -860,5 +860,147 @@
     },
     "repeatable": true,
     "repeatAfterDays": 12
+  },
+  {
+    "id": "uk_pmqs",
+    "text": "A bruising Prime Minister’s Questions. Backbenchers on both sides ask why Britain is following Washington so closely.",
+    "src": "House of Commons",
+    "conf": "medium",
+    "effects": {
+      "support": -2
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_poll",
+    "text": "A poll shows the public evenly split on whether Britain should take part in any American-led strikes.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "support": -1
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_gilts",
+    "text": "Gilt yields climb as investors weigh the risk of war in Europe.",
+    "src": "Bank of England",
+    "conf": "medium",
+    "effects": {
+      "economy": -2
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14,
+    "conditions": {
+      "tension": [45, null]
+    }
+  },
+  {
+    "id": "uk_state_dept",
+    "text": "The US Secretary of State calls Britain “our most reliable ally” on a visit to London.",
+    "src": "Foreign Office",
+    "conf": "high",
+    "effects": {
+      "standing": 3,
+      "support": 1
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_congress",
+    "text": "A US senator complains that Europeans, Britain included, “talk tough and pay little”.",
+    "src": "Washington embassy",
+    "conf": "medium",
+    "effects": {
+      "standing": -3
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_paris",
+    "text": "The French President proposes a joint Franco-British nuclear consultation group. Washington is not consulted.",
+    "src": "Foreign Office",
+    "conf": "medium",
+    "effects": {
+      "standing": -2,
+      "allies": {
+        "france": 4
+      }
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_cables",
+    "text": "A Russian “research” ship is spotted loitering over undersea cables in the Irish Sea.",
+    "src": "Royal Navy",
+    "conf": "medium",
+    "effects": {
+      "tension": 1
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_recruit",
+    "text": "Army recruitment falls short of target for the sixth year. The Defence Secretary asks for more money.",
+    "src": "Ministry of Defence",
+    "conf": "medium",
+    "effects": {
+      "support": -1
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_fylingdales",
+    "text": "Fylingdales radar station completes an upgrade, with American funding.",
+    "src": "Ministry of Defence",
+    "conf": "high",
+    "effects": {
+      "standing": 1
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
+  },
+  {
+    "id": "uk_protest",
+    "text": "Tens of thousands march in London against British involvement in any war.",
+    "src": "Metropolitan Police",
+    "conf": "medium",
+    "effects": {
+      "support": -2
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14,
+    "conditions": {
+      "tension": [50, null]
+    }
+  },
+  {
+    "id": "uk_nhs",
+    "text": "Hospital waiting lists dominate the news. Defence barely gets a mention.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "support": 1
+    },
+    "audience": ["uk"],
+    "repeatable": true,
+    "repeatAfterDays": 14
   }
 ]

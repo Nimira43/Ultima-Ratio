@@ -106,5 +106,56 @@
   "annihilation_single_false": {
     "title": "Annihilation",
     "text": "There was no missile. A fault in the warning system showed one track, and your answer was real. There is no epilogue."
+  },
+  "no_confidence": {
+    "title": "No confidence",
+    "text": "The House of Commons voted that it had no confidence in His Majesty’s Government, which is to say in you. You went to the Palace that evening. Your successor promised steadiness, and in Washington, Moscow and Beijing the clocks kept running without you."
+  },
+  "uk_annihilation": {
+    "title": "The letter",
+    "letterOpened": true,
+    "text": "Britain is gone. In the Atlantic, a submarine captain opened the safe and found no letter from you at all.",
+    "byFlag": {
+      "letter_retaliate": "uk_letter_retaliate",
+      "letter_restraint": "uk_letter_restraint",
+      "letter_ally": "uk_letter_ally",
+      "letter_captain": "uk_letter_captain"
+    }
+  },
+  "uk_letter_retaliate": {
+    "title": "The letter",
+    "letterOpened": true,
+    "text": "Britain is gone. Days later, deep in the Atlantic, a submarine captain and his executive officer opened the safe and read the letter you wrote on your first day in office: retaliate. They did. Whether that was justice or only the last act of a dead government, there is no one left in London to ask."
+  },
+  "uk_letter_restraint": {
+    "title": "The letter",
+    "letterOpened": true,
+    "text": "Britain is gone. Days later, deep in the Atlantic, a submarine captain opened the safe and read the letter you wrote on your first day in office: do not retaliate. The submarine surfaced weeks later in a friendly port, its missiles unfired. Britain’s last decision was to add nothing to the dead."
+  },
+  "uk_letter_ally": {
+    "title": "The letter",
+    "letterOpened": true,
+    "text": "Britain is gone. Days later, deep in the Atlantic, a submarine captain opened the safe and read the letter you wrote on your first day in office: place yourself under the command of an ally, if one survives. One did. The last British decision of the war was made in another country’s capital, as so many before it had been."
+  },
+  "uk_letter_captain": {
+    "title": "The letter",
+    "letterOpened": true,
+    "text": "Britain is gone. Days later, deep in the Atlantic, a submarine captain opened the safe and read the letter you wrote on your first day in office: use your own judgement. You left the hardest decision in history to a stranger in a steel hull. What the captain chose, no one in Britain will ever know."
+  },
+  "uk_annihilation_launch": {
+    "title": "Annihilation",
+    "text": "You ordered the launch yourself. There was no letter to open: the decision was yours, and it was made in the minutes you had. Moscow’s answer took no longer. There is no epilogue."
+  },
+  "uk_annihilation_false_alarm": {
+    "title": "Annihilation",
+    "text": "The radar returns at Fylingdales were a fault. Your order was real. From a submarine in the Atlantic, Britain fired first, and the world answered. There is no epilogue."
+  },
+  "detente_uk_false_alarm": {
+    "title": "Détente",
+    "text": "Fylingdales had tracked a fault. Because you waited, nothing else happened, and the shaken capitals of the world agreed, for once, to talk. Britain did not end the danger. It only declined to make it worse, which is sometimes all a middle power can do."
+  },
+  "cold_peace_uk_alert": {
+    "title": "Cold peace",
+    "text": "Your submarine was ordered to readiness, and Moscow’s satellites saw the bombers at Fairford scrambled. The alarm was a fault, traced by morning. Britain had shown it would not hesitate, and every other capital noted how close a mistake in Yorkshire had come to ending the world."
   }
 }

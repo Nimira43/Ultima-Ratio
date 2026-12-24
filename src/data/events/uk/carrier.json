@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_carrier_pacific",
+  "title": "A carrier for the Pacific",
+  "region": "south_china_sea",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Washington asks Britain to send its aircraft carrier group to the South China Sea for a freedom-of-navigation patrol. Beijing has warned that any “outside” navy will be shadowed and treated as hostile. The Royal Navy has one carrier ready, and Europe is tense.",
+  "source": "Washington embassy",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [100, 15],
+    "zoom": 2
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "send",
+      "label": "Send the carrier group",
+      "advice": "Defence Secretary: \"Global Britain means turning up.\"",
+      "outcome": {
+        "text": "The carrier sails east. Beijing protests; Washington is delighted.",
+        "effects": {
+          "standing": 10,
+          "tension": 3,
+          "economy": -1,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "indian",
+      "label": "Send it to the Indian Ocean only",
+      "advice": "Foreign Secretary: \"Show willing without sailing into a quarrel.\"",
+      "outcome": {
+        "text": "The carrier exercises with India and Australia. Washington says it is a start.",
+        "effects": {
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "decline",
+      "label": "Keep it in European waters",
+      "advice": "First Sea Lord: \"We have one carrier. Europe needs it more.\"",
+      "outcome": {
+        "text": "Washington accepts, but notes it.",
+        "effects": {
+          "standing": -8,
+          "allies": {
+            "norway": 2,
+            "estonia": 2
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "indian",
+  "defaultNote": "If you do not decide, the carrier will go to the Indian Ocean only.",
+  "timeoutNote": "The carrier goes to the Indian Ocean only."
+}

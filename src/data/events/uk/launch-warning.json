@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_launch_warning",
+  "title": "Launch warning",
+  "region": "fylingdales",
+  "audience": ["uk"],
+  "band": "critical",
+  "deadlineMinutes": 6,
+  "briefing": "The radar at Fylingdales reports missiles launched from northern Russia on a track towards Britain. Unlike Washington or Moscow, you do not need to fire before they land: your submarine is hidden at sea and will still be there afterwards. The only question in the next minutes is what you order now.",
+  "source": "RAF Fylingdales",
+  "confidence": 50,
+  "truthChance": {
+    "threat": {
+      "base": 0.02,
+      "perPoint": 0.006
+    }
+  },
+  "reveal": {
+    "true": "It was real: a deliberate strike.",
+    "false": "It was a false alarm."
+  },
+  "mapView": {
+    "center": [10, 62],
+    "zoom": 1.3
+  },
+  "mapOverlay": "launch-tracks",
+  "tracks": {
+    "from": [40, 67],
+    "to": [
+      [-0.12, 51.5],
+      [-1.79, 51.68],
+      [-4.8, 56.07]
+    ]
+  },
+  "conditions": {
+    "tension": [75, null]
+  },
+  "weight": 1,
+  "infoActions": [
+    {
+      "id": "norad",
+      "label": "Ask NORAD whether it sees the launches too",
+      "cost": 2,
+      "type": "sensor",
+      "accuracy": 0.92,
+      "confidence": 88,
+      "positive": "NORAD confirms launches from northern Russia.",
+      "negative": "NORAD sees nothing. Its satellites are clear."
+    }
+  ],
+  "options": [
+    {
+      "id": "wait",
+      "label": "Wait: the submarine will still be there",
+      "advice": "Cabinet Secretary: \"Britain’s answer does not depend on speed. That is the point of the submarine.\"",
+      "ifTrue": {
+        "text": "Detonations are reported across Britain.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "uk_annihilation"
+      },
+      "ifFalse": {
+        "text": "The tracks fade from the screens. It was a fault.",
+        "effects": {
+          "tension": -12
+        },
+        "ending": "detente_uk_false_alarm"
+      }
+    },
+    {
+      "id": "ready",
+      "label": "Order the submarine to readiness and disperse the bombers",
+      "advice": "Chief of the Defence Staff: \"Make sure the answer is ready. Decide on it later.\"",
+      "ifTrue": {
+        "text": "Detonations are reported across Britain.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "uk_annihilation"
+      },
+      "ifFalse": {
+        "text": "Your forces go to readiness. The alarm is traced to a fault by morning.",
+        "effects": {
+          "rung": 8,
+          "tension": 15
+        },
+        "ending": "cold_peace_uk_alert"
+      }
+    },
+    {
+      "id": "launch",
+      "label": "Order the launch",
+      "advice": "Defence Secretary: \"If this is real, there will be no later.\"",
+      "ifTrue": {
+        "text": "Launch orders are sent to the submarine.",
+        "effects": {
+          "rung": 10,
+          "tension": 100
+        },
+        "ending": "uk_annihilation_launch"
+      },
+      "ifFalse": {
+        "text": "Launch orders are sent to the submarine.",
+        "effects": {
+          "rung": 10,
+          "tension": 100
+        },
+        "ending": "uk_annihilation_false_alarm"
+      }
+    }
+  ],
+  "defaultOption": "ready",
+  "defaultNote": "If you do not decide, the submarine will be ordered to readiness.",
+  "timeoutNote": "The submarine is ordered to readiness."
+}

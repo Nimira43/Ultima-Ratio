@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_boat_trailed",
+  "title": "Is the deterrent being followed?",
+  "region": "giuk_gap",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Since 1969 one British submarine carrying Trident missiles has always been at sea, hidden. A patrol aircraft has picked up faint signals suggesting a Russian submarine may be trailing it in the North Atlantic. If the boat can be followed, it can be sunk, and the deterrent is not a deterrent. The Royal Navy has one frigate and two aircraft free.",
+  "source": "Royal Navy, Northwood",
+  "confidence": 55,
+  "truthChance": 0.5,
+  "reveal": {
+    "true": "It was real: a Russian submarine had been trailing the boat.",
+    "false": "There was no Russian submarine."
+  },
+  "mapView": {
+    "center": [-12, 60],
+    "zoom": 3.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "infoActions": [
+    {
+      "id": "signal",
+      "label": "Signal the boat to listen (it must come shallower to receive)",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 65,
+      "positive": "The boat reports a faint, matching contact astern.",
+      "negative": "The boat hears nothing behind it."
+    }
+  ],
+  "options": [
+    {
+      "id": "evade",
+      "label": "Order the boat deep and away, alone",
+      "advice": "First Sea Lord: \"The boat knows how to disappear. Let it.\"",
+      "ifTrue": {
+        "text": "The boat slips away into deep water. Whatever was behind it loses contact.",
+        "effects": {
+          "tension": 1
+        }
+      },
+      "ifFalse": {
+        "text": "The boat goes deep and silent. There was nothing there to lose."
+      }
+    },
+    {
+      "id": "usnavy",
+      "label": "Ask the US Navy to hunt the contact",
+      "advice": "Defence Secretary: \"They have more aircraft than we have. And they want to help.\"",
+      "ifTrue": {
+        "text": "American aircraft find and harass a Russian submarine until it withdraws. Washington is pleased to be asked; Parliament asks why Britain could not do it alone.",
+        "effects": {
+          "tension": 2,
+          "standing": 4,
+          "support": -2
+        }
+      },
+      "ifFalse": {
+        "text": "American aircraft find nothing. Washington is pleased to be asked; Parliament asks why Britain could not do it alone.",
+        "effects": {
+          "standing": 3,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "navy",
+      "label": "Send the frigate and the patrol aircraft",
+      "advice": "First Sea Lord: \"It is our deterrent. We should protect it ourselves.\"",
+      "ifTrue": {
+        "text": "The frigate finds the Russian submarine and drops sonar buoys until it turns for home. The press is proud.",
+        "effects": {
+          "tension": 3,
+          "support": 3,
+          "economy": -1
+        }
+      },
+      "ifFalse": {
+        "text": "The frigate searches for four days and finds nothing. Other tasks went undone.",
+        "effects": {
+          "support": -1,
+          "economy": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "evade",
+  "defaultNote": "If you do not decide, the boat will be ordered deep and away.",
+  "timeoutNote": "The boat is ordered deep and away."
+}

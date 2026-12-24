@@ -28,6 +28,7 @@ export const EFFECT_KEYS = [
   'rivals',
   'hotspots',
   'strongmen',
+  'standing',
 ]
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -75,6 +76,8 @@ export function applyEffects(state, effects) {
     if (state.posture?.pending)
       state.posture.pending = { ...state.posture.pending, cancelled: true }
   }
+  if (effects.standing && state.standing != null)
+    state.standing = clamp(state.standing + effects.standing, 0, 100)
   for (const [id, delta] of Object.entries(effects.hotspots ?? {})) {
     const h = state.hotspots?.[id]
     if (h) h.level = clamp(h.level + delta, 0, 100)

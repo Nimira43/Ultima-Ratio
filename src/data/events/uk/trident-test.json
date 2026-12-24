@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_trident_test",
+  "title": "A missile that failed",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "briefing": "A Trident missile fired in a routine test off Florida veered off course and had to be destroyed. It was unarmed. Only a few dozen people know. The deterrent only works if everyone believes it works.",
+  "source": "Ministry of Defence",
+  "confidence": 95,
+  "truthChance": 0.35,
+  "reveal": {
+    "true": "The failure leaked.",
+    "false": "The failure stayed secret."
+  },
+  "mapView": {
+    "center": [-40, 30],
+    "zoom": 1.4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 120,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "disclose",
+      "label": "Disclose it",
+      "advice": "Cabinet Secretary: \"Tell the truth now, or someone else will tell it later.\"",
+      "outcome": {
+        "text": "The admission makes headlines for a week. Allies quietly approve of the honesty.",
+        "effects": {
+          "support": -4,
+          "standing": 2
+        }
+      }
+    },
+    {
+      "id": "secret",
+      "label": "Keep it secret",
+      "advice": "Defence Secretary: \"This is exactly what deterrence secrecy is for.\"",
+      "ifTrue": {
+        "text": "The story leaks within the month, along with the cover-up.",
+        "effects": {
+          "support": -8
+        }
+      },
+      "ifFalse": {
+        "text": "The secret holds."
+      }
+    },
+    {
+      "id": "retest",
+      "label": "Order another test, and announce it",
+      "advice": "First Sea Lord: \"Show it works. Talk about the failure afterwards.\"",
+      "outcome": {
+        "text": "The retest succeeds. The question of the first one fades.",
+        "effects": {
+          "economy": -2,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "secret",
+  "defaultNote": "If you do not decide, the failure will stay classified.",
+  "timeoutNote": "The failure stays classified."
+}

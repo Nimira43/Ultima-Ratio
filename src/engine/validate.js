@@ -67,9 +67,24 @@ export function validate(data) {
     if (!when) return
     for (const key of Object.keys(when)) {
       if (
-        !['tension', 'flags', 'notFlags', 'hotspots', 'strongmen'].includes(key)
+        ![
+          'tension',
+          'flags',
+          'notFlags',
+          'hotspots',
+          'strongmen',
+          'standing',
+          'rivals',
+        ].includes(key)
       )
         errors.push(`${where}: unknown condition "${key}"`)
+    }
+    if (when.standing && !isRange(when.standing))
+      errors.push(`${where}: standing must be [min, max]`)
+    for (const [id, range] of Object.entries(when.rivals ?? {})) {
+      if (!powerIds.includes(id)) errors.push(`${where}: unknown power "${id}"`)
+      if (!isRange(range))
+        errors.push(`${where}: rivals "${id}" must be [min, max]`)
     }
     for (const [id, range] of Object.entries(when.hotspots ?? {})) {
       if (!hotspots[id]) errors.push(`${where}: unknown hotspot "${id}"`)
@@ -117,6 +132,22 @@ export function validate(data) {
       return
     }
     if (chance?.scaleTension) return
+    if (chance?.scale) {
+      const { of, ...rest } = chance.scale
+      if (
+        !['standing', 'support', 'cohesion', 'economy', 'tension'].includes(of)
+      )
+        errors.push(
+          `${where}: scale.of must be standing, support, cohesion, economy or tension`,
+        )
+      for (const [k, v] of Object.entries(rest)) {
+        if (!['base', 'perPoint', 'max'].includes(k) || !isNum(v))
+          errors.push(
+            `${where}: scale.${k} must be base, perPoint or max, as a number`,
+          )
+      }
+      return
+    }
     if (chance?.threat) {
       for (const [k, v] of Object.entries(chance.threat)) {
         if (!['base', 'perPoint', 'max'].includes(k) || !isNum(v))
@@ -127,7 +158,7 @@ export function validate(data) {
       return
     }
     errors.push(
-      `${where}: chance must be a number, a list of { when, chance }, { scaleTension } or { threat }`,
+      `${where}: chance must be a number, a list of { when, chance }, { scaleTension }, { scale } or { threat }`,
     )
   }
 
@@ -138,6 +169,9 @@ export function validate(data) {
         errors.push(
           `${where}: unknown effect "${key}" (expected one of ${EFFECT_KEYS.join(', ')})`,
         )
+      } else if (key === 'standing') {
+        if (!isNum(value))
+          errors.push(`${where}: standing change must be a number`)
       } else if (key === 'rivals') {
         for (const [who, rung] of Object.entries(value)) {
           if (!powerIds.includes(who))
@@ -376,6 +410,14 @@ export function validate(data) {
         const where = `${file}: after.followUps[${i}]`
         if (!events[f.event])
           errors.push(`${where}: event "${f.event}" not found`)
+        // From one side's version, the follow-up must exist for that side too
+        else if (
+          e.audience?.length === 1 &&
+          !resolveEvent(events[f.event], e.audience[0])
+        )
+          warnings.push(
+            `${where}: "${f.event}" has no ${e.audience[0]} version, so this follow-up never happens for that side`,
+          )
         if (!isNum(f.afterHours)) errors.push(`${where}: missing "afterHours"`)
         if (f.chance != null) checkChance(f.chance, `${where}.chance`)
       }
@@ -433,6 +475,15 @@ export function validate(data) {
   for (const [id, ending] of Object.entries(data.endings)) {
     if (!isText(ending.title) || !isText(ending.text))
       errors.push(`endings.json: "${id}" needs "title" and "text"`)
+    // An ending can turn into another when a flag is set (the letter of last resort)
+    for (const [flag, other] of Object.entries(ending.byFlag ?? {})) {
+      if (!data.endings[other])
+        errors.push(
+          `endings.json: "${id}" byFlag "${flag}" names unknown ending "${other}"`,
+        )
+      if (!setFlags.has(flag))
+        warnings.push(`endings.json: "${id}" byFlag "${flag}" is never set`)
+    }
   }
   uniqueIds(data.allies, 'allies.json')
   const isoSeen = new Map(
@@ -448,7 +499,13 @@ export function validate(data) {
   for (const a of data.allies) {
     if (!/^\d{3}$/.test(a.iso ?? ''))
       errors.push(`allies.json: "${a.id}" needs a 3-digit "iso" code`)
-    else if (isoSeen.has(a.iso))
+    // A middle power plays as one of its patron's allies, and shares its iso
+    else if (
+      isoSeen.has(a.iso) &&
+      !Object.values(data.powers).some(
+        (p) => p.middle && p.rules?.selfAlly === a.id,
+      )
+    )
       errors.push(
         `allies.json: "${a.id}" iso ${a.iso} already used by ${isoSeen.get(a.iso)}`,
       )
@@ -478,6 +535,26 @@ export function validate(data) {
     'maxAiRung',
   ]
   for (const [id, p] of Object.entries(data.powers)) {
+    if (p.middle) {
+      // Middle powers are only ever played: no doctrine, but a patron
+      const r = p.rules ?? {}
+      const where = `powers.json: "${id}"`
+      if (!powerIds.includes(r.patron) || data.powers[r.patron]?.middle)
+        errors.push(`${where}: a middle power needs a great-power "patron"`)
+      if (!isText(r.patronLabel))
+        errors.push(`${where}: missing rules.patronLabel`)
+      if (!data.allies.some((a) => a.bloc === r.alliesBloc))
+        errors.push(
+          `${where}: rules.alliesBloc "${r.alliesBloc}" has no allies`,
+        )
+      if (r.selfAlly && !allyIds.has(r.selfAlly))
+        errors.push(
+          `${where}: rules.selfAlly "${r.selfAlly}" not found in allies.json`,
+        )
+      if (p.playable && !data.warnings?.[id])
+        errors.push(`${where}: needs an entry in warnings.json`)
+      continue
+    }
     for (const key of DOCTRINE_KEYS) {
       if (!isNum(p.doctrine?.[key]))
         errors.push(`powers.json: "${id}" doctrine needs a numeric "${key}"`)

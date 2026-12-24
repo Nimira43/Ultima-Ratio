@@ -74,6 +74,8 @@ export function afterCard(state, def, data, rand = Math.random) {
   if (!after) return
 
   for (const follow of after.followUps ?? []) {
+    // A shared event's follow-up may have no version for this side
+    if (!data.events[follow.event]) continue
     if (rand() < resolveChance(follow.chance ?? 1, state)) {
       state.schedule.push({
         id: follow.event,

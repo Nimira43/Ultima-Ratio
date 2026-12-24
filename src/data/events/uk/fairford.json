@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_fairford",
+  "title": "Bombers from Fairford",
+  "region": "fairford",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Washington wants to fly strategic bombers from RAF Fairford in Gloucestershire as part of its response to the crisis. Agreements allow it in principle, but in practice Prime Ministers decide. Saying yes makes Britain part of whatever follows, and Fairford a target. Saying no will be remembered in Washington.",
+  "source": "Washington embassy",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "support",
+      "base": -0.2,
+      "perPoint": 0.014
+    }
+  },
+  "mapView": {
+    "center": [-2, 52],
+    "zoom": 5
+  },
+  "conditions": {
+    "rivals": {
+      "nato": [4, null]
+    }
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "yes",
+      "label": "Agree at once",
+      "advice": "Defence Secretary: \"This is what the alliance is for. We say yes.\"",
+      "outcome": {
+        "text": "The bombers arrive overnight. Washington is grateful. Moscow names Fairford in a televised warning.",
+        "effects": {
+          "standing": 12,
+          "tension": 3,
+          "support": -4
+        }
+      }
+    },
+    {
+      "id": "vote",
+      "label": "Agree, subject to a Commons vote",
+      "advice": "Leader of the House: \"After Iraq, Parliament expects a say. Ask it.\"",
+      "ifTrue": {
+        "text": "The Commons backs you. The bombers arrive with Parliament’s blessing.",
+        "effects": {
+          "standing": 9,
+          "support": 4,
+          "tension": 3
+        }
+      },
+      "ifFalse": {
+        "text": "The Commons votes no. The bombers go elsewhere. Washington is furious and Parliament is relieved.",
+        "effects": {
+          "standing": -12,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "no",
+      "label": "Refuse",
+      "advice": "Foreign Secretary: \"We have a say in what happens from our soil. Use it.\"",
+      "outcome": {
+        "text": "Washington accepts politely, and coldly. The press calls it independence or betrayal, depending on the paper.",
+        "effects": {
+          "standing": -15,
+          "support": 2,
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "yes",
+  "defaultNote": "If you do not decide, officials will tell Washington that existing agreements apply.",
+  "timeoutNote": "Officials tell Washington that existing agreements apply. The bombers come."
+}

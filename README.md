@@ -1,6 +1,6 @@
 # Ultima Ratio — prototype
 
-A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
+A serious real-time world crisis simulation where you choose a nation to lead. So far you have four choices: the USA (Nato), Russia, China or the UK. Belarus and Pakistan options to come.
 
 ## Run it
 
@@ -216,6 +216,18 @@ The game is set in an **alternate present**: real countries, alliances and fault
 
 **Wildcard states** (`wildcards.json`) appear on the map with whom they lean towards and a one-line note.
 
+## Middle powers: the United Kingdom
+
+A middle power can influence a war it cannot control. Its survival is decided in someone else's capital. The UK is the first (`powers.json` `"middle": true`); Belarus and Pakistan will follow on the same framework.
+
+- **Not a rival.** Middle powers are only ever played. In other sides' games they are allies or neighbours as before.
+- **A patron.** The UK's patron is the United States (`rules.patron`). It shares NATO's allies (`alliesBloc`), minus itself (`selfAlly`), and the "Other powers" panel calls the patron "United States" (`rivalNames`). The UK is never outmatched by its own patron.
+- **Standing in Washington** is hidden (Close, Valued, Cooling, Sidelined). It rises and falls with your choices (`"standing"` effects) and drifts with whether your posture keeps up with Washington's. Events can test it (`"conditions": { "standing": [min, max] }`), and whether Washington listens to you scales with it: `"truthChance": { "scale": { "of": "standing", "base": 0.1, "perPoint": 0.009 } }`.
+- **The patron's own crises** (`src/engine/patron.js`). In a middle-power game the United States meets its crises in the background, about a day apart, and the computer decides them: usually by default, sometimes the hard line. You read them in the feed as "United States decides". They move tension, flashpoints and posture (more gently than a player's decisions would). When London successfully counsels caution, Washington is more careful for a fortnight. Russia and China answer the patron's posture, not only yours.
+- **The Commons.** The home front is the Commons' confidence; losing it is a vote of no confidence. Several crises offer a Commons vote first, which you can lose: `{ "scale": { "of": "support", "base": -0.2, "perPoint": 0.014 } }`.
+- **The letter of last resort.** On your first day you write the sealed letter to the Trident submarine commanders: retaliate, do not, put the boat under an ally's command, or leave it to the captain. It is opened only if Britain is destroyed, and the ending is then what you wrote (an ending's `"byFlag"`). In any other ending, the report notes that it was destroyed unread.
+- **Being a target.** American bombers at Fairford, the deterrent boat at sea, cables west of Shetland, a run on the pound, a base in Cyprus, troops in Estonia: 15 crises of its own, and British versions of 8 world crises. A UK launch warning is different: the submarine is hidden and will still be there, so there is no need to fire before missiles land.
+
 ## Saving
 
 **Save** in the top bar opens three save slots; the world waits while the panel is open. The game also autosaves to one slot after every decision and once a game day, and **Continue** on the title screen lists every save. A loaded game arrives paused so you can get your bearings (that wait does not count as a pause in the final report). Saves can be exported to a JSON file and loaded from one, which also works where the browser will not keep them.
@@ -226,6 +238,6 @@ An **Iron Clock** game has no Save button: only its autosave, which lets you ret
 
 ## Next
 
-- **Middle powers**: the UK, then Belarus and Pakistan, built on one framework (the letter of last resort, standing with your patron, your own home front).
+- **More middle powers**: Belarus (hosting Russian weapons it does not control) and Pakistan (China's partner, with a nuclear rival of its own).
 - **Standing**: how the world sees each country, as something events can move (Rwanda's story).
 - More of each campaign, so long games repeat less.

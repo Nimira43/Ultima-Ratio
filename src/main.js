@@ -52,6 +52,9 @@ import {
   applyIndecision,
   consensusNeeded,
   rulesFor,
+  rivalIds,
+  standingWord,
+  powerName,
 } from './engine/sim.js'
 import { initCalendar, calendarTick, nextMilestone } from './engine/calendar.js'
 import { createMap } from './map.js'
@@ -124,9 +127,10 @@ function newState(side, ironClock) {
     estimateAt: -Infinity,
     ...power.start,
     rivals: Object.fromEntries(
-      Object.keys(DATA.powers)
-        .filter((id) => id !== scenario.side)
-        .map((id) => [id, DATA.powers[id].start.rung]),
+      rivalIds(DATA, scenario.side).map((id) => [
+        id,
+        DATA.powers[id].start.rung,
+      ]),
     ),
     flags: new Set(),
     timed: [],
@@ -573,6 +577,15 @@ function buildStatus() {
       </div>
       <p class="st-note" data-st="note"></p>
     </section>
+    ${
+      rules.patron
+        ? `<section class="st patron">
+      <h3>${rules.patronLabel}</h3>
+      <div class="hotspot" data-st="standingRow"><span>Your standing</span><small data-st="standing"></small></div>
+      <p class="st-note">You cannot stop their decisions, only influence them.</p>
+    </section>`
+        : ''
+    }
     <section class="st">
       <h3>Other powers (assessed)</h3>
       <div data-st="rivals"></div>
@@ -663,13 +676,22 @@ function renderStatus() {
       .map(
         ([id, rung]) => `
         <div class="rival">
-          <div class="rival-head"><span>${DATA.powers[id].name}</span><small>${rung}/10</small></div>
+          <div class="rival-head"><span>${powerName(state, DATA, id)}</span><small>${rung}/10</small></div>
           ${ladder(rung, true)}
           <div class="rival-rung">${DATA.rungs[rung - 1]}</div>
         </div>`,
       )
       .join(''),
   )
+  if (state.standing != null) {
+    const word = standingWord(state.standing)
+    setPart('standing', word, 'textContent')
+    setPart(
+      'standingRow',
+      `hotspot standing-${word.toLowerCase()}`,
+      'className',
+    )
+  }
   setPart('support', `${Math.round(state.support)}%`, 'textContent')
   setMeter('supportMeter', state.support, 30)
   setPart('economy', `${Math.round(state.economy)}`, 'textContent')
@@ -739,6 +761,11 @@ function dataErrorsHtml() {
   return `<div class="data-errors"><strong>${report.errors.length} data ${report.errors.length === 1 ? 'error' : 'errors'}</strong> (dev only; also in the console)<ul>${items}</ul></div>`
 }
 
+const COMING_MIDDLE = [
+  ['belarus', 'Belarus'],
+  ['pakistan', 'Pakistan'],
+]
+
 function showIntro() {
   state = null
   el.save.hidden = true
@@ -749,30 +776,49 @@ function showIntro() {
   el.calendar.textContent = ''
   el.screen.hidden = false
   el.screen.scrollTop = 0
-  const sides = Object.entries(DATA.powers)
-    .map(
-      ([id, p]) => `
-      <button class="side${id === chosenSide ? ' chosen' : ''}" data-side="${id}" ${p.playable && scenarioFor(id) ? '' : 'disabled'}>
+  const sideButton = ([id, p]) => {
+    const ready = p.playable && scenarioFor(id)
+    return `
+      <button class="side${id === chosenSide ? ' chosen' : ''}" data-side="${id}" ${ready ? '' : 'disabled'}>
         <strong>${p.name}</strong>
-        <span>${p.playable && scenarioFor(id) ? p.leaderTitle : 'Coming later'}</span>
-      </button>`,
-    )
+        <span>${ready ? p.leaderTitle : 'Coming later'}</span>
+      </button>`
+  }
+  const powers = Object.entries(DATA.powers)
+  const sides = powers
+    .filter(([, p]) => !p.middle)
+    .map(sideButton)
+    .join('')
+  // Middle powers: countries whose survival is decided in someone else's capital
+  const middle = [
+    ...powers.filter(([, p]) => p.middle),
+    ...COMING_MIDDLE.map(([id, name]) => [id, { name }]),
+  ]
+    .map(sideButton)
     .join('')
   el.screen.innerHTML = `
-    <div class="screen-inner">
+    <div class="screen-inner title">
       ${dataErrorsHtml()}
       <h1>Ultima Ratio</h1>
       <p class="subtitle">A simulation of the Third World War · Prototype</p>
-      ${continueHtml()}
-      <div class="sides">${sides}</div>
-      <p id="side-intro">${DATA.powers[chosenSide].intro}</p>
-      <p>The clock is running. When danger rises, time slows down. Every crisis has a deadline, and if you do not decide, your government will decide for you.</p>
-      <p class="muted">Press Space to pause. Real leaders cannot.</p>
-      <label class="iron"><input type="checkbox" id="iron" /> Iron Clock: no pause button, and no saves to go back to (the game autosaves as you play)</label>
-      <button id="begin" class="primary">Take office</button>
+      <div class="title-cols">
+        <section class="new-game">
+          <h3>New game</h3>
+          <div class="sides">${sides}</div>
+          <p class="sides-label">Middle powers</p>
+          <div class="sides middle">${middle}</div>
+          <p id="side-intro">${DATA.powers[chosenSide].intro}</p>
+          <p>The clock is running. When danger rises, time slows down. Every crisis has a deadline, and if you do not decide, your government will decide for you.</p>
+          <p class="muted">Press Space to pause. Real leaders cannot.</p>
+          <label class="iron"><input type="checkbox" id="iron" /> Iron Clock: no pause button, and no saves to go back to (the game autosaves as you play)</label>
+          <button id="begin" class="primary">Take office</button>
+        </section>
+        ${continueHtml()}
+      </div>
       <p class="disclaimer">This is a work of fiction set in an alternate present: real countries and alliances, but invented people and events. It is not today’s news, and its scenarios are not predictions.</p>
     </div>`
-  el.screen.querySelector('.sides').addEventListener('click', (e) => {
+  el.screen.querySelector('.new-game').addEventListener('click', (e) => {
+    if (!e.target.closest('.sides')) return
     const btn = e.target.closest('[data-side]:not([disabled])')
     if (!btn) return
     chosenSide = btn.dataset.side
@@ -802,10 +848,11 @@ function continueHtml() {
   const saves = listSaves()
   const rows = saves.map((s) => saveRow(s, { load: true })).join('')
   return `
-    <section class="continue">
-      ${saves.length ? `<h3>Continue</h3>${rows}` : ''}
+    <aside class="continue">
+      <h3>Saved games</h3>
+      ${rows || '<p class="muted empty-saves">No saved games yet. Save during play with the Save button, and the game autosaves as you go.</p>'}
       <button data-act="import" class="link">Load a saved game from a file</button>
-    </section>`
+    </aside>`
 }
 
 function start(side, ironClock) {
@@ -823,7 +870,7 @@ function start(side, ironClock) {
 // Shared by a new game and a loaded one
 function enterGame() {
   useSide(state.side)
-  map.setSide(state.side)
+  map.setSide(state.side, rulesFor(state, DATA).selfAlly)
   statusCache.clear()
   buildStatus()
   el.feed.innerHTML = ''
@@ -937,8 +984,8 @@ function saveRow({ slot, meta }, { load, overwrite }) {
     <div class="save-row" data-slot="${slot}">
       <div class="save-what">
         <strong>${meta.label}${meta.ironClock ? ' · Iron Clock' : ''}</strong>
-        <span>${meta.sideName} · ${fmtDate(new Date(meta.gameDate))} · ${fmtGameSpan(meta.minutes)} in office</span>
-        <small>Saved ${fmtSaved(meta.savedAt)}</small>
+        <span>${meta.sideName} · ${fmtDate(new Date(meta.gameDate))}</span>
+        <small>${fmtGameSpan(meta.minutes).replace(/^0 days, /, '')} in office · saved ${fmtSaved(meta.savedAt)}</small>
       </div>
       <div class="save-actions">
         ${load ? '<button data-act="load">Continue</button>' : ''}
@@ -990,6 +1037,14 @@ function importSave() {
   input.click()
 }
 
+// The letter of last resort is opened only if Britain is gone
+function letterLine(ending) {
+  if (ending.letterOpened) return ''
+  const letter = [...state.flags].find((f) => f.startsWith('letter_'))
+  if (!letter) return ''
+  return '<p class="pauses">Your letter of last resort was never opened. When you left office, it was destroyed unread.</p>'
+}
+
 function electionLine() {
   const c = state.calendar
   if (!c?.result) return ''
@@ -998,6 +1053,13 @@ function electionLine() {
 
 function finish(ending) {
   if (!state || state.phase === 'ended') return
+  // Some endings depend on what you decided earlier: the letter of last resort
+  for (const [flag, id] of Object.entries(ending.byFlag ?? {})) {
+    if (state.flags.has(flag) && DATA.endings[id]) {
+      ending = DATA.endings[id]
+      break
+    }
+  }
   const { clock } = state
   if (clock.paused) togglePause(clock, performance.now())
   state.phase = 'ended'
@@ -1039,6 +1101,7 @@ function finish(ending) {
           .join('')}
       </ol>
       ${electionLine()}
+      ${letterLine(ending)}
       <p class="pauses">${pauses}</p>
       <button id="again" class="primary">Play again</button>
     </div>`

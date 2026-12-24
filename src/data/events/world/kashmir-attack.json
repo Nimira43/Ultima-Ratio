@@ -229,6 +229,54 @@
       "defaultOption": "neutral",
       "defaultNote": "If you do not decide, the Foreign Ministry will call for restraint.",
       "timeoutNote": "The Foreign Ministry calls for restraint."
+    },
+    "uk": {
+      "title": "Massacre in Kashmir",
+      "source": "Foreign Office",
+      "briefing": "Gunmen have killed 31 pilgrims in Indian-administered Kashmir. India blames a group based in Pakistan and is readying strikes. Britain has close ties to both countries and large communities with roots in each. Both governments are asking London where it stands.",
+      "options": [
+        {
+          "id": "restraint",
+          "label": "Urge restraint on both sides, publicly",
+          "advice": "Foreign Secretary: \"We are trusted by both. That is worth something only if we use it carefully.\"",
+          "outcome": {
+            "text": "Both capitals note your words. Neither is moved much.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -4
+              }
+            }
+          }
+        },
+        {
+          "id": "envoy",
+          "label": "Send a quiet envoy to both capitals",
+          "advice": "National Security Adviser: \"Speak privately to both. Promise nothing.\"",
+          "outcome": {
+            "text": "Your envoy is received politely in both capitals.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -6
+              },
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "back_wash",
+          "label": "Follow Washington’s line, whatever it is",
+          "advice": "Defence Secretary: \"This is Washington’s call to lead.\"",
+          "outcome": {
+            "text": "London echoes Washington, a day later.",
+            "effects": {
+              "standing": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "restraint",
+      "defaultNote": "If you do not decide, the Foreign Office will urge restraint.",
+      "timeoutNote": "The Foreign Office urges restraint."
     }
   }
 }

@@ -214,6 +214,56 @@
       "defaultOption": "alone",
       "defaultNote": "If you do not decide, Beijing will privately press Islamabad.",
       "timeoutNote": "Beijing privately presses Islamabad."
+    },
+    "uk": {
+      "title": "India strikes inside Pakistan",
+      "source": "Joint Intelligence Committee",
+      "briefing": "India has struck inside Pakistan, and Pakistan’s nuclear-capable missile units are on the move. Thousands of British citizens are in both countries. Washington is working the phones; Beijing is too. London has a seat on the UN Security Council and friends in both capitals, but no leverage that either side fears.",
+      "options": [
+        {
+          "id": "unsc",
+          "label": "Call an emergency UN Security Council meeting",
+          "advice": "UN Ambassador: \"Put a ceasefire on the table and make everyone vote on it.\"",
+          "outcome": {
+            "text": "The Council meets through the night. Its call for a ceasefire adds weight to Washington’s and Beijing’s.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -6
+              },
+              "support": 1
+            }
+          }
+        },
+        {
+          "id": "evacuate",
+          "label": "Start evacuating British nationals",
+          "advice": "Foreign Secretary: \"Our first duty is to our own people.\"",
+          "outcome": {
+            "text": "RAF flights begin bringing British citizens home. Both governments read it as a sign of how bad things are.",
+            "effects": {
+              "support": 2,
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "back_wash",
+          "label": "Add Britain’s voice to Washington’s calls",
+          "advice": "National Security Adviser: \"Washington is leading. Make sure they know we are with them.\"",
+          "outcome": {
+            "text": "London’s voice joins Washington’s. It is welcomed there.",
+            "effects": {
+              "standing": 3,
+              "hotspots": {
+                "kashmir": -2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "unsc",
+      "defaultNote": "If you do not decide, Britain will call a Security Council meeting.",
+      "timeoutNote": "Britain calls a Security Council meeting."
     }
   }
 }

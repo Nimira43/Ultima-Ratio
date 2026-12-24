@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_cable",
+  "title": "A cable cut west of Shetland",
+  "region": "shetland_cables",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Two of the undersea cables linking Shetland and Orkney to the mainland have been cut, along with a data cable to Iceland. A Russian “research” ship was over the spot the night before. It is now 40 miles away, heading north. A frigate could reach it by morning.",
+  "source": "Royal Navy",
+  "confidence": 60,
+  "truthChance": 0.6,
+  "reveal": {
+    "true": "It was deliberate.",
+    "false": "It was an accident."
+  },
+  "mapView": {
+    "center": [-4, 59.5],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 35,
+  "infoActions": [
+    {
+      "id": "tracks",
+      "label": "Ask GCHQ for the ship’s movements",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 70,
+      "positive": "The ship stopped dead over both cables, at night, with its tracker off.",
+      "negative": "The ship’s course was steady; it never stopped over the cables."
+    }
+  ],
+  "options": [
+    {
+      "id": "board",
+      "label": "Stop and board the ship",
+      "advice": "First Sea Lord: \"We have the right to know what it was doing.\"",
+      "ifTrue": {
+        "text": "Inspectors find cutting gear and a remotely operated submersible. Moscow protests furiously; the public cheers.",
+        "effects": {
+          "tension": 4,
+          "support": 4
+        }
+      },
+      "ifFalse": {
+        "text": "The ship carries scientists and survey gear, nothing more. Moscow protests furiously, and it has a point.",
+        "effects": {
+          "tension": 4,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "sanction",
+      "label": "Sanction the ship’s owners and protest",
+      "advice": "Foreign Secretary: \"Make it cost them without a confrontation at sea.\"",
+      "outcome": {
+        "text": "The sanctions are announced. The ship sails on.",
+        "effects": {
+          "tension": 2,
+          "support": 1
+        }
+      }
+    },
+    {
+      "id": "repair",
+      "label": "Repair the cables quietly",
+      "advice": "Home Secretary: \"Fix it. Don’t give them the headlines they want.\"",
+      "outcome": {
+        "text": "Repairs take three weeks. Shetland is cut off from the internet in the meantime, and angry.",
+        "effects": {
+          "economy": -1,
+          "support": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "sanction",
+  "defaultNote": "If you do not decide, the Foreign Office will protest and impose sanctions.",
+  "timeoutNote": "The Foreign Office protests and imposes sanctions."
+}

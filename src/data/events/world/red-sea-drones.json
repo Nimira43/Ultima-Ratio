@@ -168,6 +168,61 @@
       "defaultOption": "tehran",
       "defaultNote": "If you do not decide, Beijing will ask Tehran to rein the attacks in.",
       "timeoutNote": "Beijing asks Tehran to rein the attacks in."
+    },
+    "uk": {
+      "title": "Ship ablaze in the Red Sea",
+      "source": "Royal Navy",
+      "briefing": "Drones from northern Yemen have set a container ship ablaze in the Bab el-Mandeb. A British destroyer is in the area. Washington is planning strikes on the launch sites and wants the RAF to join, as it has before.",
+      "options": [
+        {
+          "id": "join",
+          "label": "Join the strikes",
+          "advice": "Chief of the Air Staff: \"Typhoons from Akrotiri can be there tonight.\"",
+          "outcome": {
+            "text": "RAF jets strike alongside American aircraft. Washington is grateful; some MPs ask why there was no vote.",
+            "effects": {
+              "standing": 8,
+              "tension": 3,
+              "support": -2,
+              "hotspots": {
+                "red_sea": 8
+              }
+            }
+          }
+        },
+        {
+          "id": "escort",
+          "label": "Escort ships, but no strikes",
+          "advice": "First Sea Lord: \"Defend shipping. That is our job here.\"",
+          "outcome": {
+            "text": "The destroyer escorts convoys and shoots down drones.",
+            "effects": {
+              "standing": 2,
+              "economy": 1,
+              "hotspots": {
+                "red_sea": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "talks",
+          "label": "Back Omani mediation",
+          "advice": "Foreign Secretary: \"This war has a political root.\"",
+          "outcome": {
+            "text": "Talks open. Shipping insurers are unconvinced.",
+            "effects": {
+              "standing": -4,
+              "hotspots": {
+                "red_sea": -6
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "escort",
+      "defaultNote": "If you do not decide, the destroyer will escort ships.",
+      "timeoutNote": "The destroyer escorts ships."
     }
   }
 }

@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_gilt_panic",
+  "title": "A run on the pound",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Fear of war has hit British markets hard. The pound is falling, government borrowing costs are soaring, and pension funds are scrambling for cash. The Chancellor says markets want to see a plan by the time they open tomorrow.",
+  "source": "HM Treasury",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-1, 52],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [50, null]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "boe",
+      "label": "Ask the Bank of England to intervene",
+      "advice": "Governor of the Bank of England: \"We can calm the market, at a cost.\"",
+      "outcome": {
+        "text": "The Bank steps in. The panic eases; the cost will be argued over for years.",
+        "effects": {
+          "economy": 3,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "cuts",
+      "label": "Announce emergency spending cuts",
+      "advice": "Chancellor of the Exchequer: \"Show them we will pay our way.\"",
+      "outcome": {
+        "text": "Markets steady. The cuts land on schools and councils, and the public notices.",
+        "effects": {
+          "economy": 2,
+          "support": -5
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "label": "Reassure, and wait it out",
+      "advice": "Chancellor of the Exchequer: \"Panics burn out. This one might.\"",
+      "ifTrue": {
+        "text": "The panic burns itself out within days.",
+        "effects": {
+          "economy": 1
+        }
+      },
+      "ifFalse": {
+        "text": "The slide continues for a week before the Bank is forced to act anyway.",
+        "effects": {
+          "economy": -5,
+          "support": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "boe",
+  "defaultNote": "If you do not decide, the Bank of England will intervene.",
+  "timeoutNote": "The Bank of England intervenes."
+}

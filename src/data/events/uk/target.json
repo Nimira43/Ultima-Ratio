@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_bases_target",
+  "title": "“Legitimate targets”",
+  "region": "fairford",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Moscow’s Foreign Minister has said on television that British bases hosting American bombers and missiles are “legitimate targets” if war comes. Panic buying has begun in some towns. The public wants to know what the government will do.",
+  "source": "Foreign Office",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [0, 53],
+    "zoom": 4.5
+  },
+  "conditions": {
+    "rivals": {
+      "russia": [6, null]
+    }
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "civil",
+      "label": "Announce civil defence measures",
+      "advice": "Home Secretary: \"Give people something to do and they are less afraid.\"",
+      "outcome": {
+        "text": "Leaflets go out and shelters are inspected. Some find it reassuring; others, terrifying.",
+        "effects": {
+          "support": 2,
+          "economy": -2
+        }
+      }
+    },
+    {
+      "id": "move",
+      "label": "Ask Washington to move its bombers elsewhere",
+      "advice": "Foreign Secretary: \"We are a target because we are a base. Reduce it.\"",
+      "outcome": {
+        "text": "Washington moves the bombers to Spain, grudgingly.",
+        "effects": {
+          "standing": -10,
+          "tension": -3,
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "firm",
+      "label": "Stand firm: threats will not divide allies",
+      "advice": "Defence Secretary: \"This is meant to split us. Don’t let it.\"",
+      "outcome": {
+        "text": "The statement plays well in Washington, less so in towns near the bases.",
+        "effects": {
+          "standing": 4,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "firm",
+  "defaultNote": "If you do not decide, the government will say it stands firm.",
+  "timeoutNote": "The government says it stands firm."
+}

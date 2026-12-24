@@ -197,6 +197,62 @@
       "defaultOption": "warn",
       "defaultNote": "If you do not decide, Beijing will warn Tehran privately.",
       "timeoutNote": "Beijing warns Tehran privately."
+    },
+    "uk": {
+      "title": "Iran’s hidden site",
+      "source": "Foreign Office",
+      "briefing": "Washington says Iran is enriching uranium at a hidden site and is considering strikes. Britain, France and Germany have long tried to keep a negotiated route open with Tehran. Washington wants Britain to back a UN resolution, and perhaps more.",
+      "options": [
+        {
+          "id": "back",
+          "label": "Back Washington’s resolution",
+          "advice": "Foreign Secretary: \"If the site is real, we cannot look away.\"",
+          "outcome": {
+            "text": "Britain co-sponsors the resolution. Tehran says London has chosen sides.",
+            "effects": {
+              "standing": 5,
+              "hotspots": {
+                "gulf": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "e3",
+          "label": "Propose talks with Paris and Berlin first",
+          "advice": "National Security Adviser: \"Europe has a channel to Tehran. Keep it open.\"",
+          "outcome": {
+            "text": "Tehran agrees to talk to the Europeans. Washington is impatient.",
+            "effects": {
+              "standing": -4,
+              "hotspots": {
+                "gulf": -8
+              },
+              "allies": {
+                "france": 4,
+                "germany": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "intel",
+          "label": "Share British intelligence, privately",
+          "advice": "Head of MI6: \"Let our evidence speak before anyone acts.\"",
+          "outcome": {
+            "text": "Your intelligence adds doubt to some claims and weight to others.",
+            "effects": {
+              "standing": 2,
+              "hotspots": {
+                "gulf": -2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "intel",
+      "defaultNote": "If you do not decide, British intelligence will be shared privately.",
+      "timeoutNote": "British intelligence is shared privately."
     }
   }
 }

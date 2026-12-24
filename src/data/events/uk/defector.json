@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_defector",
+  "title": "A poisoning in a cathedral city",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "A former Russian intelligence officer who defected to Britain is critically ill in hospital after being poisoned with a rare nerve agent. A police officer who found him is ill too. Scientists at Porton Down are sure of the substance. Who ordered it is another question.",
+  "source": "Metropolitan Police Counter Terrorism",
+  "confidence": 65,
+  "truthChance": 0.75,
+  "reveal": {
+    "true": "It was a state operation.",
+    "false": "It was not a state operation."
+  },
+  "mapView": {
+    "center": [-2, 52],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "infoActions": [
+    {
+      "id": "gchq",
+      "label": "Ask GCHQ for intercepts",
+      "cost": 40,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 70,
+      "positive": "Intercepts suggest a Russian intelligence unit was in the country that week.",
+      "negative": "Intercepts show no sign of a state operation."
+    }
+  ],
+  "options": [
+    {
+      "id": "expel",
+      "label": "Expel Russian diplomats",
+      "advice": "Home Secretary: \"A chemical weapon on British streets. We must respond.\"",
+      "ifTrue": {
+        "text": "The evidence points clearly at Moscow. Twenty diplomats leave. The public backs you.",
+        "effects": {
+          "tension": 3,
+          "support": 4
+        }
+      },
+      "ifFalse": {
+        "text": "Later evidence points to a criminal feud, not the Russian state. The expulsions look rash.",
+        "effects": {
+          "tension": 3,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "allies",
+      "label": "Ask allies to expel diplomats with you",
+      "advice": "Foreign Secretary: \"Alone we are an irritant. Together we are a message.\"",
+      "ifTrue": {
+        "text": "Twenty countries expel Russian diplomats on the same day.",
+        "effects": {
+          "tension": 3,
+          "support": 3,
+          "standing": 3,
+          "allies": {
+            "france": 3,
+            "germany": 3,
+            "poland": 3
+          }
+        }
+      },
+      "ifFalse": {
+        "text": "Allies wait for proof that never quite comes. Some expel; most do not.",
+        "effects": {
+          "tension": 2,
+          "support": -1,
+          "standing": -1
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "label": "Investigate quietly first",
+      "advice": "Head of MI5: \"Accuse no one until we can prove it.\"",
+      "outcome": {
+        "text": "The investigation takes months. The press says the government is afraid.",
+        "effects": {
+          "support": -3
+        }
+      }
+    }
+  ],
+  "defaultOption": "quiet",
+  "defaultNote": "If you do not decide, the investigation will continue quietly.",
+  "timeoutNote": "The investigation continues quietly."
+}

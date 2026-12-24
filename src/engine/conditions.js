@@ -19,6 +19,14 @@ const inRange = (value, [min, max]) =>
 export function matches(when, state) {
   if (!when) return true
   if (when.tension && !inRange(state.tension, when.tension)) return false
+  if (
+    when.standing &&
+    (state.standing == null || !inRange(state.standing, when.standing))
+  )
+    return false
+  for (const [id, range] of Object.entries(when.rivals ?? {})) {
+    if (!inRange(state.rivals?.[id] ?? 0, range)) return false
+  }
   for (const [id, range] of Object.entries(when.hotspots ?? {})) {
     const h = state.hotspots?.[id]
     if (!h || !inRange(h.level, range)) return false
@@ -40,6 +48,12 @@ export function pick(entries, state) {
 export function resolveChance(chance, state) {
   if (typeof chance === 'number') return chance
   if (Array.isArray(chance)) return pick(chance, state)?.chance ?? 0
+  // Scales with one of the player's own measures: will Washington listen
+  // (standing), will the Commons vote with you (support)
+  if (chance?.scale) {
+    const { of, base = 0, perPoint = 0, max = 0.95 } = chance.scale
+    return clamp(base + (state[of] ?? 0) * perPoint, 0, max)
+  }
   // Rises with the adversary's hidden preparation for a strike (threat.js)
   if (chance?.threat) {
     const { base = 0, perPoint = 0, max = 0.9 } = chance.threat

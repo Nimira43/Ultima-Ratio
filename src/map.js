@@ -140,6 +140,8 @@ export function createMap(canvas, data) {
   )
   let allyKey = ''
   let side = 'nato'
+  // A middle power plays as one of its patron's allies
+  let selfAlly = null
 
   // Allies you lead fade as their trust in you falls
   function fillAlpha(info) {
@@ -510,7 +512,11 @@ export function createMap(canvas, data) {
         : ''
       groups = `Wildcard state${leans}`
     }
-    const you = info?.tie === 'leader' && info.bloc === side ? ' (you)' : ''
+    const you =
+      (info?.tie === 'leader' && info.bloc === side) ||
+      (selfAlly && info?.id === selfAlly)
+        ? ' (you)'
+        : ''
     // A bargain partner's loyalty is bought; its number tells you little
     let trust = ''
     if (info?.trust != null && info.bargain)
@@ -769,8 +775,9 @@ export function createMap(canvas, data) {
   }
 
   // The side you play: its leader country is marked "(you)" in tooltips
-  function setSide(id) {
+  function setSide(id, self = null) {
     side = id
+    selfAlly = self
     allyKey = ''
     // Forget the last game's trust shading
     for (const info of Object.values(byAllyId)) {

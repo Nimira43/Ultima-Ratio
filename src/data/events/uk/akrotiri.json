@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_akrotiri",
+  "title": "Drones over Akrotiri",
+  "region": "akrotiri",
+  "audience": ["uk"],
+  "hotspot": "gulf",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "Drones launched by an armed group allied to Iran have struck RAF Akrotiri in Cyprus, Britain’s main base in the eastern Mediterranean. A hangar is burning; two airmen are injured. Families live on the base.",
+  "source": "Permanent Joint Headquarters",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [34, 34],
+    "zoom": 5
+  },
+  "conditions": {
+    "hotspots": {
+      "gulf": [60, null]
+    }
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "strike",
+      "label": "Strike the launch sites",
+      "advice": "Chief of the Air Staff: \"We know where they came from. Answer it.\"",
+      "outcome": {
+        "text": "RAF jets strike the launch sites. Washington approves; the Gulf grows hotter.",
+        "effects": {
+          "standing": 5,
+          "tension": 4,
+          "support": 2,
+          "hotspots": {
+            "gulf": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "defend",
+      "label": "Strengthen air defences and say little",
+      "advice": "Defence Secretary: \"Protect the base. Do not join a war by reflex.\"",
+      "outcome": {
+        "text": "More air defences arrive. Some in Parliament call it weak.",
+        "effects": {
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "families",
+      "label": "Evacuate families and ask the Americans to help defend the base",
+      "advice": "Foreign Secretary: \"Get the families out. Share the burden.\"",
+      "outcome": {
+        "text": "The families fly home. American destroyers move closer to Cyprus.",
+        "effects": {
+          "standing": 2,
+          "support": 1,
+          "economy": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "defend",
+  "defaultNote": "If you do not decide, air defences will be strengthened.",
+  "timeoutNote": "Air defences are strengthened."
+}

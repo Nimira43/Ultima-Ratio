@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_letter",
+  "title": "The letter of last resort",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 600,
+  "briefing": "On your first day, the Cabinet Secretary brings you four sheets of paper. Every Prime Minister writes the same letter, by hand, to the commander of each Trident submarine. It is sealed in a safe aboard, and opened only if Britain’s government has been destroyed and no order can come. No one else will read it. When you leave office, it will be destroyed unopened. What should the captain do?",
+  "source": "Cabinet Secretary",
+  "confidence": 100,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-3, 54],
+    "zoom": 3
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "retaliate",
+      "label": "Retaliate",
+      "advice": "Cabinet Secretary: \"Most assume the letter says this. Deterrence depends on them believing it.\"",
+      "outcome": {
+        "text": "You write it slowly, and seal it. It will go to sea tonight.",
+        "setFlags": ["letter_retaliate"]
+      }
+    },
+    {
+      "id": "restraint",
+      "label": "Do not retaliate",
+      "advice": "Cabinet Secretary: \"No one will ever know, unless the worst happens. Then it will be the only thing you ever decided that mattered.\"",
+      "outcome": {
+        "text": "You write it slowly, and seal it. It will go to sea tonight.",
+        "setFlags": ["letter_restraint"]
+      }
+    },
+    {
+      "id": "ally",
+      "label": "Place the submarine under an ally’s command, if one survives",
+      "advice": "Cabinet Secretary: \"Some predecessors chose this. It hands the decision to Washington, or Canberra.\"",
+      "outcome": {
+        "text": "You write it slowly, and seal it. It will go to sea tonight.",
+        "setFlags": ["letter_ally"]
+      }
+    },
+    {
+      "id": "captain",
+      "label": "Leave it to the captain’s judgement",
+      "advice": "Cabinet Secretary: \"The captain will be the last British officer with any authority at all.\"",
+      "outcome": {
+        "text": "You write it slowly, and seal it. It will go to sea tonight.",
+        "setFlags": ["letter_captain"]
+      }
+    }
+  ],
+  "defaultOption": "captain",
+  "defaultNote": "If you do not write the letter, the captains will be told to use their own judgement.",
+  "timeoutNote": "No letter is written. The captains will use their own judgement."
+}

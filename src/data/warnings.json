@@ -34,5 +34,17 @@
       "The US embassy in Beijing is quietly sending staff home.",
       "American satellites are being moved to cover your western missile bases."
     ]
+  },
+  "uk": {
+    "from": "russia",
+    "event": "uk_launch_warning",
+    "signs": [
+      "Russia’s president has not been seen in public for two days. A scheduled televised address is cancelled.",
+      "Several Russian ballistic-missile submarines leave port within hours of each other.",
+      "Russian strategic bombers are dispersed to airfields far from their home bases.",
+      "Moscow’s government and military networks fall unusually quiet.",
+      "Russian mobile missile launchers are leaving their garrisons in Siberia.",
+      "Senior Russian officials’ families are reported leaving Moscow."
+    ]
   }
 }

@@ -1,0 +1,18 @@
+{
+  "id": "northern-approaches",
+  "title": "The Northern Approaches",
+  "side": "uk",
+  "startHour": 7,
+  "startTension": 20,
+  "feeds": ["opening-northern-approaches"],
+  "schedule": [
+    {
+      "event": "uk_letter",
+      "atHours": 1
+    },
+    {
+      "event": "uk_boat_trailed",
+      "atHours": 66
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 import { applyEffects, recomputeCohesion } from './effects.js'
 import { hotspotPressure, initWorld, stepWorld } from './world.js'
 import { initThreat, stepThreat } from './threat.js'
+import { initPatron, patronTick } from './patron.js'
 
 // Nuclear rungs (8+) come only through crisis decisions
 export const MANUAL_MAX_RUNG = 7
@@ -34,13 +35,25 @@ const fill = (template, values) =>
 
 export const rulesFor = (state, data) => data.powers[state.side].rules
 export const textsFor = (state, data) => data.reactions.sides[state.side]
+// What the player calls another power: to a British Prime Minister, "NATO" is the United States
+export const powerName = (state, data, id) =>
+  data.powers[state.side].rules.rivalNames?.[id] ?? data.powers[id].name
 
 // ---------- setup ----------
 
+// Middle powers (powers.json "middle": true) are only ever played, never rivals
+export const rivalIds = (data, side) =>
+  Object.keys(data.powers).filter(
+    (id) => id !== side && !data.powers[id].middle,
+  )
+
 export function initSim(state, data) {
+  const rules = rulesFor(state, data)
+  // A middle power shares its patron's alliance ("alliesBloc"), minus itself
+  const bloc = rules.alliesBloc ?? state.side
   state.allies = {}
   for (const a of data.allies) {
-    if (a.bloc !== state.side) continue
+    if (a.bloc !== bloc || a.id === rules.selfAlly) continue
     state.allies[a.id] = {
       name: a.name,
       stance: a.stance,
@@ -57,8 +70,11 @@ export function initSim(state, data) {
     }
   }
   recomputeCohesion(state)
+  // Standing with your patron: hidden, shown as a word
+  if (rules.patron) state.standing = rules.standingStart ?? 60
   if (data.hotspots) initWorld(state, data)
   initThreat(state)
+  initPatron(state, data)
   state.posture = { pending: null, raiseReadyAt: 0 }
   state.home = {
     lowSupportHours: 0,
@@ -86,10 +102,12 @@ export function tensionBaseline(state, data) {
 function supportTarget(state, data) {
   const start = data.powers[state.side].start.support
   // Looking outmatched: every rung a rival stands above you, beyond the first
-  const gap = Math.max(
-    0,
-    Math.max(...Object.values(state.rivals)) - state.rung - 1,
-  )
+  // (a middle power is not outmatched by its own patron)
+  const patron = rulesFor(state, data).patron
+  const others = Object.entries(state.rivals)
+    .filter(([id]) => id !== patron)
+    .map(([, rung]) => rung)
+  const gap = Math.max(0, Math.max(...others) - state.rung - 1)
   return clamp(
     start +
       (state.economy - 100) * 0.4 -
@@ -145,7 +163,17 @@ function rivalsAct(state, data, log, rand) {
   for (const [id, rung] of Object.entries(state.rivals)) {
     const power = data.powers[id]
     const d = power.doctrine
-    const threatened = state.rung > rung && state.tension >= d.escalateAbove
+    // A middle power's patron answers its adversaries, not its own ally
+    const patron = id === rulesFor(state, data).patron
+    const facing = patron
+      ? Math.max(
+          ...Object.entries(state.rivals)
+            .filter(([o]) => o !== id)
+            .map(([, r]) => r),
+        )
+      : // ...and in a middle-power game, the adversaries answer the patron too
+        Math.max(state.rung, state.rivals[rulesFor(state, data).patron] ?? 0)
+    const threatened = facing > rung && state.tension >= d.escalateAbove
     const alarmed = state.tension >= d.panicAbove
     if ((threatened || alarmed) && rung < d.maxAiRung) {
       if (rand() < d.escalateChance * boldness) {
@@ -154,7 +182,7 @@ function rivalsAct(state, data, log, rand) {
         log({
           kind: 'rival',
           text: fill(data.reactions.rivals.escalate, {
-            name: power.name,
+            name: powerName(state, data, id),
             rung: data.rungs[rung],
           }),
         })
@@ -162,7 +190,7 @@ function rivalsAct(state, data, log, rand) {
     } else if (
       state.tension < d.deescalateBelow &&
       rung > 1 &&
-      (rung > state.rung || state.tension < d.deescalateBelow - 10)
+      (rung > facing || state.tension < d.deescalateBelow - 10)
     ) {
       if (rand() < d.deescalateChance) {
         state.rivals[id] = rung - 1
@@ -170,7 +198,7 @@ function rivalsAct(state, data, log, rand) {
         log({
           kind: 'rival',
           text: fill(data.reactions.rivals.deescalate, {
-            name: power.name,
+            name: powerName(state, data, id),
             rung: data.rungs[rung - 2],
           }),
         })
@@ -233,6 +261,23 @@ export function stepHour(state, data, log, rand = Math.random) {
     100,
   )
 
+  // Standing with a patron follows whether you stand with it: lagging far behind
+  // its posture in a crisis costs you; matching it earns you a hearing
+  const rules = rulesFor(state, data)
+  if (rules.patron) {
+    const gap = state.rung - (state.rivals[rules.patron] ?? 1)
+    const target = clamp(
+      55 + 6 * Math.min(gap, 1) + 4 * Math.min(0, gap + 1),
+      15,
+      75,
+    )
+    state.standing = clamp(
+      state.standing + (target - state.standing) * 0.006,
+      0,
+      100,
+    )
+  }
+
   // Ally trust drifts back towards where each ally started
   for (const ally of Object.values(state.allies))
     ally.trust += (ally.base - ally.trust) * 0.003
@@ -240,6 +285,7 @@ export function stepHour(state, data, log, rand = Math.random) {
 
   rivalsAct(state, data, log, rand)
   stepThreat(state, data, log, rand)
+  patronTick(state, data, log, rand)
   if (state.hotspots) stepWorld(state, data, log, rand)
   finishStandDown(state, data, log)
   reviewAllies(state, data, log)
@@ -294,7 +340,7 @@ export function applyIndecision(state, data, log) {
 // ---------- posture actions ----------
 
 export function consensusNeeded(state, data, rung) {
-  return rulesFor(state, data).posture.consensus[rung] ?? null
+  return rulesFor(state, data).posture.consensus?.[rung] ?? null
 }
 
 export function raiseStatus(state) {
@@ -384,4 +430,12 @@ export function standDown(state, data, log) {
     text: fill(textsFor(state, data).posture.standDownStart, { hours }),
   })
   return true
+}
+
+// Standing with a middle power's patron, as the panel shows it
+export function standingWord(standing) {
+  if (standing >= 75) return 'Close'
+  if (standing >= 55) return 'Valued'
+  if (standing >= 35) return 'Cooling'
+  return 'Sidelined'
 }

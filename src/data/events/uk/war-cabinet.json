@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_war_cabinet",
+  "title": "A seat at the table",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "The President invites you to join a secure call with the American war cabinet before a major decision. Few allies are ever asked. You will have perhaps two minutes to speak.",
+  "source": "Washington embassy",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [-30, 45],
+    "zoom": 1.6
+  },
+  "conditions": {
+    "standing": [78, null],
+    "rivals": {
+      "nato": [4, null]
+    }
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "caution",
+      "label": "Counsel caution",
+      "advice": "National Security Adviser: \"You are there because they trust you. Use it for restraint.\"",
+      "outcome": {
+        "text": "The President listens, and the decision is softened. Some in the room resent the British voice.",
+        "effects": {
+          "tension": -5,
+          "standing": -3
+        },
+        "setFlags": ["counselled_caution"]
+      }
+    },
+    {
+      "id": "firm",
+      "label": "Urge firmness",
+      "advice": "Defence Secretary: \"They want an ally, not a conscience.\"",
+      "outcome": {
+        "text": "Your words are quoted approvingly in the room. The decision is a hard one.",
+        "effects": {
+          "tension": 4,
+          "standing": 4
+        }
+      }
+    },
+    {
+      "id": "listen",
+      "label": "Listen and say little",
+      "advice": "Foreign Secretary: \"Being in the room is the point. Do not spend it.\"",
+      "outcome": {
+        "text": "You listen. The decision is theirs.",
+        "effects": {
+          "standing": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "listen",
+  "defaultNote": "If you do not decide, you will listen and say little.",
+  "timeoutNote": "You listen and say little."
+}

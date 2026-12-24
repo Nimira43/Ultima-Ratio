@@ -185,6 +185,62 @@
       "defaultOption": "talks",
       "defaultNote": "If you do not decide, Beijing will propose talks.",
       "timeoutNote": "Beijing proposes talks."
+    },
+    "uk": {
+      "title": "Missile over Japan",
+      "source": "Foreign Office",
+      "briefing": "North Korea has fired a ballistic missile over Japan. Britain holds a permanent seat on the UN Security Council, and Tokyo, a close partner, asks for London’s support for new sanctions. Beijing will block anything strong.",
+      "options": [
+        {
+          "id": "sanctions",
+          "label": "Lead a new sanctions resolution",
+          "advice": "UN Ambassador: \"Make China veto it in front of everyone.\"",
+          "outcome": {
+            "text": "China vetoes. Japan is grateful for the effort.",
+            "effects": {
+              "standing": 3,
+              "allies": {
+                "japan": 5
+              },
+              "hotspots": {
+                "korea": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "ship",
+          "label": "Send a warship to help enforce existing sanctions",
+          "advice": "First Sea Lord: \"We have done this before. It is useful.\"",
+          "outcome": {
+            "text": "A Royal Navy frigate joins patrols off Korea.",
+            "effects": {
+              "standing": 4,
+              "allies": {
+                "japan": 4,
+                "south_korea": 3
+              },
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "statement",
+          "label": "Condemn the launch and leave it there",
+          "advice": "Foreign Secretary: \"We have enough on our plate in Europe.\"",
+          "outcome": {
+            "text": "A strong statement. Little else.",
+            "effects": {
+              "allies": {
+                "japan": -2
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "statement",
+      "defaultNote": "If you do not decide, London will issue a statement.",
+      "timeoutNote": "London issues a statement."
     }
   }
 }

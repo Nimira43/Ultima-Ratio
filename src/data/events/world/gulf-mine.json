@@ -204,6 +204,58 @@
       "defaultOption": "reserves",
       "defaultNote": "If you do not decide, China will release oil reserves.",
       "timeoutNote": "China releases oil reserves."
+    },
+    "uk": {
+      "title": "Tanker mined near Hormuz",
+      "source": "Royal Navy, Bahrain",
+      "briefing": "A tanker has struck a mine at the mouth of the Strait of Hormuz. The Royal Navy has minehunters based in Bahrain, a short sail away. Washington is organising convoys and asks Britain to clear the channel.",
+      "options": [
+        {
+          "id": "minehunters",
+          "label": "Send the minehunters",
+          "advice": "First Sea Lord: \"This is exactly what they are there for.\"",
+          "outcome": {
+            "text": "British minehunters clear the channel under American protection. Shipping resumes.",
+            "effects": {
+              "hotspots": {
+                "gulf": -4
+              },
+              "standing": 6,
+              "economy": 1,
+              "tension": 1
+            }
+          }
+        },
+        {
+          "id": "escort",
+          "label": "Join the convoys with a frigate",
+          "advice": "Defence Secretary: \"Show the flag, share the risk.\"",
+          "outcome": {
+            "text": "A British frigate joins the convoys.",
+            "effects": {
+              "standing": 4,
+              "tension": 2
+            }
+          }
+        },
+        {
+          "id": "diplomacy",
+          "label": "Work through the UN and Oman",
+          "advice": "Foreign Secretary: \"Lower the temperature, don’t add ships.\"",
+          "outcome": {
+            "text": "The talks begin. Washington says Britain is missing.",
+            "effects": {
+              "hotspots": {
+                "gulf": -6
+              },
+              "standing": -4
+            }
+          }
+        }
+      ],
+      "defaultOption": "minehunters",
+      "defaultNote": "If you do not decide, the minehunters will sail.",
+      "timeoutNote": "The minehunters sail."
     }
   }
 }

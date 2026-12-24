@@ -92,6 +92,34 @@
         "economyStrain": "Factories are idle and exporters are failing. Provincial leaders warn of unrest.",
         "indecision": "Your hesitation is noticed in Zhongnanhai."
       }
+    },
+    "uk": {
+      "allies": {
+        "strained": {
+          "firm": "{name} asks whether Britain still means what it says about defending Europe.",
+          "cautious": "{name} worries that London is following Washington too closely.",
+          "independent": "{name} goes its own way and keeps London at arm’s length."
+        },
+        "breaking": {
+          "firm": "{name} tells its parliament that Britain can no longer be relied on.",
+          "cautious": "{name} quietly stops sharing its plans with London.",
+          "independent": "{name} says Britain’s quarrels are not its quarrels."
+        },
+        "recovered": "{name} thanks London publicly for its support."
+      },
+      "posture": {
+        "raise": "You order British forces to: {rung}.",
+        "blocked": "Allies object: {list} will not back the move.",
+        "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
+        "standDownDone": "British forces stand down to: {rung}.",
+        "standDownCancelled": "The stand-down is cancelled as events overtake it."
+      },
+      "home": {
+        "lowSupport": "Backbenchers are collecting letters. The whips warn that a confidence vote is coming.",
+        "supportRecovered": "The Commons rallies behind you again.",
+        "economyStrain": "The pound slides and gilt yields jump. The City wants reassurance.",
+        "indecision": "Your hesitation is noticed in Westminster, and in Washington."
+      }
     }
   }
 }

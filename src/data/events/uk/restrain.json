@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_restrain_washington",
+  "title": "Washington is moving",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "The President is preparing to raise American forces to a higher state of readiness. Your ambassador says the decision is close. Britain will not be asked; it will be told. You have one call. Whether anyone in the White House listens depends on how much you are worth to them.",
+  "source": "Washington embassy",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "standing",
+      "base": 0.1,
+      "perPoint": 0.009
+    }
+  },
+  "reveal": {
+    "true": "Washington listened.",
+    "false": "Washington did not listen."
+  },
+  "mapView": {
+    "center": [-30, 45],
+    "zoom": 1.6
+  },
+  "conditions": {
+    "rivals": {
+      "nato": [5, null]
+    }
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 20,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "private",
+      "label": "Call the President and counsel caution, privately",
+      "advice": "National Security Adviser: \"Influence is spent in private. That is where it buys anything.\"",
+      "ifTrue": {
+        "text": "The President hears you out, and delays. The world does not know why.",
+        "effects": {
+          "tension": -6,
+          "standing": -2
+        },
+        "setFlags": ["counselled_caution"]
+      },
+      "ifFalse": {
+        "text": "The President thanks you for the call. The decision goes ahead.",
+        "effects": {
+          "standing": -3
+        }
+      }
+    },
+    {
+      "id": "public",
+      "label": "Say publicly that Britain urges restraint",
+      "advice": "Foreign Secretary: \"If they will not listen in private, the world should hear it.\"",
+      "outcome": {
+        "text": "Your statement leads the news everywhere. Washington is livid. It changes nothing in the Pentagon.",
+        "effects": {
+          "support": 3,
+          "standing": -15,
+          "tension": -2
+        }
+      }
+    },
+    {
+      "id": "back",
+      "label": "Back the President fully",
+      "advice": "Defence Secretary: \"A friend in need gets support, not advice.\"",
+      "outcome": {
+        "text": "Your support is noted gratefully in Washington. Moscow notes it too.",
+        "effects": {
+          "standing": 10,
+          "tension": 3,
+          "support": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "back",
+  "defaultNote": "If you do not decide, London will say nothing, which Washington will take as support.",
+  "timeoutNote": "London says nothing. Washington takes it as support."
+}

@@ -185,6 +185,72 @@
       "defaultOption": "russia",
       "defaultNote": "If you do not decide, China will buy all the Russian oil it can.",
       "timeoutNote": "China buys all the Russian oil it can."
+    },
+    "uk": {
+      "title": "War in the Gulf",
+      "source": "Permanent Joint Headquarters",
+      "briefing": "War has broken out in the Gulf and the Strait of Hormuz is closed. British bases in Bahrain, Qatar and Oman are within missile range. Washington asks Britain to join the fight to reopen the strait. Fuel prices at home are already rising.",
+      "options": [
+        {
+          "id": "join",
+          "label": "Join the fight, after a Commons vote",
+          "advice": "Leader of the House: \"Parliament must decide this one.\"",
+          "ifTrue": {
+            "text": "The Commons backs action. British ships and jets join the operation to reopen the strait.",
+            "effects": {
+              "standing": 10,
+              "tension": 5,
+              "support": 2,
+              "rung": 5,
+              "hotspots": {
+                "gulf": -6
+              }
+            }
+          },
+          "ifFalse": {
+            "text": "The Commons votes against. British forces defend their bases and do nothing more.",
+            "effects": {
+              "standing": -12,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "defend",
+          "label": "Defend British bases and shipping only",
+          "advice": "Defence Secretary: \"Protect our people. Do not own this war.\"",
+          "outcome": {
+            "text": "British forces defend their bases. Washington wanted more.",
+            "effects": {
+              "standing": -4,
+              "tension": 2
+            }
+          }
+        },
+        {
+          "id": "evacuate",
+          "label": "Evacuate British nationals and press for a ceasefire",
+          "advice": "Foreign Secretary: \"Get our people out. Then talk.\"",
+          "outcome": {
+            "text": "Flights bring thousands home. London’s ceasefire call is heard and ignored.",
+            "effects": {
+              "support": 2,
+              "standing": -6,
+              "economy": -1
+            }
+          }
+        }
+      ],
+      "defaultOption": "defend",
+      "defaultNote": "If you do not decide, British forces will defend their bases only.",
+      "timeoutNote": "British forces defend their bases only.",
+      "truthChance": {
+        "scale": {
+          "of": "support",
+          "base": -0.2,
+          "perPoint": 0.014
+        }
+      }
     }
   }
 }

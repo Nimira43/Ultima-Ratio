@@ -136,5 +136,50 @@
     },
     "playable": true,
     "intro": "You are the President of the People's Republic of China. Your authority rests on the Politburo Standing Committee's confidence, and on growth. Taiwan, the seas off your coast and a trading economy the whole world depends on are your strengths and your exposures. Washington is your great rival; Moscow is a partner you need but do not fully trust."
+  },
+  "uk": {
+    "name": "United Kingdom",
+    "leaderTitle": "Prime Minister",
+    "country": "United Kingdom",
+    "iso": "826",
+    "groups": ["NATO", "G7", "AUKUS", "Five Eyes"],
+    "middle": true,
+    "start": {
+      "support": 54,
+      "economy": 100,
+      "rung": 1
+    },
+    "playable": true,
+    "intro": "You are the Prime Minister of the United Kingdom. Britain has nuclear weapons, a permanent seat on the UN Security Council and American bombers on its soil, but it does not decide whether the world goes to war: Washington, Moscow and Beijing do. Your task is to keep Britain safe in a war it may not have chosen, keep your voice heard in Washington, and keep the confidence of the House of Commons.",
+    "rules": {
+      "homeLabel": "Commons confidence",
+      "collapseEnding": "no_confidence",
+      "allianceLabel": "Allies",
+      "alliesBloc": "nato",
+      "selfAlly": "uk",
+      "patron": "nato",
+      "patronLabel": "Standing in Washington",
+      "standingStart": 62,
+      "rivalNames": {
+        "nato": "United States"
+      },
+      "weaknessPenalty": 1,
+      "tradeExposure": 0.001,
+      "posture": {
+        "consensus": {},
+        "raiseCooldownHours": 6,
+        "standDownHours": 10,
+        "standDownCost": 2,
+        "outmatchedCost": 4
+      },
+      "indecision": {
+        "support": -4,
+        "tension": 2,
+        "alliesByStance": {
+          "firm": -3,
+          "cautious": -1
+        }
+      }
+    }
   }
 }

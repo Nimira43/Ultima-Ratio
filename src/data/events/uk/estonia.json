@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_estonia",
+  "title": "Reinforce Estonia?",
+  "region": "estonia",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Britain leads NATO’s forces in Estonia, on Russia’s border. With tension rising, Tallinn asks for Britain to double its troops there. NATO’s Secretary General backs the request. The Army says it can do it, but only by stripping units at home.",
+  "source": "NATO headquarters",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "support",
+      "base": -0.2,
+      "perPoint": 0.014
+    }
+  },
+  "mapView": {
+    "center": [24, 58],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [30, null]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 35,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "send",
+      "label": "Send the reinforcements",
+      "advice": "Chief of the Defence Staff: \"If we lead in Estonia, we must lead when it is hard.\"",
+      "outcome": {
+        "text": "A brigade begins moving east. Tallinn is grateful; Moscow calls it a provocation.",
+        "effects": {
+          "allies": {
+            "estonia": 8,
+            "latvia": 4,
+            "lithuania": 4,
+            "poland": 3
+          },
+          "standing": 4,
+          "support": -1,
+          "tension": 2,
+          "rung": 4
+        }
+      }
+    },
+    {
+      "id": "vote",
+      "label": "Send them after a Commons vote",
+      "advice": "Leader of the House: \"Troops on Russia’s border are worth a vote.\"",
+      "ifTrue": {
+        "text": "The Commons votes to send them, by a wide margin.",
+        "effects": {
+          "allies": {
+            "estonia": 8,
+            "latvia": 4
+          },
+          "standing": 3,
+          "support": 3,
+          "tension": 2,
+          "rung": 4
+        }
+      },
+      "ifFalse": {
+        "text": "The Commons votes it down. Tallinn is stunned.",
+        "effects": {
+          "allies": {
+            "estonia": -10,
+            "latvia": -5,
+            "lithuania": -5
+          },
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "decline",
+      "label": "Decline: the Army is stretched",
+      "advice": "Defence Secretary: \"We cannot defend everything. We should not pretend we can.\"",
+      "outcome": {
+        "text": "Estonia accepts the answer, and asks Germany instead.",
+        "effects": {
+          "allies": {
+            "estonia": -10,
+            "germany": 2
+          },
+          "standing": -5,
+          "support": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "send",
+  "defaultNote": "If you do not decide, the reinforcements will go as planned.",
+  "timeoutNote": "The reinforcements go as planned."
+}

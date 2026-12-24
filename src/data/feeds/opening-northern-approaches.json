@@ -1,0 +1,33 @@
+{
+  "id": "opening-northern-approaches",
+  "items": [
+    {
+      "atHours": 12,
+      "text": "Russian long-range bombers approach British airspace off the Hebrides. RAF Typhoons from Lossiemouth escort them away.",
+      "src": "Ministry of Defence",
+      "conf": "high",
+      "effects": {
+        "tension": 2
+      }
+    },
+    {
+      "atHours": 30,
+      "text": "Washington announces new bomber rotations to RAF Fairford “to reassure European allies”.",
+      "src": "Foreign Office",
+      "conf": "high",
+      "effects": {
+        "tension": 2,
+        "standing": 2
+      }
+    },
+    {
+      "atHours": 50,
+      "text": "Sterling dips as markets price in a longer standoff in Europe.",
+      "src": "HM Treasury",
+      "conf": "medium",
+      "effects": {
+        "economy": -1
+      }
+    }
+  ]
+}
