@@ -120,6 +120,34 @@
         "economyStrain": "The pound slides and gilt yields jump. The City wants reassurance.",
         "indecision": "Your hesitation is noticed in Westminster, and in Washington."
       }
+    },
+    "belarus": {
+      "allies": {
+        "strained": {
+          "firm": "{name} asks Minsk whose side it is really on.",
+          "cautious": "{name} quietly asks Minsk not to drag the CSTO into its quarrels.",
+          "independent": "{name} keeps its distance from Minsk."
+        },
+        "breaking": {
+          "firm": "{name} tells Moscow that Minsk can no longer be trusted.",
+          "cautious": "{name} stops returning Minsk’s calls.",
+          "independent": "{name} says Belarus’s troubles are not its own."
+        },
+        "recovered": "{name} welcomes Minsk back as a reliable partner."
+      },
+      "posture": {
+        "raise": "You order Belarusian forces to: {rung}.",
+        "blocked": "Partners object: {list} will not back the move.",
+        "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
+        "standDownDone": "Belarusian forces stand down to: {rung}.",
+        "standDownCancelled": "The stand-down is cancelled as events overtake it."
+      },
+      "home": {
+        "lowSupport": "Your security chiefs are meeting without you. Someone in Moscow is taking their calls.",
+        "supportRecovered": "The security services close ranks behind you again.",
+        "economyStrain": "Factories are on short weeks and the rouble loans are running out.",
+        "indecision": "Your hesitation is noticed in the security services, and in Moscow."
+      }
     }
   }
 }

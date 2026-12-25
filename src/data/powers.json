@@ -181,5 +181,51 @@
         }
       }
     }
+  },
+  "belarus": {
+    "name": "Belarus",
+    "leaderTitle": "President",
+    "country": "Belarus",
+    "iso": "112",
+    "groups": ["CSTO", "Union State"],
+    "middle": true,
+    "start": {
+      "support": 58,
+      "economy": 100,
+      "rung": 1
+    },
+    "playable": true,
+    "intro": "You are the President of Belarus. Russian nuclear weapons and missiles stand on your soil, under Russian command; you were not asked how they would be used, and you will not be. Your economy runs on Russian gas and loans, your borders face Poland, Lithuania and Ukraine, and your power rests on the loyalty of your security services. Moscow wants you closer. The West wants you further away. Both would like you to choose. Survival has always meant not choosing.",
+    "rules": {
+      "homeLabel": "Grip on power",
+      "collapseEnding": "belarus_ousted",
+      "allianceLabel": "CSTO partners",
+      "alliesBloc": "russia",
+      "selfAlly": "belarus",
+      "patron": "russia",
+      "patronLabel": "Standing in Moscow",
+      "standingStart": 64,
+      "rivalNames": {},
+      "patronHawk": 0.3,
+      "backgroundScale": 1,
+      "homeFromStanding": 0.4,
+      "weaknessPenalty": 1,
+      "tradeExposure": 0.001,
+      "posture": {
+        "consensus": {},
+        "raiseCooldownHours": 6,
+        "standDownHours": 8,
+        "standDownCost": 2,
+        "outmatchedCost": 4
+      },
+      "indecision": {
+        "support": -4,
+        "tension": 2,
+        "alliesByStance": {
+          "firm": -2,
+          "cautious": -1
+        }
+      }
+    }
   }
 }

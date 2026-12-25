@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_general",
+  "title": "A general who talks to Moscow",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Your KGB says a senior general has been meeting Russian officers privately, and reporting on you. He commands the special forces brigade that would decide any crisis in Minsk. He may be Moscow’s man. He may simply be doing his job.",
+  "source": "KGB of Belarus",
+  "confidence": 60,
+  "truthChance": 0.4,
+  "reveal": {
+    "true": "He was Moscow’s man.",
+    "false": "He was loyal to you."
+  },
+  "mapView": {
+    "center": [27.56, 53.9],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "retire",
+      "label": "Retire him with honours",
+      "advice": "Chairman of the KGB: \"Move him before he moves.\"",
+      "ifTrue": {
+        "text": "Moscow protests the retirement of “a friend of the Union State”. You were right to worry.",
+        "effects": {
+          "standing": -6,
+          "support": 4
+        }
+      },
+      "ifFalse": {
+        "text": "He was loyal. His officers resent his treatment.",
+        "effects": {
+          "support": -4
+        }
+      }
+    },
+    {
+      "id": "watch",
+      "label": "Keep him, and watch him",
+      "advice": "Head of the Presidential Administration: \"Better the spy you know.\"",
+      "outcome": {
+        "text": "He stays. So does the uncertainty."
+      }
+    },
+    {
+      "id": "promote",
+      "label": "Promote him, and bind him to you",
+      "advice": "Minister of Defence: \"Give him more to lose.\"",
+      "outcome": {
+        "text": "He accepts the promotion warmly. Moscow is reassured too.",
+        "effects": {
+          "standing": 4,
+          "support": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "watch",
+  "defaultNote": "If you do not decide, he will be watched.",
+  "timeoutNote": "He is watched."
+}

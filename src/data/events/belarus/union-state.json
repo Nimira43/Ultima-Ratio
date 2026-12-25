@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_union_state",
+  "title": "Closer union",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Moscow presents the next step in the Union State: a common currency, a joint tax service and Russian law on “strategic” industries. The Russian ambassador says it is a formality. Your own officials say it would make Belarus a province in all but name.",
+  "source": "Presidential Administration",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [30, 55],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "sign",
+      "label": "Sign it",
+      "advice": "Prime Minister: \"The money comes with the signature. We need the money.\"",
+      "outcome": {
+        "text": "The agreements are signed in Moscow with ceremony. Your officials look at the floor.",
+        "effects": {
+          "standing": 12,
+          "economy": 3,
+          "support": -6
+        }
+      }
+    },
+    {
+      "id": "delay",
+      "label": "Agree in principle, delay in practice",
+      "advice": "Foreign Minister: \"We have been agreeing in principle for thirty years.\"",
+      "outcome": {
+        "text": "Moscow sees through it, but accepts the delay, for now.",
+        "effects": {
+          "standing": -4
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse the currency union",
+      "advice": "Chairman of the National Bank: \"A country without its own money is not a country.\"",
+      "outcome": {
+        "text": "Moscow is cold. Gas talks become difficult.",
+        "effects": {
+          "standing": -12,
+          "support": 4,
+          "economy": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "delay",
+  "defaultNote": "If you do not decide, Minsk will agree in principle and delay.",
+  "timeoutNote": "Minsk agrees in principle, and delays."
+}

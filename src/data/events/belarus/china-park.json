@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_china_park",
+  "title": "An offer from Beijing",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "China offers to expand its industrial park near Minsk into a major logistics hub for trains between China and Europe. It would bring jobs and money that do not come from Moscow. It would also put Chinese interests at the heart of your economy.",
+  "source": "Ministry of Economy",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [27.8, 53.9],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "accept",
+      "label": "Accept the offer",
+      "advice": "Minister of Economy: \"Another friend is another option.\"",
+      "outcome": {
+        "text": "Beijing invests. Moscow congratulates you, coolly.",
+        "effects": {
+          "economy": 4,
+          "standing": -4
+        }
+      }
+    },
+    {
+      "id": "moscow",
+      "label": "Accept, but invite Russian firms in too",
+      "advice": "Foreign Minister: \"Share it. Then no one is jealous.\"",
+      "outcome": {
+        "text": "The hub goes ahead as a three-way venture. It is slower, and safer.",
+        "effects": {
+          "economy": 2
+        }
+      }
+    },
+    {
+      "id": "decline",
+      "label": "Decline politely",
+      "advice": "Prime Minister: \"One patron is complicated enough.\"",
+      "outcome": {
+        "text": "Beijing takes its money to Hungary.",
+        "effects": {
+          "standing": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "moscow",
+  "defaultNote": "If you do not decide, Minsk will accept and invite Russian firms in too.",
+  "timeoutNote": "Minsk accepts, and invites Russian firms in too."
+}

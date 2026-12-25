@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_border_crowd",
+  "title": "Crowds at the Polish border",
+  "region": "polish_border",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Several thousand migrants from the Middle East and Africa are camped in freezing forest on the Polish border. Many flew into Minsk on tourist visas. Poland has closed the crossing and sent troops; some of your border guards have been guiding people towards the fence. Europe says Belarus is using human beings as a weapon. Moscow is pleased.",
+  "source": "State Border Committee",
+  "confidence": 85,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [24, 53],
+    "zoom": 5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "stop",
+      "label": "Stop it: open shelters and fly people home",
+      "advice": "Foreign Minister: \"This makes us hated, and it buys us nothing in Brussels.\"",
+      "outcome": {
+        "text": "Shelters open and the first flights leave. Brussels notices. So does Moscow.",
+        "effects": {
+          "tension": -3,
+          "standing": -4,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "continue",
+      "label": "Keep the pressure on Europe",
+      "advice": "Chairman of the KGB: \"Europe sanctioned us. Let them see what an open border costs.\"",
+      "outcome": {
+        "text": "The camps grow. Poland builds a wall. The pictures go round the world.",
+        "effects": {
+          "tension": 4,
+          "standing": 3,
+          "support": 1
+        }
+      }
+    },
+    {
+      "id": "aid",
+      "label": "Let aid agencies in and say nothing",
+      "advice": "Prime Minister: \"Let others feed them. We do not need to choose today.\"",
+      "outcome": {
+        "text": "Aid agencies reach the camps. Neither side is satisfied.",
+        "effects": {
+          "tension": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "aid",
+  "defaultNote": "If you do not decide, aid agencies will be let in.",
+  "timeoutNote": "Aid agencies are let in."
+}

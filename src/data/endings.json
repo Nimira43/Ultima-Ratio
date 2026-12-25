@@ -157,5 +157,30 @@
   "cold_peace_uk_alert": {
     "title": "Cold peace",
     "text": "Your submarine was ordered to readiness, and Moscow’s satellites saw the bombers at Fairford scrambled. The alarm was a fault, traced by morning. Britain had shown it would not hesitate, and every other capital noted how close a mistake in Yorkshire had come to ending the world."
+  },
+  "belarus_ousted": {
+    "title": "Ousted",
+    "text": "It happened the way these things happen: a meeting you were not invited to, a statement read on state television by a man you had promoted. Moscow recognised the new leadership within the hour. You are “resting” at a dacha outside Moscow. The weapons on Belarusian soil did not move at all."
+  },
+  "belarus_annihilation": {
+    "title": "Annihilation",
+    "letterOpened": true,
+    "text": "The missiles on Belarusian soil were Russian, and so was the order to fire them. The answer came to where they stood. Belarus was destroyed in a war it was never asked about. There is no epilogue."
+  },
+  "limited_war_blr": {
+    "title": "Limited nuclear war",
+    "text": "NATO struck the Russian launchers in eastern Belarus with a handful of warheads, and only those. Minsk still stands. The fallout drifts east over villages that had never seen a Russian officer. Moscow says it will answer. You were not asked then either."
+  },
+  "detente_blr_false_alarm": {
+    "title": "Détente",
+    "text": "The warning was false. You asked Moscow for the truth and waited, and the world waited with you. Afterwards both sides agreed to talk about the weapons in Belarus for the first time. It was not your doing, not quite. But it happened on your soil, and you were in the room."
+  },
+  "cold_peace_blr_alert": {
+    "title": "Cold peace",
+    "text": "Minsk was evacuated on a false alarm: a million people on the roads east and west, and pictures the world will not forget. The warning was traced to a fault. The weapons are still there. So is the fear."
+  },
+  "belarus_neutral": {
+    "title": "Neutrality",
+    "text": "You declared Belarus neutral in the middle of the night, and asked both sides to keep their weapons off your soil. The warning was false; your declaration was not. Moscow did not forgive it. Within a week the Union State had a new president in Minsk, and you had a flat in a European capital and a book to write."
   }
 }

@@ -1,0 +1,32 @@
+{
+  "id": "opening-between-two-worlds",
+  "items": [
+    {
+      "atHours": 14,
+      "text": "Poland and Lithuania announce more troops on their borders with Belarus, citing “Russian activity”.",
+      "src": "KGB of Belarus",
+      "conf": "high",
+      "effects": {
+        "tension": 2
+      }
+    },
+    {
+      "atHours": 32,
+      "text": "Gazprom says next year’s gas price for Belarus is “under review”.",
+      "src": "Ministry of Energy",
+      "conf": "high",
+      "effects": {
+        "standing": -1
+      }
+    },
+    {
+      "atHours": 48,
+      "text": "The EU extends sanctions on Belarusian potash for another year.",
+      "src": "Ministry of Foreign Affairs",
+      "conf": "high",
+      "effects": {
+        "economy": -1
+      }
+    }
+  ]
+}

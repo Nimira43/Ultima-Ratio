@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_protests",
+  "title": "Crowds in Minsk",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Thousands have gathered in central Minsk after rumours that Belarusian conscripts will be sent to fight for Russia. The crowd is peaceful but growing. The Interior Minister wants to clear it tonight. Moscow has offered “assistance” if needed.",
+  "source": "Ministry of Internal Affairs",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "support",
+      "base": -0.1,
+      "perPoint": 0.013
+    }
+  },
+  "reveal": {
+    "true": "The security services stayed loyal.",
+    "false": "The security services wavered."
+  },
+  "mapView": {
+    "center": [27.56, 53.9],
+    "zoom": 6
+  },
+  "conditions": {
+    "tension": [38, null]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "clear",
+      "label": "Clear the square",
+      "advice": "Minister of Internal Affairs: \"Tonight, before it becomes a movement.\"",
+      "ifTrue": {
+        "text": "The square is cleared by morning. Arrests run into the hundreds. Western governments condemn it.",
+        "effects": {
+          "support": 3,
+          "tension": 2,
+          "standing": 3
+        }
+      },
+      "ifFalse": {
+        "text": "Some riot police refuse orders. The crowd grows. Moscow’s “assistance” is now on the table.",
+        "effects": {
+          "support": -10,
+          "standing": -3,
+          "tension": 3
+        }
+      }
+    },
+    {
+      "id": "speak",
+      "label": "Go on television and deny the rumours",
+      "advice": "Head of the Presidential Administration: \"Tell them what they want to hear. It is even true.\"",
+      "outcome": {
+        "text": "The crowd thins. Moscow wonders what you have promised.",
+        "effects": {
+          "support": 2,
+          "standing": -4
+        }
+      }
+    },
+    {
+      "id": "moscow",
+      "label": "Accept Moscow’s help",
+      "advice": "Chairman of the KGB: \"Their riot police are not afraid of our crowds.\"",
+      "outcome": {
+        "text": "Russian police appear in Minsk. Order returns. So do questions about who governs Belarus.",
+        "effects": {
+          "support": -4,
+          "standing": 8,
+          "tension": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "speak",
+  "defaultNote": "If you do not decide, you will go on television to deny the rumours.",
+  "timeoutNote": "You go on television to deny the rumours."
+}

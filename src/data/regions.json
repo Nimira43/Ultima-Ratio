@@ -285,5 +285,26 @@
     "lat": 54.36,
     "dx": 9,
     "dy": -8
+  },
+  "minsk": {
+    "label": "Minsk",
+    "lon": 27.56,
+    "lat": 53.9,
+    "dx": 9,
+    "dy": 14
+  },
+  "polish_border": {
+    "label": "Polish border",
+    "lon": 23.7,
+    "lat": 52.6,
+    "dx": -100,
+    "dy": 14
+  },
+  "krichev": {
+    "label": "Krichev",
+    "lon": 31.7,
+    "lat": 53.7,
+    "dx": 9,
+    "dy": -8
   }
 }

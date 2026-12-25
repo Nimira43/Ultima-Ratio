@@ -1,0 +1,18 @@
+{
+  "id": "between-two-worlds",
+  "title": "Between Two Worlds",
+  "side": "belarus",
+  "startHour": 8,
+  "startTension": 22,
+  "feeds": ["opening-between-two-worlds"],
+  "schedule": [
+    {
+      "event": "blr_weapons_arrive",
+      "atHours": 1
+    },
+    {
+      "event": "blr_border_crowd",
+      "atHours": 60
+    }
+  ]
+}

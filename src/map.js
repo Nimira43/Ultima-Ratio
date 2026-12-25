@@ -203,10 +203,17 @@ export function createMap(canvas, data) {
       if (span > size) return clamp(offset, size - hi * k - slack, -lo * k)
       return clamp(offset, -span / 2 - lo * k - slack, size + span / 2 - hi * k)
     }
+    // Vertically there is nothing to frame beside: a map shorter than the view is
+    // centred, as on the home view, rather than pushed down under empty sky
+    const fitY = (lo, hi, size, offset) => {
+      const span = (hi - lo) * k
+      if (span > size) return clamp(offset, size - hi * k, -lo * k)
+      return (size - span) / 2 - lo * k
+    }
     return {
       k,
       x: fit(crop.left, crop.right, w, v.x, edgeSlack),
-      y: fit(crop.top, crop.bottom, h, v.y),
+      y: fitY(crop.top, crop.bottom, h, v.y),
     }
   }
 

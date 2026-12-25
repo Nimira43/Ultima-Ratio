@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_prisoners",
+  "title": "An offer from Washington",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "An American envoy proposes a trade: release 100 political prisoners, and Washington will lift sanctions on your national airline and potash. It would be the biggest opening to the West in years. Moscow will be watching how you answer.",
+  "source": "Ministry of Foreign Affairs",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "standing",
+      "base": 0.1,
+      "perPoint": 0.009
+    }
+  },
+  "reveal": {
+    "true": "Moscow let it pass.",
+    "false": "Moscow punished it."
+  },
+  "mapView": {
+    "center": [25, 53],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 28,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "accept",
+      "label": "Accept the trade",
+      "advice": "Foreign Minister: \"A window to the West, opened a crack. Keep it open.\"",
+      "ifTrue": {
+        "text": "The prisoners cross into Lithuania. Sanctions ease. Moscow lets it go, this time.",
+        "effects": {
+          "economy": 4,
+          "support": -2,
+          "tension": -2
+        }
+      },
+      "ifFalse": {
+        "text": "The prisoners are freed, and Moscow answers: a gas “maintenance shutdown” in the middle of winter.",
+        "effects": {
+          "economy": -2,
+          "standing": -12,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse",
+      "advice": "Chairman of the KGB: \"They are criminals. Releasing them invites the next protest.\"",
+      "outcome": {
+        "text": "The envoy leaves. Moscow approves.",
+        "effects": {
+          "standing": 5
+        }
+      }
+    },
+    {
+      "id": "few",
+      "label": "Release a few, as a gesture",
+      "advice": "Foreign Minister: \"Enough to keep the door ajar, not enough to frighten Moscow.\"",
+      "outcome": {
+        "text": "Twenty prisoners are released. Washington lifts sanctions on the airline only.",
+        "effects": {
+          "economy": 1,
+          "standing": -3
+        }
+      }
+    }
+  ],
+  "defaultOption": "few",
+  "defaultNote": "If you do not decide, a few prisoners will be released as a gesture.",
+  "timeoutNote": "A few prisoners are released as a gesture."
+}

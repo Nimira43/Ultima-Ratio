@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_weapons_arrive",
+  "title": "Weapons you do not control",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 600,
+  "briefing": "A Russian general calls on you this morning. A new intermediate-range missile system, able to carry nuclear warheads, is now on combat duty at a base in eastern Belarus, beside the Russian warheads already stored here. It will be commanded from Moscow. Belarus will not be consulted on its use. The general asks, politely, whether you have any requests.",
+  "source": "Ministry of Defence",
+  "confidence": 100,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [30, 54],
+    "zoom": 4.5
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "money",
+      "label": "Ask for gas at Russian domestic prices and a new loan",
+      "advice": "Prime Minister: \"If we are to be a target, let us at least be a well-heated one.\"",
+      "outcome": {
+        "text": "Moscow agrees, generously. The weapons stay; so does the debt.",
+        "effects": {
+          "economy": 4,
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "consult",
+      "label": "Ask for a written promise of consultation before any use",
+      "advice": "Foreign Minister: \"A promise costs them nothing. Ask anyway.\"",
+      "outcome": {
+        "text": "The general promises to pass the request on. A week later a letter arrives: “Belarus will be informed.” Not consulted: informed.",
+        "effects": {
+          "standing": -3,
+          "support": 2
+        },
+        "setFlags": ["blr_asked_consultation"]
+      }
+    },
+    {
+      "id": "guarantee",
+      "label": "Ask for Russian air defences around Minsk",
+      "advice": "Chief of the General Staff: \"If they make us a target, they can help protect us.\"",
+      "outcome": {
+        "text": "Russian air-defence units arrive within a month, under Russian command too.",
+        "effects": {
+          "standing": 2,
+          "tension": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "money",
+  "defaultNote": "If you do not decide, you will ask for cheaper gas and a loan.",
+  "timeoutNote": "You ask for cheaper gas and a loan."
+}

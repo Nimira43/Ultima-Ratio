@@ -35,7 +35,7 @@
     "audience": {
       "type": "array",
       "items": {
-        "enum": ["nato", "russia", "china", "uk"]
+        "enum": ["nato", "russia", "china", "uk", "belarus"]
       },
       "description": "Which sides can receive this event."
     },
@@ -237,7 +237,7 @@
       "type": "object",
       "description": "A shared event, seen differently from each capital. Only the sides listed here play it.",
       "propertyNames": {
-        "enum": ["nato", "russia", "china", "uk"]
+        "enum": ["nato", "russia", "china", "uk", "belarus"]
       },
       "additionalProperties": {
         "$ref": "#/definitions/variant"
@@ -333,7 +333,7 @@
           "type": "object",
           "description": "Another power’s rung must be in range.",
           "propertyNames": {
-            "enum": ["nato", "russia", "china", "uk"]
+            "enum": ["nato", "russia", "china", "uk", "belarus"]
           },
           "additionalProperties": {
             "$ref": "#/definitions/range"

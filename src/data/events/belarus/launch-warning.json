@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_launch_warning",
+  "title": "Launch warning",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "critical",
+  "deadlineMinutes": 5,
+  "briefing": "The Russian liaison officer at your command centre reports missiles launched from the west, on tracks towards the Russian bases in Belarus. Belarus has no nuclear weapons of its own and no say over Russia’s. Whatever Moscow decides in the next minutes, it will not ask you. What you control is Minsk, its people, and what you say.",
+  "source": "Russian early-warning liaison officer",
+  "confidence": 50,
+  "truthChance": {
+    "threat": {
+      "base": 0.02,
+      "perPoint": 0.006
+    }
+  },
+  "reveal": {
+    "true": "It was real: a deliberate strike.",
+    "false": "It was a false alarm."
+  },
+  "mapView": {
+    "center": [25, 54],
+    "zoom": 1.6
+  },
+  "mapOverlay": "launch-tracks",
+  "tracks": {
+    "from": [-10, 57],
+    "to": [
+      [31.7, 53.7],
+      [27.56, 53.9]
+    ]
+  },
+  "conditions": {
+    "tension": [75, null]
+  },
+  "weight": 1,
+  "infoActions": [
+    {
+      "id": "moscow",
+      "label": "Call Moscow",
+      "cost": 1.5,
+      "type": "statement",
+      "ifTrue": {
+        "text": "The line to Moscow is busy. Then it is dead."
+      },
+      "ifFalse": {
+        "text": "A duty officer in Moscow says: “We see nothing. Stand by.”",
+        "effects": {
+          "tension": -3
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "ask",
+      "label": "Demand the truth from Moscow, and wait",
+      "advice": "Foreign Minister: \"We have no missiles. We have a telephone. Use it.\"",
+      "ifTrue": {
+        "text": "Detonations are reported at Krichev and in Minsk.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "belarus_annihilation"
+      },
+      "ifFalse": {
+        "text": "Moscow’s answer comes back: a fault. You waited, and nothing else happened.",
+        "effects": {
+          "tension": -12
+        },
+        "ending": "detente_blr_false_alarm"
+      }
+    },
+    {
+      "id": "evacuate",
+      "label": "Order Minsk evacuated",
+      "advice": "Minister for Emergencies: \"If it is real, every minute counts. If it is not, we will be forgiven.\"",
+      "ifTrue": {
+        "text": "Detonations are reported at Krichev and in Minsk.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "belarus_annihilation"
+      },
+      "ifFalse": {
+        "text": "A million people take to the roads. The warning is false.",
+        "effects": {
+          "tension": 8,
+          "support": -6
+        },
+        "ending": "cold_peace_blr_alert"
+      }
+    },
+    {
+      "id": "neutral",
+      "label": "Declare Belarus neutral, on air, now",
+      "advice": "Head of the Presidential Administration: \"Tell the world these are not our weapons, and this is not our war.\"",
+      "ifTrue": {
+        "text": "Detonations are reported at Krichev and in Minsk. Your declaration was the last broadcast from Belarus.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "belarus_annihilation"
+      },
+      "ifFalse": {
+        "text": "The warning is false. Your declaration is not.",
+        "effects": {
+          "tension": -6
+        },
+        "ending": "belarus_neutral"
+      }
+    }
+  ],
+  "defaultOption": "ask",
+  "defaultNote": "If you do not decide, you will demand the truth from Moscow and wait.",
+  "timeoutNote": "You demand the truth from Moscow, and wait."
+}

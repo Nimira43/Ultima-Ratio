@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_gas_price",
+  "title": "The gas bill",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Gazprom wants to double what Belarus pays for gas. Your economy runs on cheap Russian energy. Whether Moscow can be talked down depends on how much it values you this month.",
+  "source": "Ministry of Energy",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "standing",
+      "base": 0.1,
+      "perPoint": 0.009
+    }
+  },
+  "reveal": {
+    "true": "Moscow relented.",
+    "false": "Moscow did not relent."
+  },
+  "mapView": {
+    "center": [30, 55],
+    "zoom": 4
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "plead",
+      "label": "Fly to Moscow and ask in person",
+      "advice": "Prime Minister: \"A visit costs us pride. A gas price costs us everything.\"",
+      "ifTrue": {
+        "text": "Moscow relents after a long dinner. The price stays.",
+        "effects": {
+          "economy": 2,
+          "standing": -1
+        }
+      },
+      "ifFalse": {
+        "text": "You come home with a photograph and a bill.",
+        "effects": {
+          "economy": -6,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "pay",
+      "label": "Pay, and cut spending at home",
+      "advice": "Minister of Finance: \"Pay now. Complain later.\"",
+      "outcome": {
+        "text": "The bill is paid. Pensions are not raised this year.",
+        "effects": {
+          "economy": -3,
+          "support": -4
+        }
+      }
+    },
+    {
+      "id": "china",
+      "label": "Ask Beijing for a loan to cover it",
+      "advice": "Foreign Minister: \"China has money and no interest in our gas.\"",
+      "outcome": {
+        "text": "Beijing lends, at a price: a stake in a Belarusian port terminal. Moscow takes note.",
+        "effects": {
+          "economy": 2,
+          "standing": -6
+        }
+      }
+    }
+  ],
+  "defaultOption": "pay",
+  "defaultNote": "If you do not decide, Belarus will pay.",
+  "timeoutNote": "Belarus pays."
+}

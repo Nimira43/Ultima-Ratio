@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_target",
+  "title": "“The launchers will be targets”",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "NATO’s Secretary General has said publicly that Russian launchers in Belarus would be legitimate targets in any war. Belarusians near the base at Krichev are leaving their homes. You did not choose to host the missiles. You will share their fate.",
+  "source": "Ministry of Foreign Affairs",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "standing",
+      "base": 0.1,
+      "perPoint": 0.009
+    }
+  },
+  "reveal": {
+    "true": "Moscow listened.",
+    "false": "Moscow did not listen."
+  },
+  "mapView": {
+    "center": [30, 54],
+    "zoom": 4.5
+  },
+  "conditions": {
+    "rivals": {
+      "nato": [6, null]
+    }
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "move",
+      "label": "Ask Moscow to move the launchers back to Russia",
+      "advice": "Minister of Defence: \"Let them be targets in Russia, not here.\"",
+      "ifTrue": {
+        "text": "Moscow pulls two launchers back across the border, “for maintenance”. It is something.",
+        "effects": {
+          "tension": -4,
+          "standing": -4,
+          "support": 3
+        }
+      },
+      "ifFalse": {
+        "text": "Moscow refuses, and asks why you want to weaken the Union State.",
+        "effects": {
+          "standing": -6
+        }
+      }
+    },
+    {
+      "id": "defiant",
+      "label": "Answer NATO defiantly",
+      "advice": "Chief of the General Staff: \"Threats against Belarus will be answered by the Union State.\"",
+      "outcome": {
+        "text": "Moscow applauds. Families near Krichev keep packing.",
+        "effects": {
+          "standing": 6,
+          "tension": 3,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "neutral",
+      "label": "Say quietly that Belarus wants no war with anyone",
+      "advice": "Foreign Minister: \"Remind both sides that we are a country, not a launch pad.\"",
+      "outcome": {
+        "text": "Both capitals hear it. Neither changes anything.",
+        "effects": {
+          "standing": -3,
+          "support": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "defiant",
+  "defaultNote": "If you do not decide, Minsk will answer NATO defiantly.",
+  "timeoutNote": "Minsk answers NATO defiantly."
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_troops_stay",
+  "title": "An exercise that does not end",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "A Russian armoured division arrived for an exercise three months ago. The exercise has finished. The division has not left. Its commander says he is waiting for orders. Polish and Lithuanian forces on the other side of the border are waiting too.",
+  "source": "General Staff",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "standing",
+      "base": 0.1,
+      "perPoint": 0.009
+    }
+  },
+  "reveal": {
+    "true": "Moscow agreed to withdraw.",
+    "false": "Moscow did not withdraw."
+  },
+  "mapView": {
+    "center": [30, 54],
+    "zoom": 4.5
+  },
+  "conditions": {
+    "tension": [28, null]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "ask",
+      "label": "Ask Moscow to bring them home",
+      "advice": "Minister of Defence: \"Ask privately. Let them say yes without losing face.\"",
+      "ifTrue": {
+        "text": "The division leaves within the month.",
+        "effects": {
+          "tension": -4,
+          "support": 3,
+          "standing": -2
+        }
+      },
+      "ifFalse": {
+        "text": "Moscow says the division will stay “for the security of the Union State”.",
+        "effects": {
+          "standing": -4,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "accept",
+      "label": "Accept them as a guarantee",
+      "advice": "Chief of the General Staff: \"If NATO comes, we will be glad of them.\"",
+      "outcome": {
+        "text": "The division stays. So does the tension on the border.",
+        "effects": {
+          "standing": 5,
+          "tension": 2,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "public",
+      "label": "Say publicly they should leave",
+      "advice": "Foreign Minister: \"Let the world see that Belarus is still sovereign.\"",
+      "outcome": {
+        "text": "The statement makes headlines in Warsaw and Vilnius. In Moscow, it makes enemies.",
+        "effects": {
+          "standing": -15,
+          "support": 5,
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "accept",
+  "defaultNote": "If you do not decide, the division will stay.",
+  "timeoutNote": "The division stays."
+}

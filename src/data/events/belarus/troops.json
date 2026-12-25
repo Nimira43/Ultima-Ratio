@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_troops",
+  "title": "Moscow wants Belarusian troops",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Moscow asks for Belarusian army units to join Russian forces “for joint operations”. You have avoided this for years: your officers fear it, and so do their mothers. Moscow says the time for sitting on the fence is over.",
+  "source": "General Staff",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "support",
+      "base": -0.1,
+      "perPoint": 0.013
+    }
+  },
+  "reveal": {
+    "true": "The army obeyed.",
+    "false": "The army balked."
+  },
+  "mapView": {
+    "center": [32, 52],
+    "zoom": 4
+  },
+  "conditions": {
+    "rivals": {
+      "russia": [3, null]
+    }
+  },
+  "weight": 2,
+  "repeatable": true,
+  "repeatAfterDays": 24,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "send",
+      "label": "Send a brigade",
+      "advice": "Chief of the General Staff: \"If we must, let it be a small force, and let it be ours.\"",
+      "ifTrue": {
+        "text": "The brigade crosses the border in good order. Moscow is grateful.",
+        "effects": {
+          "standing": 14,
+          "support": -4,
+          "tension": 3,
+          "rung": 4
+        }
+      },
+      "ifFalse": {
+        "text": "Two battalions refuse to board the trains. The story leaks; Moscow is furious and so are the generals.",
+        "effects": {
+          "standing": -6,
+          "support": -8,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "bases",
+      "label": "Offer bases and logistics instead of troops",
+      "advice": "Minister of Defence: \"Give them roads and railways. Keep our soldiers at home.\"",
+      "outcome": {
+        "text": "Moscow accepts, grudgingly. Your railways are full of Russian trains.",
+        "effects": {
+          "standing": 4,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse",
+      "advice": "Chairman of the KGB: \"The army will not fight for Moscow. Do not test it.\"",
+      "outcome": {
+        "text": "Moscow is coldly polite. Gas talks stall.",
+        "effects": {
+          "standing": -14,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "bases",
+  "defaultNote": "If you do not decide, Belarus will offer bases instead of troops.",
+  "timeoutNote": "Belarus offers bases instead of troops."
+}

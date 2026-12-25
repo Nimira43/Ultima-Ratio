@@ -46,5 +46,17 @@
       "Russian mobile missile launchers are leaving their garrisons in Siberia.",
       "Senior Russian officials’ families are reported leaving Moscow."
     ]
+  },
+  "belarus": {
+    "from": "nato",
+    "event": "blr_launch_warning",
+    "signs": [
+      "The American president’s airborne command post is airborne and has not landed.",
+      "Several US ballistic-missile submarines sail from Kings Bay and Bangor at once.",
+      "US bombers are being loaded at bases in North Dakota and Louisiana.",
+      "American command networks switch to unusual encrypted traffic patterns.",
+      "The US Vice-President has been moved to an undisclosed location.",
+      "Western embassies in Moscow are quietly sending staff home."
+    ]
   }
 }

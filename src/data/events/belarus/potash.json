@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_potash",
+  "title": "The potash route",
+  "region": "polish_border",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Potash fertiliser is one of Belarus’s biggest exports. Lithuania has closed its port to it under sanctions. The alternatives are Russian ports, at Russian prices, or a quiet deal with a European middleman that might get Belarus sanctioned further.",
+  "source": "Ministry of Economy",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [25, 55],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 25,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "russia",
+      "label": "Ship through Russian ports",
+      "advice": "Prime Minister: \"Slower, dearer, but safe.\"",
+      "outcome": {
+        "text": "The potash moves east. Moscow takes a cut, and notes your gratitude.",
+        "effects": {
+          "economy": -1,
+          "standing": 4
+        }
+      }
+    },
+    {
+      "id": "middleman",
+      "label": "Use the European middleman",
+      "advice": "Minister of Economy: \"Money is money.\"",
+      "ifTrue": {
+        "text": "The deal works, quietly.",
+        "effects": {
+          "economy": 4
+        }
+      },
+      "ifFalse": {
+        "text": "The deal is exposed by journalists. New EU sanctions follow.",
+        "effects": {
+          "economy": -3,
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "stockpile",
+      "label": "Stockpile it and wait",
+      "advice": "Minister of Finance: \"Sanctions change. Fertiliser keeps.\"",
+      "outcome": {
+        "text": "Warehouses fill. Revenues fall.",
+        "effects": {
+          "economy": -3
+        }
+      }
+    }
+  ],
+  "defaultOption": "russia",
+  "defaultNote": "If you do not decide, potash will go through Russian ports.",
+  "timeoutNote": "Potash goes through Russian ports."
+}

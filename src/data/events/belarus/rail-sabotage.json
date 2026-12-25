@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_rail_sabotage",
+  "title": "Sabotage on the railway",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Relay cabinets on the main line carrying Russian military equipment have been burned. A group of Belarusian railway workers claim it online, calling themselves partisans. Moscow wants arrests, fast.",
+  "source": "KGB of Belarus",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [28, 53],
+    "zoom": 5
+  },
+  "conditions": {
+    "tension": [32, null]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 24,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "crackdown",
+      "label": "Order a sweeping crackdown",
+      "advice": "Chairman of the KGB: \"Every railway worker in the region, questioned.\"",
+      "outcome": {
+        "text": "Dozens are arrested. The sabotage stops. Fear spreads.",
+        "effects": {
+          "standing": 5,
+          "support": -2,
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "targeted",
+      "label": "Find the culprits quietly",
+      "advice": "Minister of Internal Affairs: \"Catch the few. Leave the many alone.\"",
+      "outcome": {
+        "text": "Three men are arrested. The rest of the railway keeps working.",
+        "effects": {
+          "standing": 1
+        }
+      }
+    },
+    {
+      "id": "protect",
+      "label": "Blame “foreign provocateurs” and arrest no one",
+      "advice": "Prime Minister: \"Our railwaymen are not the enemy.\"",
+      "outcome": {
+        "text": "Moscow suspects you are protecting them. You might be.",
+        "effects": {
+          "standing": -6,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "targeted",
+  "defaultNote": "If you do not decide, the KGB will look for the culprits quietly.",
+  "timeoutNote": "The KGB looks for the culprits quietly."
+}

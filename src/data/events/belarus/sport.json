@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_sport",
+  "title": "Athletes without a flag",
+  "region": "minsk",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "International federations will let Belarusian athletes compete only as neutrals, without the flag or anthem, and only if they sign a statement against the war. Moscow wants a boycott in solidarity. Your athletes want to compete.",
+  "source": "Ministry of Sport",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [20, 52],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "compete",
+      "label": "Let them compete as neutrals",
+      "advice": "Minister of Sport: \"Let the young people run. They are not soldiers.\"",
+      "outcome": {
+        "text": "A Belarusian wins a silver medal under a white flag. Moscow calls it disloyalty.",
+        "effects": {
+          "support": 3,
+          "standing": -5
+        }
+      }
+    },
+    {
+      "id": "boycott",
+      "label": "Boycott, with Russia",
+      "advice": "Head of the Presidential Administration: \"Solidarity costs nothing we need.\"",
+      "outcome": {
+        "text": "The boycott is announced. Some athletes defect.",
+        "effects": {
+          "standing": 5,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "label": "Say nothing; let each athlete decide",
+      "advice": "Foreign Minister: \"Not every question needs a state answer.\"",
+      "outcome": {
+        "text": "Some go, some stay. Nobody is satisfied."
+      }
+    }
+  ],
+  "defaultOption": "quiet",
+  "defaultNote": "If you do not decide, each athlete will decide.",
+  "timeoutNote": "Each athlete decides."
+}

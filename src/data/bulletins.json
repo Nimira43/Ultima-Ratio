@@ -1002,5 +1002,130 @@
     "audience": ["uk"],
     "repeatable": true,
     "repeatAfterDays": 14
+  },
+  {
+    "id": "blr_gas",
+    "text": "Moscow agrees to hold the gas price for another year. State television calls it brotherly friendship.",
+    "src": "Ministry of Energy",
+    "conf": "high",
+    "effects": {
+      "economy": 2,
+      "standing": 1
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_tractor",
+    "text": "The tractor works in Minsk moves to a four-day week. Exports to Europe have dried up.",
+    "src": "Ministry of Economy",
+    "conf": "medium",
+    "effects": {
+      "economy": -2,
+      "support": -1
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_kgb",
+    "text": "The KGB reports arrests of “extremists” planning protests. Western embassies object.",
+    "src": "KGB of Belarus",
+    "conf": "medium",
+    "effects": {
+      "support": 1,
+      "tension": 1
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_exiles",
+    "text": "Opposition exiles in Vilnius hold a large rally and ask Western governments for recognition.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "support": -2
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_russian_officers",
+    "text": "Russian officers are now posted in three Belarusian ministries “to coordinate”.",
+    "src": "Presidential Administration",
+    "conf": "medium",
+    "effects": {
+      "standing": 2,
+      "support": -2
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_china_trains",
+    "text": "A record number of China–Europe freight trains crossed Belarus this month.",
+    "src": "Belarusian Railways",
+    "conf": "high",
+    "effects": {
+      "economy": 2
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_polish_drill",
+    "text": "Poland holds a large exercise near Brest. Your general staff asks for more readiness.",
+    "src": "General Staff",
+    "conf": "medium",
+    "effects": {
+      "tension": 2
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_moscow_tv",
+    "text": "Russian state television calls Belarus “a region that has not yet come home”. Minsk complains quietly.",
+    "src": "Open source",
+    "conf": "medium",
+    "effects": {
+      "support": -1
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_harvest",
+    "text": "A good harvest. Food prices fall and the countryside is content.",
+    "src": "Ministry of Agriculture",
+    "conf": "medium",
+    "effects": {
+      "support": 2,
+      "economy": 1
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "blr_emigration",
+    "text": "Young IT workers continue to leave for Poland and Georgia.",
+    "src": "Ministry of Economy",
+    "conf": "medium",
+    "effects": {
+      "economy": -1
+    },
+    "audience": ["belarus"],
+    "repeatable": true,
+    "repeatAfterDays": 10
   }
 ]

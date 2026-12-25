@@ -112,7 +112,11 @@ function supportTarget(state, data) {
     start +
       (state.economy - 100) * 0.4 -
       Math.max(0, state.tension - 55) * 0.35 -
-      gap * rulesFor(state, data).weaknessPenalty,
+      gap * rulesFor(state, data).weaknessPenalty +
+      // For some middle powers, power at home rests on the patron's favour
+      // (rules.homeFromStanding): Moscow's displeasure loosens the security services
+      ((state.standing ?? 50) - 50) *
+        (rulesFor(state, data).homeFromStanding ?? 0),
     0,
     100,
   )

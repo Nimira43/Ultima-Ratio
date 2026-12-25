@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_drone",
+  "title": "A drone in a field",
+  "region": "polish_border",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "A military drone has crashed in a field near Grodno, close to the borders of Poland and Lithuania. Nobody has claimed it. Moscow says it was NATO’s. Warsaw says it was Russian. Your engineers will have the answer in a day, if you want it.",
+  "source": "Air Force and Air Defence",
+  "confidence": 55,
+  "truthChance": 0.5,
+  "reveal": {
+    "true": "The drone was Russian.",
+    "false": "The drone was from a NATO exercise."
+  },
+  "mapView": {
+    "center": [25, 53.5],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [
+    {
+      "id": "serials",
+      "label": "Have your engineers examine it",
+      "cost": 30,
+      "type": "sensor",
+      "accuracy": 0.85,
+      "confidence": 70,
+      "positive": "The serial numbers and electronics are Russian.",
+      "negative": "The electronics are Western, from a NATO exercise."
+    }
+  ],
+  "options": [
+    {
+      "id": "nato",
+      "label": "Blame NATO, as Moscow does",
+      "advice": "Chief of the General Staff: \"Say what Moscow says. It is safer.\"",
+      "ifTrue": {
+        "text": "The drone turns out to be Russian, and the West says so loudly. Moscow is pleased you covered for it.",
+        "effects": {
+          "standing": 4,
+          "tension": 2
+        }
+      },
+      "ifFalse": {
+        "text": "It was from a NATO exercise, as you said. You look well informed for once.",
+        "effects": {
+          "standing": 3,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "truth",
+      "label": "Investigate and publish the truth",
+      "advice": "Foreign Minister: \"A small country lives on its credibility.\"",
+      "ifTrue": {
+        "text": "Your engineers confirm it is Russian, and you say so. Moscow is livid.",
+        "effects": {
+          "standing": -10,
+          "support": 2
+        }
+      },
+      "ifFalse": {
+        "text": "Your engineers confirm it came from a NATO exercise. Moscow is delighted with your honesty.",
+        "effects": {
+          "standing": 4,
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "label": "Say nothing and return it quietly",
+      "advice": "Chairman of the KGB: \"Not everything needs a statement.\"",
+      "outcome": {
+        "text": "The wreckage disappears into a hangar."
+      }
+    }
+  ],
+  "defaultOption": "quiet",
+  "defaultNote": "If you do not decide, the wreckage will be quietly stored.",
+  "timeoutNote": "The wreckage is quietly stored."
+}

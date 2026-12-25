@@ -66,11 +66,11 @@ function eligible(state, data, patron, now) {
 
 // What a patron's decision does to the world a middle power lives in. Its own home
 // front, economy and allies are its business; posture and tension are everyone's.
-function worldEffects(state, patron, effects = {}) {
+function worldEffects(state, patron, effects = {}, scale = 0.7) {
   // Background crises move the world, but less sharply than a player's: the big
   // escalations come from each power's doctrine, not from a single decision
   const out = {}
-  if (effects.tension) out.tension = Math.round(effects.tension * 0.7)
+  if (effects.tension) out.tension = Math.round(effects.tension * scale)
   if (effects.hotspots)
     out.hotspots = Object.fromEntries(
       Object.entries(effects.hotspots).map(([k, v]) => [k, Math.round(v / 2)]),
@@ -114,7 +114,9 @@ export function patronTick(state, data, log, rand = Math.random) {
     state.flags.delete('counselled_caution')
     pc.calmUntil = now + CALM_DAYS * 1440
   }
-  const hawk = now < (pc.calmUntil ?? 0) ? 0.05 : 0.2
+  // Each patron has its own temperament (rules.patronHawk, rules.backgroundScale)
+  const rules = data.powers[state.side].rules
+  const hawk = now < (pc.calmUntil ?? 0) ? 0.05 : (rules.patronHawk ?? 0.2)
   const r = rand()
   const option =
     r < 0.6
@@ -124,7 +126,10 @@ export function patronTick(state, data, log, rand = Math.random) {
         : def.options[Math.floor(rand() * def.options.length)]
   const truth = rand() < resolveChance(def.truthChance, state)
   const outcome = outcomeFor(option, truth)
-  applyEffects(state, worldEffects(state, patron, outcome.effects))
+  applyEffects(
+    state,
+    worldEffects(state, patron, outcome.effects, rules.backgroundScale ?? 0.7),
+  )
 
   const name =
     data.powers[state.side].rules.rivalNames?.[patron] ??

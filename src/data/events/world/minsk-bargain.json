@@ -113,6 +113,55 @@
       "defaultOption": "pay",
       "defaultNote": "If you do not decide, the Finance Ministry will pay.",
       "timeoutNote": "The Finance Ministry pays."
+    },
+    "belarus": {
+      "title": "Moscow and Washington both call",
+      "source": "Presidential Administration",
+      "briefing": "Moscow wants you to accept more Russian troops “for your security”. At the same time, an American envoy is hinting at sanctions relief if you release prisoners. Each side knows about the other’s offer. Your loyalty is a bargain, and both are bidding.",
+      "options": [
+        {
+          "id": "moscow",
+          "label": "Take Moscow’s offer: troops, gas and a loan",
+          "advice": "Prime Minister: \"Moscow pays now. Washington pays maybe.\"",
+          "outcome": {
+            "text": "The troops arrive with the money.",
+            "effects": {
+              "standing": 8,
+              "economy": 3,
+              "tension": 2,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "washington",
+          "label": "Take Washington’s: prisoners for sanctions relief",
+          "advice": "Foreign Minister: \"One door open to the West is worth a cold winter.\"",
+          "outcome": {
+            "text": "The prisoners go west. The gas talks with Moscow become very difficult.",
+            "effects": {
+              "standing": -10,
+              "economy": 2,
+              "tension": -2
+            }
+          }
+        },
+        {
+          "id": "both",
+          "label": "Play them against each other a little longer",
+          "advice": "Head of the Presidential Administration: \"As long as both are bidding, we are worth something.\"",
+          "outcome": {
+            "text": "Both sides raise their offers, and their suspicion.",
+            "effects": {
+              "standing": -3,
+              "economy": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "both",
+      "defaultNote": "If you do not decide, Minsk will keep both sides waiting.",
+      "timeoutNote": "Minsk keeps both sides waiting."
     }
   }
 }
