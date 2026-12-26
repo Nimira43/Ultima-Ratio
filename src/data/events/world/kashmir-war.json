@@ -184,6 +184,66 @@
       "defaultOption": "demand",
       "defaultNote": "If you do not decide, China will join the call for a ceasefire.",
       "timeoutNote": "China joins the call for a ceasefire."
+    },
+    "pakistan": {
+      "title": "War with India",
+      "source": "General Headquarters",
+      "briefing": "India and Pakistan are at war. Indian armoured columns have broken through in the south and are driving towards the Indus. Your reserves are thin. The army chief says the front may not hold for more than two days. Pakistan’s short-range nuclear weapons exist for exactly this moment.",
+      "options": [
+        {
+          "id": "nuclear",
+          "label": "Authorise a single battlefield nuclear weapon on the advancing columns",
+          "advice": "Chief of Army Staff: \"One weapon, on our own soil, against tanks. It is what they were built for.\"",
+          "outcome": {
+            "text": "The order is given.",
+            "effects": {
+              "rung": 9,
+              "tension": 40
+            },
+            "ending": "pak_nuclear_first"
+          }
+        },
+        {
+          "id": "ceasefire",
+          "label": "Accept a ceasefire on the current lines",
+          "advice": "Foreign Minister: \"Lose ground, not cities.\"",
+          "outcome": {
+            "text": "You accept a ceasefire brokered by Beijing and Washington. Indian forces stop where they are. The army is humiliated, and so are you.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -30
+              },
+              "support": -12,
+              "tension": -6
+            }
+          }
+        },
+        {
+          "id": "fight",
+          "label": "Fight on with conventional forces",
+          "advice": "Corps Commander: \"We have held them before. Give us the chance.\"",
+          "ifTrue": {
+            "text": "Your reserves hold the line along the canals. The front stabilises.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -10
+              },
+              "support": 4,
+              "tension": 4
+            }
+          },
+          "ifFalse": {
+            "text": "The front breaks.",
+            "effects": {
+              "tension": 10
+            },
+            "ending": "pak_lines_break"
+          }
+        }
+      ],
+      "defaultOption": "fight",
+      "defaultNote": "If you do not decide, the army will fight on conventionally.",
+      "timeoutNote": "The army fights on conventionally."
     }
   }
 }

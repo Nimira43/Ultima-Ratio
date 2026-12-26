@@ -743,8 +743,8 @@ export function validate(data) {
   for (const [side, w] of Object.entries(data.warnings ?? {})) {
     const where = `warnings.json: "${side}"`
     if (!powerIds.includes(side)) errors.push(`${where}: unknown side`)
-    if (!powerIds.includes(w.from))
-      errors.push(`${where}: unknown adversary "${w.from}"`)
+    if (w.hotspot ? !hotspots[w.hotspot] : !powerIds.includes(w.from))
+      errors.push(`${where}: unknown adversary "${w.hotspot ?? w.from}"`)
     if (!events[w.event]) errors.push(`${where}: event "${w.event}" not found`)
     if (!Array.isArray(w.signs) || w.signs.length < 3 || !w.signs.every(isText))
       errors.push(`${where}: needs at least three "signs"`)

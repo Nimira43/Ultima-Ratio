@@ -1,6 +1,6 @@
 # Ultima Ratio — prototype
 
-A serious real-time crisis simulation. You play as one of the following nations: USA (Nato), Russia, China, UK or Belarus.
+A serious real-time crisis simulation. Play as one of six nations - USA (Nato), Russia, China, UK, Belarus or Pakistan.
 
 ## Run it
 
@@ -238,6 +238,16 @@ Belarus is the mirror of the UK. Its patron is Russia, and its twist is that it 
 - **16 crises of its own:** migrants at the Polish border, closer Union State integration, Moscow asking for Belarusian troops, potash sanctions, an American offer of sanctions relief for political prisoners, a drone of unknown origin, the gas bill, a Russian division that does not go home, railway sabotage, a Chinese investment offer, protests in Minsk, a general who reports to Moscow, athletes without a flag, NATO naming the launchers as targets. Plus Belarus's own version of the Minsk bargain that the other sides fight over.
 - **A launch warning without missiles.** Belarus has no nuclear weapons of its own. What it controls is Minsk and what it says: demand the truth from Moscow, evacuate the capital, or declare neutrality on air, which Moscow will not forgive even if the warning is false.
 
+## Middle powers: Pakistan
+
+Pakistan's patron is China, and its twist is a nuclear rival of its own: India, which is not one of the big three. In Pakistan's game, the warning system reads India's preparation from the Kashmir flashpoint (`warnings.json` `"hotspot": "kashmir"`): a war there counts like an adversary at war.
+
+- **The army's confidence** is the home front; losing it means being **removed**, as has happened before in Pakistan. Standing in Beijing matters a little to it too.
+- **The opening:** the National Command Authority. Will you let corps commanders use battlefield nuclear weapons if communications with Islamabad are cut and the front is collapsing? If the front later breaks in a war with India, that decision changes the ending (`byFlag`).
+- **12 crises of its own:** Chinese engineers killed in Balochistan, an IMF bailout or Beijing's money, shelling on the Line of Control, attacks from across the Afghan border, an American request for a drone base, India withholding river data, a Chinese navy at Gwadar, catastrophic floods, marchers on Islamabad, a Gulf friend asking for troops. Plus Pakistan's own versions of the three Kashmir crises and of Iran's hidden site: Pakistan is in the Kashmir crisis, not watching it.
+- **A launch warning with minutes, not hours.** India's missiles would reach Pakistan's cities in about five minutes. No satellite can confirm, and the generals expect an order.
+- **The army acts if you do not.** In simulated games, a Prime Minister who lets every deadline pass finds the army mobilising and retaliating, and the crisis with India escalating towards a nuclear alert. Pakistan's fragile economy collapses in about one game in ten.
+
 ## Saving
 
 **Save** in the top bar opens three save slots; the world waits while the panel is open. The game also autosaves to one slot after every decision and once a game day, and **Continue** on the title screen lists every save. A loaded game arrives paused so you can get your bearings (that wait does not count as a pause in the final report). Saves can be exported to a JSON file and loaded from one, which also works where the browser will not keep them.
@@ -248,6 +258,5 @@ An **Iron Clock** game has no Save button: only its autosave, which lets you ret
 
 ## Next
 
-- **Pakistan**, the third middle power: China's partner, with a nuclear rival of its own.
 - **Standing**: how the world sees each country, as something events can move (Rwanda's story).
 - More of each campaign, so long games repeat less.

@@ -182,5 +182,40 @@
   "belarus_neutral": {
     "title": "Neutrality",
     "text": "You declared Belarus neutral in the middle of the night, and asked both sides to keep their weapons off your soil. The warning was false; your declaration was not. Moscow did not forgive it. Within a week the Union State had a new president in Minsk, and you had a flat in a European capital and a book to write."
+  },
+  "pak_removed": {
+    "title": "Removed",
+    "text": "The army chief came to see you in the evening, as you had feared he might. By morning a caretaker government was in place and the statement on television spoke of “the national interest”. It has happened before in Pakistan. The crisis went on without you; in Beijing and Washington, the calls now went to Rawalpindi."
+  },
+  "pak_nuclear_first": {
+    "title": "Limited nuclear war",
+    "text": "You authorised a single low-yield nuclear weapon against Indian armour on Pakistani soil, to stop an advance your army could not. India’s answer was not limited. Two nations that share rivers, languages and a long history have now done what no one had done since 1945, twice over. The world is still counting."
+  },
+  "pak_predelegated_use": {
+    "title": "Limited nuclear war",
+    "text": "When the front broke, a corps commander used the authority you had pre-delegated on your first day, and fired a battlefield nuclear weapon at the Indian columns. You learned of it from the television. India answered. The decision you had handed down in peacetime was taken in minutes, by someone you never met, at the worst moment of all."
+  },
+  "pak_lines_break": {
+    "title": "Defeat",
+    "text": "The front broke and your army fell back. Central control held: no nuclear weapon was used. A ceasefire was imposed by Washington and Beijing together, on terms Pakistan had no power to refuse. Pakistan lost ground and pride. It did not lose its cities. History may judge that the better bargain.",
+    "byFlag": {
+      "pak_predelegated": "pak_predelegated_use"
+    }
+  },
+  "pak_annihilation": {
+    "title": "Annihilation",
+    "text": "Indian warheads struck Pakistan’s cities, and Pakistan’s answered India’s. In twenty minutes, between them, two countries lost more people than any war in history. The smoke rose high enough to dim the sun over half the world. There is no epilogue."
+  },
+  "pak_annihilation_false_alarm": {
+    "title": "Annihilation",
+    "text": "The radar tracks were a fault. Pakistan’s missiles were real, and India saw them rise. There is no epilogue."
+  },
+  "detente_pak_false_alarm": {
+    "title": "Détente",
+    "text": "The radar tracks were a fault. You waited, with less time than any leader on earth, and nothing happened. Days later India and Pakistan agreed to restore the hotline between their military operations chiefs, and to use it. It is not peace. It is a start."
+  },
+  "cold_peace_pak_alert": {
+    "title": "Cold peace",
+    "text": "Your missiles were dispersed and readied on a false alarm, and India’s satellites saw every launcher move. India readied its own. The fault was found in hours. Both countries now know how little time either would have, and neither sleeps easier for knowing it."
   }
 }

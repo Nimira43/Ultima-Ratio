@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_command",
+  "title": "Who may use them?",
+  "region": "islamabad",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 600,
+  "briefing": "Your first meeting of the National Command Authority. Pakistan has short-range nuclear weapons meant to stop an Indian armoured thrust on Pakistani soil. The army chief asks you to approve standing instructions: in a war, if communications with Islamabad are cut and the front is collapsing, corps commanders may use them without asking. India’s missiles would reach Islamabad in minutes. Communications might not survive.",
+  "source": "National Command Authority",
+  "confidence": 100,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [71, 31],
+    "zoom": 4
+  },
+  "weight": 0,
+  "followUpOnly": true,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "predelegate",
+      "label": "Approve the standing instructions",
+      "advice": "Chief of Army Staff: \"Deterrence only works if India believes we can act even if Islamabad cannot.\"",
+      "outcome": {
+        "text": "You sign. The instructions are sealed and sent to the corps headquarters.",
+        "setFlags": ["pak_predelegated"]
+      }
+    },
+    {
+      "id": "central",
+      "label": "Keep every decision in Islamabad",
+      "advice": "Foreign Secretary: \"Once you hand down that authority, you cannot take it back in the moment it matters.\"",
+      "outcome": {
+        "text": "The army chief accepts your decision, without enthusiasm.",
+        "effects": {
+          "support": -2
+        },
+        "setFlags": ["pak_central"]
+      }
+    },
+    {
+      "id": "ambiguous",
+      "label": "Leave it ambiguous: approve nothing in writing",
+      "advice": "National Security Adviser: \"Let India wonder. Let our generals wonder too.\"",
+      "outcome": {
+        "text": "Nothing is signed. Everyone leaves the meeting with a different idea of what was decided.",
+        "setFlags": ["pak_ambiguous"]
+      }
+    }
+  ],
+  "defaultOption": "ambiguous",
+  "defaultNote": "If you do not decide, nothing will be put in writing.",
+  "timeoutNote": "Nothing is put in writing."
+}

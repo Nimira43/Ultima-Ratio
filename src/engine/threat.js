@@ -39,8 +39,15 @@ export function strikePrep(state) {
 }
 
 function adversaryRung(state, data) {
-  const who = data.warnings?.[state.side]?.from
-  return who ? (state.rivals[who] ?? 1) : 1
+  const w = data.warnings?.[state.side]
+  // An adversary that is not a great power (India, for Pakistan) is read from a
+  // flashpoint: a war there is like an adversary at war, a volatile one like a blockade
+  if (w?.hotspot) {
+    const h = state.hotspots?.[w.hotspot]
+    if (!h) return 1
+    return h.war ? 8 : h.level >= 80 ? 7 : h.level >= 65 ? 6 : 1
+  }
+  return w?.from ? (state.rivals[w.from] ?? 1) : 1
 }
 
 function sign(state, data, log, rand, real) {

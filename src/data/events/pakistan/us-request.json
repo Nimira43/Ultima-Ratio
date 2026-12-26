@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_us_request",
+  "title": "An American request",
+  "region": "islamabad",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Washington asks for access to a Pakistani airbase for drones hunting militants in the region, as in the past. In return: military aid and support at the IMF. Beijing has made clear it would not welcome American aircraft in Pakistan again.",
+  "source": "Foreign Office",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [60, 30],
+    "zoom": 2.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 50,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "accept",
+      "label": "Agree",
+      "advice": "Finance Minister: \"The IMF listens to Washington. So should we.\"",
+      "outcome": {
+        "text": "American drones arrive. Beijing’s ambassador asks for an urgent meeting.",
+        "effects": {
+          "economy": 3,
+          "standing": -12,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "limited",
+      "label": "Agree to intelligence sharing only, no aircraft",
+      "advice": "National Security Adviser: \"Give them information. Keep their aircraft out.\"",
+      "outcome": {
+        "text": "Washington accepts the smaller deal. Beijing is watchful.",
+        "effects": {
+          "economy": 1,
+          "standing": -3
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse",
+      "advice": "Foreign Minister: \"The last time ended badly for everyone.\"",
+      "outcome": {
+        "text": "Washington is disappointed. Beijing is pleased.",
+        "effects": {
+          "standing": 6
+        }
+      }
+    }
+  ],
+  "defaultOption": "limited",
+  "defaultNote": "If you do not decide, Pakistan will offer intelligence sharing only.",
+  "timeoutNote": "Pakistan offers intelligence sharing only."
+}

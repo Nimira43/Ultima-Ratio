@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_water",
+  "title": "The rivers",
+  "region": "indus",
+  "audience": ["pakistan"],
+  "hotspot": "kashmir",
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "India has announced it will no longer share river-flow data under the treaty on the Indus and its tributaries, and will speed up dams upstream. Pakistan’s farms depend on those rivers. Your generals say stopping the water would be an act of war.",
+  "source": "Ministry of Water Resources",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [73, 31],
+    "zoom": 4.5
+  },
+  "conditions": {
+    "hotspots": {
+      "kashmir": [45, null]
+    }
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "warn",
+      "label": "Say publicly that blocking the water would mean war",
+      "advice": "Chief of Army Staff: \"Draw the line now, clearly.\"",
+      "outcome": {
+        "text": "The statement is broadcast everywhere. Delhi calls it a threat.",
+        "effects": {
+          "hotspots": {
+            "kashmir": 10
+          },
+          "support": 4,
+          "tension": 3
+        }
+      }
+    },
+    {
+      "id": "court",
+      "label": "Take India to international arbitration",
+      "advice": "Attorney General: \"The treaty is on our side. Use the law.\"",
+      "outcome": {
+        "text": "The case is filed. It will take years. The rivers keep flowing, for now.",
+        "effects": {
+          "hotspots": {
+            "kashmir": -2
+          },
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "beijing",
+      "label": "Ask Beijing to raise it with Delhi",
+      "advice": "Foreign Minister: \"China controls rivers that flow into India. Delhi knows it.\"",
+      "outcome": {
+        "text": "Beijing makes a quiet remark in Delhi about upstream neighbours. The temperature rises everywhere.",
+        "effects": {
+          "standing": 2,
+          "hotspots": {
+            "kashmir": 4
+          },
+          "tension": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "court",
+  "defaultNote": "If you do not decide, Pakistan will go to arbitration.",
+  "timeoutNote": "Pakistan goes to arbitration."
+}

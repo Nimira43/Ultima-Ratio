@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_gwadar",
+  "title": "A Chinese navy at Gwadar?",
+  "region": "gwadar",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Beijing asks for regular access for its warships at Gwadar, the Chinese-built port on Pakistan’s coast near the mouth of the Gulf. It would bind China closer to Pakistan’s defence. Washington, India and the Gulf states would see it as a Chinese naval base.",
+  "source": "Ministry of Defence",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [62, 25],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "accept",
+      "label": "Grant access",
+      "advice": "Chief of Naval Staff: \"Chinese ships in our waters make India think twice.\"",
+      "outcome": {
+        "text": "The first Chinese destroyer docks at Gwadar. Washington and Delhi protest.",
+        "effects": {
+          "standing": 12,
+          "tension": 3,
+          "economy": 1
+        }
+      }
+    },
+    {
+      "id": "limited",
+      "label": "Allow visits, not a permanent presence",
+      "advice": "Foreign Minister: \"Friends visit. They do not move in.\"",
+      "outcome": {
+        "text": "Beijing accepts, with a little disappointment.",
+        "effects": {
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse politely",
+      "advice": "Finance Minister: \"Our Gulf friends pay our bills too.\"",
+      "outcome": {
+        "text": "Beijing is displeased. The Gulf states are relieved.",
+        "effects": {
+          "standing": -8,
+          "economy": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "limited",
+  "defaultNote": "If you do not decide, Pakistan will allow visits only.",
+  "timeoutNote": "Pakistan allows visits only."
+}

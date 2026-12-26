@@ -227,5 +227,53 @@
         }
       }
     }
+  },
+  "pakistan": {
+    "name": "Pakistan",
+    "leaderTitle": "Prime Minister",
+    "country": "Pakistan",
+    "iso": "586",
+    "groups": ["SCO", "OIC", "China–Pakistan Economic Corridor"],
+    "middle": true,
+    "start": {
+      "support": 56,
+      "economy": 100,
+      "rung": 1
+    },
+    "playable": true,
+    "intro": "You are the Prime Minister of Pakistan. Your country has nuclear weapons and a neighbour that does too: India, six times larger, with whom Pakistan has fought four wars over Kashmir and much else. China is your closest friend and largest creditor; Washington is an old ally that comes and goes. Your economy lives from one loan to the next, and your government survives only as long as the army trusts it. In a crisis with India, the missiles have minutes to fly, not hours.",
+    "rules": {
+      "homeLabel": "The army’s confidence",
+      "collapseEnding": "pak_removed",
+      "allianceLabel": "Partners",
+      "alliesBloc": "china",
+      "selfAlly": "pakistan",
+      "patron": "china",
+      "patronLabel": "Standing in Beijing",
+      "standingStart": 66,
+      "rivalNames": {
+        "nato": "United States"
+      },
+      "patronHawk": 0.15,
+      "backgroundScale": 0.8,
+      "homeFromStanding": 0.1,
+      "weaknessPenalty": 1,
+      "tradeExposure": 0.0015,
+      "posture": {
+        "consensus": {},
+        "raiseCooldownHours": 4,
+        "standDownHours": 8,
+        "standDownCost": 3,
+        "outmatchedCost": 6
+      },
+      "indecision": {
+        "support": -5,
+        "tension": 2,
+        "alliesByStance": {
+          "firm": -2,
+          "cautious": -1
+        }
+      }
+    }
   }
 }

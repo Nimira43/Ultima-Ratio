@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_afghan",
+  "title": "Attack from across the border",
+  "region": "afghan_border",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Militants have overrun a border post in the north-west, killing twelve soldiers. Pakistan says they came from Afghanistan, whose rulers deny sheltering them. The army wants to strike their camps across the border.",
+  "source": "Inter-Services Public Relations",
+  "confidence": 65,
+  "truthChance": 0.6,
+  "reveal": {
+    "true": "The attackers came from Afghan soil.",
+    "false": "The attackers were based inside Pakistan."
+  },
+  "mapView": {
+    "center": [70, 34],
+    "zoom": 5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [
+    {
+      "id": "trail",
+      "label": "Ask intelligence where the attackers came from",
+      "cost": 25,
+      "type": "sensor",
+      "accuracy": 0.75,
+      "confidence": 70,
+      "positive": "Intercepts trace the attackers to a camp in Afghanistan.",
+      "negative": "Intercepts suggest the group was based inside Pakistan."
+    }
+  ],
+  "options": [
+    {
+      "id": "strike",
+      "label": "Strike the camps in Afghanistan",
+      "advice": "Chief of Army Staff: \"They will keep coming while the camps exist.\"",
+      "ifTrue": {
+        "text": "The strikes hit training camps. Kabul protests; the attacks slow.",
+        "effects": {
+          "support": 4,
+          "tension": 2
+        }
+      },
+      "ifFalse": {
+        "text": "The strikes hit villages, not camps. Kabul’s outrage is matched by the world’s.",
+        "effects": {
+          "support": -3,
+          "tension": 3
+        }
+      }
+    },
+    {
+      "id": "border",
+      "label": "Seal the border crossings",
+      "advice": "Minister of Interior: \"No trade, no traffic, until Kabul acts.\"",
+      "outcome": {
+        "text": "The crossings close. Trade stops; so, for a while, do the attacks.",
+        "effects": {
+          "economy": -2,
+          "support": 1
+        }
+      }
+    },
+    {
+      "id": "talks",
+      "label": "Ask Beijing to press Kabul",
+      "advice": "Foreign Minister: \"China has more leverage in Kabul than we do.\"",
+      "outcome": {
+        "text": "Beijing raises it with Kabul. Little changes.",
+        "effects": {
+          "standing": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "border",
+  "defaultNote": "If you do not decide, the border crossings will be sealed.",
+  "timeoutNote": "The border crossings are sealed."
+}

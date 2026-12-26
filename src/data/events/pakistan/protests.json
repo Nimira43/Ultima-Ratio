@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_protests",
+  "title": "Marchers on the capital",
+  "region": "islamabad",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 180,
+  "briefing": "Tens of thousands of supporters of a popular opposition movement are marching on Islamabad, angry about prices and what they call a government picked by the army. The Interior Minister wants to block the roads with shipping containers. The army chief wants to know what you intend.",
+  "source": "Ministry of Interior",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "support",
+      "base": -0.1,
+      "perPoint": 0.013
+    }
+  },
+  "reveal": {
+    "true": "The army backed you.",
+    "false": "The army hesitated."
+  },
+  "mapView": {
+    "center": [73, 33.7],
+    "zoom": 6
+  },
+  "conditions": {
+    "tension": [35, null]
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 35,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "block",
+      "label": "Block the roads and arrest the leaders",
+      "advice": "Minister of Interior: \"Stop them before they reach the capital.\"",
+      "ifTrue": {
+        "text": "The containers hold. The leaders are arrested. The streets go quiet, for now.",
+        "effects": {
+          "support": 2,
+          "tension": 1
+        }
+      },
+      "ifFalse": {
+        "text": "The army refuses to be seen confronting the crowds. The marchers reach the capital.",
+        "effects": {
+          "support": -10,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "talk",
+      "label": "Meet their leaders",
+      "advice": "National Security Adviser: \"Let them talk to you, not shout at you.\"",
+      "outcome": {
+        "text": "The talks calm the streets. The army thinks you have been weak.",
+        "effects": {
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "election",
+      "label": "Promise early elections",
+      "advice": "Foreign Minister: \"Give them a date. Dates calm people.\"",
+      "outcome": {
+        "text": "The crowds go home with a date. The generals are not consulted, and notice.",
+        "effects": {
+          "support": -5,
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "block",
+  "defaultNote": "If you do not decide, the roads will be blocked.",
+  "timeoutNote": "The roads are blocked."
+}

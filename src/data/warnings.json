@@ -58,5 +58,17 @@
       "The US Vice-President has been moved to an undisclosed location.",
       "Western embassies in Moscow are quietly sending staff home."
     ]
+  },
+  "pakistan": {
+    "hotspot": "kashmir",
+    "event": "pak_launch_warning",
+    "signs": [
+      "Indian strike aircraft are being dispersed from their bases in Punjab and Rajasthan.",
+      "India’s missile regiments are reported moving out of their garrisons.",
+      "India’s defence minister cancels a foreign visit at an hour’s notice.",
+      "Indian naval submarines leave Visakhapatnam within hours of each other.",
+      "Indian military networks switch to unusual encrypted traffic.",
+      "Indian civil aviation suddenly closes airspace along the western border."
+    ]
   }
 }

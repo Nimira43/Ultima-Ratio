@@ -792,7 +792,10 @@ function showIntro() {
   // Middle powers: countries whose survival is decided in someone else's capital
   const middle = [
     ...powers.filter(([, p]) => p.middle),
-    ...COMING_MIDDLE.map(([id, name]) => [id, { name }]),
+    ...COMING_MIDDLE.filter(([id]) => !DATA.powers[id]).map(([id, name]) => [
+      id,
+      { name },
+    ]),
   ]
     .map(sideButton)
     .join('')

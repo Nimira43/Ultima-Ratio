@@ -1,0 +1,36 @@
+{
+  "id": "opening-the-line",
+  "items": [
+    {
+      "atHours": 12,
+      "text": "Firing is reported across the Line of Control in the Neelum valley. Each army blames the other.",
+      "src": "Inter-Services Public Relations",
+      "conf": "medium",
+      "effects": {
+        "tension": 1,
+        "hotspots": {
+          "kashmir": 4
+        }
+      }
+    },
+    {
+      "atHours": 30,
+      "text": "The IMF says Pakistan’s next loan instalment depends on new tax measures.",
+      "src": "Ministry of Finance",
+      "conf": "high",
+      "effects": {
+        "economy": -1
+      }
+    },
+    {
+      "atHours": 48,
+      "text": "Beijing rolls over a $2 billion loan to Pakistan, “as iron brothers do”.",
+      "src": "Foreign Office",
+      "conf": "high",
+      "effects": {
+        "standing": 2,
+        "economy": 1
+      }
+    }
+  ]
+}

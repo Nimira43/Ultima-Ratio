@@ -1127,5 +1127,132 @@
     "audience": ["belarus"],
     "repeatable": true,
     "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_rupee",
+    "text": "The rupee hits a record low against the dollar. Fuel prices rise again.",
+    "src": "State Bank of Pakistan",
+    "conf": "medium",
+    "effects": {
+      "economy": -2,
+      "support": -1
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_cpec",
+    "text": "A new section of the China–Pakistan Economic Corridor motorway opens in Sindh.",
+    "src": "Ministry of Planning",
+    "conf": "high",
+    "effects": {
+      "economy": 1,
+      "standing": 1
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_cricket",
+    "text": "Pakistan beats India at cricket. For one evening, the whole country is united.",
+    "src": "Open source",
+    "conf": "high",
+    "effects": {
+      "support": 3
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_load_shedding",
+    "text": "Power cuts of eight hours a day return to Karachi in the heat.",
+    "src": "Ministry of Energy",
+    "conf": "medium",
+    "effects": {
+      "support": -2
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_remittances",
+    "text": "Remittances from Pakistanis working in the Gulf reach a record.",
+    "src": "State Bank of Pakistan",
+    "conf": "high",
+    "effects": {
+      "economy": 2
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_ttp",
+    "text": "Militants attack a police post in Khyber Pakhtunkhwa. Eight officers are killed.",
+    "src": "Inter-Services Public Relations",
+    "conf": "medium",
+    "effects": {
+      "support": -1,
+      "tension": 1
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_us_envoy",
+    "text": "A US envoy visits Islamabad and talks of “renewing an old partnership”.",
+    "src": "Foreign Office",
+    "conf": "medium",
+    "effects": {
+      "standing": -2,
+      "economy": 1
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_loc_quiet",
+    "text": "The Line of Control has been quiet for a month, the longest calm in years.",
+    "src": "Inter-Services Public Relations",
+    "conf": "high",
+    "effects": {
+      "hotspots": {
+        "kashmir": -5
+      }
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10,
+    "hotspot": "kashmir"
+  },
+  {
+    "id": "pak_heatwave",
+    "text": "A heatwave pushes temperatures in Jacobabad above 50°C.",
+    "src": "National Disaster Management Authority",
+    "conf": "medium",
+    "effects": {
+      "support": -1
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
+  },
+  {
+    "id": "pak_saudi",
+    "text": "Saudi Arabia deposits $3 billion with Pakistan’s central bank.",
+    "src": "Ministry of Finance",
+    "conf": "high",
+    "effects": {
+      "economy": 3
+    },
+    "audience": ["pakistan"],
+    "repeatable": true,
+    "repeatAfterDays": 10
   }
 ]

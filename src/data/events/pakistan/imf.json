@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_imf",
+  "title": "Out of money",
+  "region": "islamabad",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Pakistan has three weeks of import cover left. The IMF will lend, but only with Washington’s support, and with tax rises and an end to fuel subsidies. Or Beijing could roll over its loans again and lend more, if it is in a generous mood.",
+  "source": "Ministry of Finance",
+  "confidence": 80,
+  "truthChance": {
+    "scale": {
+      "of": "standing",
+      "base": 0.1,
+      "perPoint": 0.009
+    }
+  },
+  "reveal": {
+    "true": "Beijing came through.",
+    "false": "Beijing did not come through."
+  },
+  "mapView": {
+    "center": [30, 35],
+    "zoom": 1.6
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "imf",
+      "label": "Take the IMF deal",
+      "advice": "Finance Minister: \"Bitter medicine, but it works.\"",
+      "outcome": {
+        "text": "The money arrives. Prices rise and the streets are angry. Washington is pleased to be needed.",
+        "effects": {
+          "economy": 6,
+          "support": -5,
+          "standing": -4
+        }
+      }
+    },
+    {
+      "id": "beijing",
+      "label": "Ask Beijing instead",
+      "advice": "Foreign Minister: \"Our iron brother will not let us fall.\"",
+      "ifTrue": {
+        "text": "Beijing rolls over its loans and lends more, with Pakistan’s port revenues as security.",
+        "effects": {
+          "economy": 5,
+          "standing": 2
+        }
+      },
+      "ifFalse": {
+        "text": "Beijing offers a fraction of what you need and asks pointed questions about past loans.",
+        "effects": {
+          "economy": -3,
+          "standing": -2
+        }
+      }
+    },
+    {
+      "id": "both",
+      "label": "Take a smaller IMF deal and a smaller Chinese loan",
+      "advice": "National Security Adviser: \"Owe everyone a little rather than anyone a lot.\"",
+      "outcome": {
+        "text": "Two sets of conditions, two sets of creditors, one more year.",
+        "effects": {
+          "economy": 3,
+          "support": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "both",
+  "defaultNote": "If you do not decide, Pakistan will take smaller loans from both.",
+  "timeoutNote": "Pakistan takes smaller loans from both."
+}

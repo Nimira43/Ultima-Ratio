@@ -264,6 +264,71 @@
       "defaultOption": "unsc",
       "defaultNote": "If you do not decide, Britain will call a Security Council meeting.",
       "timeoutNote": "Britain calls a Security Council meeting."
+    },
+    "pakistan": {
+      "title": "India strikes inside Pakistan",
+      "source": "Inter-Services Public Relations",
+      "briefing": "Indian aircraft have struck targets inside Pakistan, calling them militant camps. Your air force shot down two Indian jets. The army chief wants a retaliatory strike, “to restore deterrence”. Washington and Beijing are both on the phone urging calm. Each step up the ladder is shorter here than anywhere else in the world.",
+      "options": [
+        {
+          "id": "retaliate",
+          "label": "Strike back at Indian military targets",
+          "advice": "Chief of Air Staff: \"One strike, clearly military, clearly answered. Then we stop.\"",
+          "outcome": {
+            "text": "Your jets strike an Indian military site. Delhi weighs its answer.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 10
+              },
+              "support": 5,
+              "tension": 4,
+              "rung": 5
+            }
+          }
+        },
+        {
+          "id": "pilots",
+          "label": "Return the captured Indian pilot as a gesture of peace",
+          "advice": "Foreign Minister: \"Win the argument in front of the world.\"",
+          "outcome": {
+            "text": "The pilot walks home across the border. The world applauds; your generals do not.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -14
+              },
+              "support": -3,
+              "standing": 3
+            }
+          }
+        },
+        {
+          "id": "beijing",
+          "label": "Ask Beijing to restrain Delhi with Washington",
+          "advice": "National Security Adviser: \"Let the big powers carry this weight.\"",
+          "ifTrue": {
+            "text": "Beijing and Washington make a rare joint call. The strikes stop.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -18
+              },
+              "tension": -3,
+              "support": -1
+            }
+          },
+          "ifFalse": {
+            "text": "Beijing will not stand beside Washington. The crisis drags on.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 4
+              },
+              "standing": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "retaliate",
+      "defaultNote": "If you do not decide, the air force will strike back.",
+      "timeoutNote": "The air force strikes back."
     }
   }
 }

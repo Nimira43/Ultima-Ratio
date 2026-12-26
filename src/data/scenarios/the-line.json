@@ -1,0 +1,18 @@
+{
+  "id": "the-line",
+  "title": "The Line",
+  "side": "pakistan",
+  "startHour": 8,
+  "startTension": 22,
+  "feeds": ["opening-the-line"],
+  "schedule": [
+    {
+      "event": "pak_command",
+      "atHours": 1
+    },
+    {
+      "event": "pak_cpec_attack",
+      "atHours": 62
+    }
+  ]
+}

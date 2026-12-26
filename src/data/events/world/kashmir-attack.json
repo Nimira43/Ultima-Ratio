@@ -277,6 +277,61 @@
       "defaultOption": "restraint",
       "defaultNote": "If you do not decide, the Foreign Office will urge restraint.",
       "timeoutNote": "The Foreign Office urges restraint."
+    },
+    "pakistan": {
+      "title": "Massacre in Kashmir",
+      "source": "Inter-Services Intelligence",
+      "briefing": "Gunmen have killed 31 pilgrims in Indian-administered Kashmir. India blames a group based in Pakistan and is moving strike aircraft forward. The group denies it. Your intelligence chief cannot rule out that some of its leaders once had contacts inside Pakistan’s own services. Delhi’s anger is real, and its grief too. Whatever happened, India may strike within days.",
+      "options": [
+        {
+          "id": "crackdown",
+          "label": "Arrest the group’s leaders and say so publicly",
+          "advice": "Foreign Minister: \"Take away India’s reason to strike, whatever the truth.\"",
+          "outcome": {
+            "text": "The arrests are televised. India’s anger cools a little; some in Pakistan’s establishment are angry with you.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -12
+              },
+              "support": -4,
+              "standing": 2
+            }
+          }
+        },
+        {
+          "id": "deny",
+          "label": "Deny any link and mobilise",
+          "advice": "Chief of Army Staff: \"If India strikes, we answer. Make sure they know.\"",
+          "outcome": {
+            "text": "Your forces move to the border. Delhi takes it as confirmation.",
+            "effects": {
+              "hotspots": {
+                "kashmir": 12
+              },
+              "support": 4,
+              "tension": 3,
+              "rung": 4
+            }
+          }
+        },
+        {
+          "id": "inquiry",
+          "label": "Offer a joint international investigation",
+          "advice": "National Security Adviser: \"Let neutral investigators find the truth. We have nothing to hide, or we must act as if we have not.\"",
+          "outcome": {
+            "text": "India refuses a joint inquiry, but Washington and Beijing take note of the offer.",
+            "effects": {
+              "hotspots": {
+                "kashmir": -4
+              },
+              "standing": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "deny",
+      "defaultNote": "If you do not decide, the army will mobilise.",
+      "timeoutNote": "The army mobilises."
     }
   }
 }

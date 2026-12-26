@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_cpec_attack",
+  "title": "Chinese engineers killed",
+  "region": "balochistan",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "A suicide bomber has struck a convoy carrying Chinese engineers to a dam project in the north-west. Five are dead. A separatist group from Balochistan claims it, saying China takes the province’s wealth and leaves nothing. Beijing is furious and asks whether Pakistan can protect its people.",
+  "source": "Ministry of Interior",
+  "confidence": 90,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [66, 28],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 35,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "operation",
+      "label": "Order a major army operation in Balochistan",
+      "advice": "Chief of Army Staff: \"Show Beijing, and the militants, that we are in control.\"",
+      "outcome": {
+        "text": "The operation begins. Beijing is reassured; Baloch leaders say it will create a new generation of fighters.",
+        "effects": {
+          "standing": 8,
+          "support": 3,
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "chinese",
+      "label": "Let Chinese private security guard Chinese projects",
+      "advice": "Minister for Planning: \"They want to protect their own. Let them.\"",
+      "outcome": {
+        "text": "Chinese guards arrive. Beijing is grateful; many Pakistanis ask who governs the country.",
+        "effects": {
+          "standing": 10,
+          "support": -4
+        }
+      }
+    },
+    {
+      "id": "talks",
+      "label": "Compensate the families and open talks with Baloch leaders",
+      "advice": "Foreign Minister: \"There will be no peace in Balochistan without the Baloch.\"",
+      "outcome": {
+        "text": "Beijing calls it weakness. Some Baloch leaders agree to talk.",
+        "effects": {
+          "standing": -8,
+          "support": -1,
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "operation",
+  "defaultNote": "If you do not decide, the army will launch an operation.",
+  "timeoutNote": "The army launches an operation."
+}

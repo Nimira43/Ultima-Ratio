@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_floods",
+  "title": "A third of the country under water",
+  "region": "indus",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 300,
+  "briefing": "Monsoon floods have put vast areas of Sindh and Balochistan under water. Millions are homeless. Both Washington and Beijing offer help, and both would like the credit. The army is already rescuing people. You must decide how to lead.",
+  "source": "National Disaster Management Authority",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [69, 28],
+    "zoom": 4.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "army",
+      "label": "Put the army in charge of relief",
+      "advice": "Chief of Army Staff: \"The army can move faster than any ministry.\"",
+      "outcome": {
+        "text": "The army’s helicopters are everywhere. So is its reputation.",
+        "effects": {
+          "support": 3,
+          "economy": -3
+        }
+      }
+    },
+    {
+      "id": "world",
+      "label": "Appeal to the whole world for aid",
+      "advice": "Foreign Minister: \"Let everyone help. Let no one own it.\"",
+      "outcome": {
+        "text": "Aid pours in from everywhere. Both Washington and Beijing feel slightly slighted.",
+        "effects": {
+          "economy": -1,
+          "standing": -2,
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "beijing",
+      "label": "Accept Beijing’s offer first and loudly",
+      "advice": "Minister for Planning: \"Our friends came first. Say so.\"",
+      "outcome": {
+        "text": "Chinese aid arrives with cameras. Beijing is warm; Washington goes quiet.",
+        "effects": {
+          "standing": 6,
+          "economy": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "army",
+  "defaultNote": "If you do not decide, the army will lead the relief.",
+  "timeoutNote": "The army leads the relief."
+}

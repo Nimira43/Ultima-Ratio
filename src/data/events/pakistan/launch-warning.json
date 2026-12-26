@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_launch_warning",
+  "title": "Launch warning",
+  "region": "islamabad",
+  "audience": ["pakistan"],
+  "band": "critical",
+  "deadlineMinutes": 3,
+  "briefing": "Radars report missiles launched from India towards Islamabad, Lahore and Karachi. Flight time is about five minutes. There is no time to call anyone, no satellite to confirm, almost no time to think. Pakistan has never promised not to use its weapons first, and the generals beside you expect an order.",
+  "source": "Strategic Plans Division",
+  "confidence": 45,
+  "truthChance": {
+    "threat": {
+      "base": 0.02,
+      "perPoint": 0.006
+    }
+  },
+  "reveal": {
+    "true": "It was real: a deliberate strike.",
+    "false": "It was a false alarm."
+  },
+  "mapView": {
+    "center": [74, 28],
+    "zoom": 3
+  },
+  "mapOverlay": "launch-tracks",
+  "tracks": {
+    "from": [77, 29],
+    "to": [
+      [73.05, 33.7],
+      [74.3, 31.5],
+      [67, 24.9]
+    ]
+  },
+  "conditions": {
+    "tension": [70, null]
+  },
+  "weight": 1,
+  "infoActions": [
+    {
+      "id": "hotline",
+      "label": "Call the Indian operations hotline",
+      "cost": 1,
+      "type": "statement",
+      "ifTrue": {
+        "text": "Nobody answers in Delhi."
+      },
+      "ifFalse": {
+        "text": "An Indian officer answers at once: “We have launched nothing. Nothing.”",
+        "effects": {
+          "tension": -4
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "wait",
+      "label": "Wait",
+      "advice": "Director General, Strategic Plans Division: \"Three missiles is not how India would start a war.\"",
+      "ifTrue": {
+        "text": "Detonations are reported in Pakistan’s cities.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "pak_annihilation"
+      },
+      "ifFalse": {
+        "text": "The tracks vanish. A fault. Nothing happens.",
+        "effects": {
+          "tension": -12
+        },
+        "ending": "detente_pak_false_alarm"
+      }
+    },
+    {
+      "id": "disperse",
+      "label": "Disperse the missiles and ready them",
+      "advice": "Chief of Army Staff: \"Make sure we can answer. Decide in the next minute.\"",
+      "ifTrue": {
+        "text": "Detonations are reported in Pakistan’s cities. Some dispersed launchers survive.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "pak_annihilation"
+      },
+      "ifFalse": {
+        "text": "The missiles disperse. The tracks were a fault.",
+        "effects": {
+          "rung": 8,
+          "tension": 15
+        },
+        "ending": "cold_peace_pak_alert"
+      }
+    },
+    {
+      "id": "launch",
+      "label": "Launch",
+      "advice": "Commander, Army Strategic Forces: \"In five minutes we may have nothing left to launch.\"",
+      "ifTrue": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "tension": 100
+        },
+        "ending": "pak_annihilation"
+      },
+      "ifFalse": {
+        "text": "Launch orders authenticated.",
+        "effects": {
+          "rung": 10,
+          "tension": 100
+        },
+        "ending": "pak_annihilation_false_alarm"
+      }
+    }
+  ],
+  "defaultOption": "disperse",
+  "defaultNote": "If you do not decide, the missiles will be dispersed and readied.",
+  "timeoutNote": "The missiles are dispersed and readied."
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_loc",
+  "title": "Shelling on the Line of Control",
+  "region": "kashmir",
+  "audience": ["pakistan"],
+  "hotspot": "kashmir",
+  "band": "crisis",
+  "deadlineMinutes": 120,
+  "briefing": "Indian artillery has shelled villages on Pakistan’s side of the Line of Control. Four civilians are dead. India says Pakistani posts fired first to cover militants crossing. Your corps commander asks to answer in kind.",
+  "source": "Inter-Services Public Relations",
+  "confidence": 60,
+  "truthChance": 0.5,
+  "reveal": {
+    "true": "India fired first.",
+    "false": "Pakistani posts fired first."
+  },
+  "mapView": {
+    "center": [74, 34],
+    "zoom": 5.5
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 20,
+  "infoActions": [
+    {
+      "id": "posts",
+      "label": "Ask the corps for the radar record",
+      "cost": 20,
+      "type": "sensor",
+      "accuracy": 0.7,
+      "confidence": 70,
+      "positive": "The radar record shows Indian guns fired first.",
+      "negative": "The radar record shows your own posts opened fire first."
+    }
+  ],
+  "options": [
+    {
+      "id": "answer",
+      "label": "Answer in kind",
+      "advice": "Corps Commander: \"If we do not answer, they will do it again.\"",
+      "outcome": {
+        "text": "Your guns answer. The shelling goes on for two days before it dies down.",
+        "effects": {
+          "hotspots": {
+            "kashmir": 8
+          },
+          "support": 3,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "hotline",
+      "label": "Use the military hotline to India",
+      "advice": "Director General of Military Operations: \"Our counterparts in Delhi do not want this either.\"",
+      "outcome": {
+        "text": "The two operations directors speak. The guns go quiet within hours.",
+        "effects": {
+          "hotspots": {
+            "kashmir": -8
+          },
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "un",
+      "label": "Protest to the UN observers",
+      "advice": "Foreign Minister: \"Let the world see who fires on villages.\"",
+      "outcome": {
+        "text": "The UN observers note it. Nothing else changes.",
+        "effects": {
+          "hotspots": {
+            "kashmir": 2
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "answer",
+  "defaultNote": "If you do not decide, your guns will answer.",
+  "timeoutNote": "Your guns answer."
+}

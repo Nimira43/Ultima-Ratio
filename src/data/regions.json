@@ -306,5 +306,40 @@
     "lat": 53.7,
     "dx": 9,
     "dy": -8
+  },
+  "islamabad": {
+    "label": "Islamabad",
+    "lon": 73.05,
+    "lat": 33.7,
+    "dx": -80,
+    "dy": 14
+  },
+  "balochistan": {
+    "label": "Balochistan",
+    "lon": 66,
+    "lat": 28.5,
+    "dx": 9,
+    "dy": 14
+  },
+  "gwadar": {
+    "label": "Gwadar",
+    "lon": 62.3,
+    "lat": 25.1,
+    "dx": -62,
+    "dy": 14
+  },
+  "afghan_border": {
+    "label": "Afghan border",
+    "lon": 70.5,
+    "lat": 33.9,
+    "dx": -104,
+    "dy": -8
+  },
+  "indus": {
+    "label": "Indus",
+    "lon": 72.5,
+    "lat": 30.5,
+    "dx": 9,
+    "dy": 14
   }
 }

@@ -148,6 +148,34 @@
         "economyStrain": "Factories are on short weeks and the rouble loans are running out.",
         "indecision": "Your hesitation is noticed in the security services, and in Moscow."
       }
+    },
+    "pakistan": {
+      "allies": {
+        "strained": {
+          "firm": "{name} asks whether Islamabad is drifting towards Washington.",
+          "cautious": "{name} asks Islamabad not to drag China’s friends into its quarrel with India.",
+          "independent": "{name} keeps its distance from Islamabad."
+        },
+        "breaking": {
+          "firm": "{name} tells Beijing that Islamabad cannot be relied on.",
+          "cautious": "{name} quietly stops coordinating with Islamabad.",
+          "independent": "{name} says Pakistan’s troubles are its own."
+        },
+        "recovered": "{name} welcomes Islamabad’s steadiness."
+      },
+      "posture": {
+        "raise": "You order Pakistan’s forces to: {rung}.",
+        "blocked": "Partners object: {list} will not back the move.",
+        "standDownStart": "You order a stand-down. It will take {hours} hours to complete.",
+        "standDownDone": "Pakistan’s forces stand down to: {rung}.",
+        "standDownCancelled": "The stand-down is cancelled as events overtake it."
+      },
+      "home": {
+        "lowSupport": "Corps commanders have met at General Headquarters without you. The television channels are suddenly cautious.",
+        "supportRecovered": "The army chief calls to say the institution stands behind the government.",
+        "economyStrain": "The rupee is falling and fuel queues are forming. The IMF wants to talk.",
+        "indecision": "Your hesitation is noticed in Rawalpindi."
+      }
     }
   }
 }

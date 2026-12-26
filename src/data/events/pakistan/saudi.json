@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_gulf_call",
+  "title": "A friend in the Gulf asks for troops",
+  "region": "islamabad",
+  "audience": ["pakistan"],
+  "hotspot": "gulf",
+  "band": "crisis",
+  "deadlineMinutes": 240,
+  "briefing": "Saudi Arabia, which has a defence pact with Pakistan and keeps your economy afloat, asks for Pakistani troops as war looms in the Gulf. Iran, its rival, is Pakistan’s neighbour, with a long shared border. Your soldiers would be fighting next to the country that pays your bills, against the one next door.",
+  "source": "Foreign Office",
+  "confidence": 80,
+  "truthChance": 0.5,
+  "mapView": {
+    "center": [55, 27],
+    "zoom": 3.5
+  },
+  "conditions": {
+    "hotspots": {
+      "gulf": [60, null]
+    }
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "infoActions": [],
+  "options": [
+    {
+      "id": "send",
+      "label": "Send a division to Saudi Arabia",
+      "advice": "Chief of Army Staff: \"A pact is a pact. They have stood by us.\"",
+      "outcome": {
+        "text": "Pakistani troops deploy to the Saudi border. Tehran calls it betrayal.",
+        "effects": {
+          "economy": 4,
+          "tension": 3,
+          "support": -2,
+          "hotspots": {
+            "gulf": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "defensive",
+      "label": "Send air defence units only, for Saudi cities",
+      "advice": "Foreign Minister: \"Protect civilians. Fight no one.\"",
+      "outcome": {
+        "text": "The units deploy. Riyadh wanted more; Tehran grumbles.",
+        "effects": {
+          "economy": 2,
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "mediate",
+      "label": "Offer to mediate between Riyadh and Tehran",
+      "advice": "National Security Adviser: \"We are friends of both. Use it.\"",
+      "outcome": {
+        "text": "Both capitals accept your envoy. Neither listens much.",
+        "effects": {
+          "hotspots": {
+            "gulf": -4
+          },
+          "economy": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "defensive",
+  "defaultNote": "If you do not decide, Pakistan will send air defence units.",
+  "timeoutNote": "Pakistan sends air defence units."
+}

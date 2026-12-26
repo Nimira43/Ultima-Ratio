@@ -253,6 +253,55 @@
       "defaultOption": "intel",
       "defaultNote": "If you do not decide, British intelligence will be shared privately.",
       "timeoutNote": "British intelligence is shared privately."
+    },
+    "pakistan": {
+      "title": "Trouble next door",
+      "source": "Foreign Office",
+      "briefing": "Washington says Iran, your neighbour to the west, is enriching uranium at a hidden site, and talks of strikes. Iran asks for Pakistan’s solidarity as a fellow Muslim nation. Saudi Arabia, which keeps your economy afloat, wants you to stay quiet. A war next door would send refugees and militants across your border.",
+      "options": [
+        {
+          "id": "neutral",
+          "label": "Call for restraint and stay neutral",
+          "advice": "Foreign Minister: \"We have a border with Iran and a pact with Riyadh. Neutrality is not cowardice here.\"",
+          "outcome": {
+            "text": "Your call for restraint is noted in every capital, and changes nothing.",
+            "effects": {
+              "hotspots": {
+                "gulf": -2
+              }
+            }
+          }
+        },
+        {
+          "id": "iran",
+          "label": "Speak up for Iran’s right to a civilian programme",
+          "advice": "National Security Adviser: \"Pakistan knows what it is to be told what weapons it may have.\"",
+          "outcome": {
+            "text": "Tehran is grateful. Riyadh and Washington are not.",
+            "effects": {
+              "economy": -2,
+              "hotspots": {
+                "gulf": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "border",
+          "label": "Reinforce the Iranian border",
+          "advice": "Chief of Army Staff: \"Whatever happens there, it must not come here.\"",
+          "outcome": {
+            "text": "Troops move west. Kabul and Tehran both notice.",
+            "effects": {
+              "tension": 1,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "neutral",
+      "defaultNote": "If you do not decide, Pakistan will call for restraint.",
+      "timeoutNote": "Pakistan calls for restraint."
     }
   }
 }
