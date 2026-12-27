@@ -14,6 +14,7 @@ import {
   geoGraticule10,
   geoInterpolate,
   geoContains,
+  geoCentroid,
 } from 'd3-geo'
 import { feature, mesh } from 'topojson-client'
 import { driftOf } from './engine/alignment.js'
@@ -615,6 +616,38 @@ export function createMap(canvas, data) {
     )
   }
 
+  // A country that changes camp sends out rings in its new camp's colour
+  const PULSE_MS = 7000
+  let pulses = []
+  function addPulse(iso, camp) {
+    const f = countries.find((x) => x.id === iso)
+    if (!f) return
+    const [lon, lat] = geoCentroid(f)
+    pulses.push({
+      lon,
+      lat,
+      rgb: BLOC_RGB[camp ?? 'neutral'] ?? [200, 214, 230],
+      t0: performance.now(),
+    })
+  }
+  function drawPulses() {
+    const now = performance.now()
+    pulses = pulses.filter((p) => now - p.t0 < PULSE_MS)
+    for (const p of pulses) {
+      const [x, y] = project(p.lon, p.lat)
+      const age = (now - p.t0) / PULSE_MS
+      for (let ring = 0; ring < 3; ring++) {
+        const phase = ((now - p.t0) / 1400 + ring / 3) % 1
+        const r = (6 + phase * 38) * Math.sqrt(view.k)
+        ctx.strokeStyle = rgba(p.rgb, (1 - phase) * 0.9 * (1 - age))
+        ctx.lineWidth = 1.5
+        ctx.beginPath()
+        ctx.arc(x, y, r, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+    }
+  }
+
   // A flashpoint glows warmer as it heats up, and throbs once it is at war
   function drawHotspot(id, h, t) {
     const region = REGIONS[data.hotspots[id].region]
@@ -691,12 +724,21 @@ export function createMap(canvas, data) {
       ['Russia and allies', rgba(BLOC_RGB.russia, 0.5)],
       ['China and allies', rgba(BLOC_RGB.china, 0.5)],
       ['Partners (lighter shade)', rgba([200, 214, 230], 0.15)],
+      ['Changed camp (dashed outline)', null],
     ]
     ctx.font = `10px ${MONO}`
     let y = h - 18 - items.length * 16
     for (const [label, colour] of items) {
-      ctx.fillStyle = colour
-      ctx.fillRect(14, y - 8, 10, 10)
+      if (colour) {
+        ctx.fillStyle = colour
+        ctx.fillRect(14, y - 8, 10, 10)
+      } else {
+        ctx.setLineDash([3, 2])
+        ctx.strokeStyle = COLOURS.quiet
+        ctx.lineWidth = 1
+        ctx.strokeRect(14.5, y - 7.5, 9, 9)
+        ctx.setLineDash([])
+      }
       ctx.fillStyle = COLOURS.quiet
       ctx.fillText(label.toUpperCase(), 30, y + 1)
       y += 16
@@ -771,6 +813,7 @@ export function createMap(canvas, data) {
 
     const card = state?.card
     const hot = new Set()
+    drawPulses(t)
     for (const [id, h] of Object.entries(state?.hotspots ?? {})) {
       drawHotspot(id, h, t)
       if (h.war || h.level >= 70) hot.add(data.hotspots[id].region)
@@ -820,7 +863,9 @@ export function createMap(canvas, data) {
     for (const info of Object.values(index)) {
       delete info.camp
       delete info.drift
+      delete info.lastCamp
     }
+    pulses = []
     campKey = ''
   }
 
@@ -831,10 +876,14 @@ export function createMap(canvas, data) {
       .map((c) => `${c.iso}:${c.camp ?? '-'}:${driftOf(c) ?? '-'}`)
       .join('|')
     if (key === campKey) return
+    const first = campKey === ''
     campKey = key
     for (const c of Object.values(countries)) {
       const info = index[c.iso]
       if (!info) continue
+      if (!first && (info.lastCamp ?? c.startCamp) !== c.camp)
+        addPulse(c.iso, c.camp)
+      info.lastCamp = c.camp
       // Only a change from where the country started is shown
       info.camp = c.camp === c.startCamp ? undefined : c.camp
       info.drift = driftOf(c)

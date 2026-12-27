@@ -1,4 +1,5 @@
 import { changeLean, trustMoved } from './alignment.js'
+import { changeReputation } from './reputation.js'
 
 // Applies effect objects from the data files to the game state.
 //
@@ -32,6 +33,8 @@ export const EFFECT_KEYS = [
   'strongmen',
   'standing',
   'lean',
+  'reputation',
+  'reputationOf',
 ]
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -80,6 +83,11 @@ export function applyEffects(state, effects) {
     if (state.posture?.pending)
       state.posture.pending = { ...state.posture.pending, cancelled: true }
   }
+  // { "reputation": -4 }: yours; { "reputationOf": { "russia": -6 } }: another power's
+  if (effects.reputation)
+    changeReputation(state, state.side, effects.reputation)
+  for (const [power, delta] of Object.entries(effects.reputationOf ?? {}))
+    changeReputation(state, power, delta)
   // { "lean": { "kazakhstan": { "china": 8 } } }: push a country's leaning
   for (const [id, pulls] of Object.entries(effects.lean ?? {})) {
     for (const [power, delta] of Object.entries(pulls))

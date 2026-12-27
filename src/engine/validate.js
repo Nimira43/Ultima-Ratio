@@ -62,7 +62,16 @@ export function validate(data) {
   // ...and courting campaigns (alignment.js)
   for (const id of leanIds)
     for (const p of ['nato', 'russia', 'china'])
-      setFlags.add(`courting_${p}_${id}`).add(`rebuffed_${p}_${id}`)
+      setFlags
+        .add(`courting_${p}_${id}`)
+        .add(`rebuffed_${p}_${id}`)
+        .add(`drifting_${id}_${p}`)
+  // ...falls in your reputation (reputation.js) and new leaders (leaders.js)
+  for (const w of ['questioned', 'distrusted', 'pariah'])
+    setFlags.add(`rep_fell_${w}`)
+  for (const p of ['nato', 'russia', 'china'])
+    for (const c of ['hawk', 'pragmatist', 'reformer'])
+      setFlags.add(`new_leader_${p}_${c}`)
   const rungCount = data.rungs.length
 
   const isText = (v) => typeof v === 'string' && v.trim() !== ''
@@ -177,6 +186,15 @@ export function validate(data) {
         errors.push(
           `${where}: unknown effect "${key}" (expected one of ${EFFECT_KEYS.join(', ')})`,
         )
+      } else if (key === 'reputation') {
+        if (!isNum(value)) errors.push(`${where}: reputation must be a number`)
+      } else if (key === 'reputationOf') {
+        for (const [power, delta] of Object.entries(value ?? {})) {
+          if (!data.powers[power])
+            errors.push(`${where}: reputation of unknown power "${power}"`)
+          if (!isNum(delta))
+            errors.push(`${where}: reputation must be a number`)
+        }
       } else if (key === 'lean') {
         for (const [id, pulls] of Object.entries(value)) {
           if (!leanIds.has(id))

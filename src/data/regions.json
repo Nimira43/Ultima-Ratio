@@ -376,5 +376,159 @@
     "lat": 32,
     "dx": 9,
     "dy": 14
+  },
+  "c_japan": {
+    "label": "Japan",
+    "lon": 138,
+    "lat": 37,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_south_korea": {
+    "label": "South Korea",
+    "lon": 128,
+    "lat": 36,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_australia": {
+    "label": "Australia",
+    "lon": 124,
+    "lat": -12,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_philippines": {
+    "label": "Philippines",
+    "lon": 123,
+    "lat": 12,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_belarus": {
+    "label": "Belarus",
+    "lon": 28,
+    "lat": 54,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_kazakhstan": {
+    "label": "Kazakhstan",
+    "lon": 67,
+    "lat": 48,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_kyrgyzstan": {
+    "label": "Kyrgyzstan",
+    "lon": 75,
+    "lat": 41,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_tajikistan": {
+    "label": "Tajikistan",
+    "lon": 71,
+    "lat": 39,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_armenia": {
+    "label": "Armenia",
+    "lon": 45,
+    "lat": 40,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_north_korea": {
+    "label": "North Korea",
+    "lon": 127,
+    "lat": 40,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_pakistan": {
+    "label": "Pakistan",
+    "lon": 69,
+    "lat": 30,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_india": {
+    "label": "India",
+    "lon": 80,
+    "lat": 23,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_cambodia": {
+    "label": "Cambodia",
+    "lon": 105,
+    "lat": 13,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_laos": {
+    "label": "Laos",
+    "lon": 104,
+    "lat": 18,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_iran": {
+    "label": "Iran",
+    "lon": 54,
+    "lat": 33,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_venezuela": {
+    "label": "Venezuela",
+    "lon": -66,
+    "lat": 7,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_cuba": {
+    "label": "Cuba",
+    "lon": -79,
+    "lat": 22,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_yemen": {
+    "label": "Yemen",
+    "lon": 48,
+    "lat": 16,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_eritrea": {
+    "label": "Eritrea",
+    "lon": 39,
+    "lat": 15,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_somalia": {
+    "label": "Somalia",
+    "lon": 46,
+    "lat": 5,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_car": {
+    "label": "Central African Republic",
+    "lon": 20,
+    "lat": 7,
+    "dx": 9,
+    "dy": 14
+  },
+  "c_un": {
+    "label": "New York",
+    "lon": -74,
+    "lat": 40.7,
+    "dx": 9,
+    "dy": 14
   }
 }

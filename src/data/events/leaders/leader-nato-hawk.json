@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "leader_nato_hawk",
+  "region": "us_east",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-77, 39],
+    "zoom": 4
+  },
+  "weight": 8,
+  "repeatable": false,
+  "conditions": {
+    "flags": ["new_leader_nato_hawk"]
+  },
+  "variants": {
+    "russia": {
+      "title": "A new leader in Washington",
+      "source": "Foreign Ministry",
+      "briefing": "Washington has a new leader, a hawk. The new leader’s first speech promises to stand firm against “provocations”. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Foreign Minister: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -2,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "Security Council Secretary: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 7,
+              "reputation": -2
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Head of the Presidential Administration: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "china": {
+      "title": "A new leader in Washington",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "Washington has a new leader, a hawk. The new leader’s first speech promises to stand firm against “provocations”. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Foreign Minister: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -2,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "Central Military Commission: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 7,
+              "reputation": -2
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Director of the General Office: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "uk": {
+      "title": "A new leader in Washington",
+      "source": "Foreign Office",
+      "briefing": "Your patron has a new leader, a hawk. The new leader’s first speech promises to stand firm against “provocations”. Everything you have built with Washington may need building again.",
+      "options": [
+        {
+          "id": "visit",
+          "label": "Be the first to visit Washington",
+          "advice": "Foreign Secretary: \"First through the door is remembered.\"",
+          "outcome": {
+            "text": "You are received warmly, and quickly.",
+            "effects": {
+              "standing": 8,
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait to see what they do",
+          "advice": "National Security Adviser: \"Let them show their hand first.\"",
+          "outcome": {
+            "text": "You keep your distance and watch."
+          }
+        },
+        {
+          "id": "distance",
+          "label": "Use the moment to put some distance between you",
+          "advice": "Chief Whip: \"A new leader is a chance to renegotiate.\"",
+          "outcome": {
+            "text": "The new leadership notes your coolness.",
+            "effects": {
+              "standing": -8,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "belarus": {
+      "title": "A new leader in Washington",
+      "source": "Foreign Ministry",
+      "briefing": "Washington has a new leader, a hawk. The new leader’s first speech promises to stand firm against “provocations”. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Foreign Minister: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -2,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "Security Council Secretary: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 7,
+              "reputation": -2
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Head of the Presidential Administration: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "pakistan": {
+      "title": "A new leader in Washington",
+      "source": "Foreign Office",
+      "briefing": "Washington has a new leader, a hawk. The new leader’s first speech promises to stand firm against “provocations”. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Foreign Minister: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -2,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "Army Chief: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 7,
+              "reputation": -2
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Interior Minister: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    }
+  }
+}

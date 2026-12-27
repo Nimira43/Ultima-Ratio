@@ -46,6 +46,7 @@
             "text": "Beijing’s envoys slow down. Tajikistan resents being fought over.",
             "effects": {
               "tension": 3,
+              "reputation": -1,
               "lean": {
                 "tajikistan": {
                   "china": -8,
@@ -98,6 +99,7 @@
             "text": "Beijing’s envoys slow down. Tajikistan resents being fought over.",
             "effects": {
               "tension": 3,
+              "reputation": -1,
               "lean": {
                 "tajikistan": {
                   "china": -8,
@@ -112,6 +114,112 @@
           "id": "leave",
           "label": "Let it run its course",
           "advice": "Finance Minister: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Beijing’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    },
+    "uk": {
+      "title": "Beijing courts Tajikistan",
+      "source": "Foreign Office",
+      "briefing": "Poor and strategically placed on the Afghan border. Beijing is now courting it hard, offering loans, a new port or railway, and no questions about how it is governed. If nobody answers, Tajikistan could drift into Beijing’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Secretary: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Tajikistan welcomes the offer and lets Beijing know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "tajikistan": {
+                  "nato": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Beijing off",
+          "advice": "National Security Adviser: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Beijing’s envoys slow down. Tajikistan resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "reputation": -1,
+              "lean": {
+                "tajikistan": {
+                  "china": -8,
+                  "nato": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_china_tajikistan"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Chancellor: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Beijing’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    },
+    "belarus": {
+      "title": "Beijing courts Tajikistan",
+      "source": "Foreign Ministry",
+      "briefing": "Poor and strategically placed on the Afghan border. Beijing is now courting it hard, offering loans, a new port or railway, and no questions about how it is governed. If nobody answers, Tajikistan could drift into Beijing’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Minister: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Tajikistan welcomes the offer and lets Beijing know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "tajikistan": {
+                  "russia": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Beijing off",
+          "advice": "Security Council Secretary: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Beijing’s envoys slow down. Tajikistan resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "reputation": -1,
+              "lean": {
+                "tajikistan": {
+                  "china": -8,
+                  "russia": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_china_tajikistan"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Prime Minister: \"Countries choose for themselves. Let this one.\"",
           "outcome": {
             "text": "Beijing’s courtship goes on."
           }

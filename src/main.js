@@ -1,4 +1,6 @@
 import { initAlignment } from './engine/alignment.js'
+import { initReputation, reputationWord } from './engine/reputation.js'
+import { initLeaders, CHARACTERS } from './engine/leaders.js'
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-400-italic.css'
 import '@fontsource/inter/latin-600.css'
@@ -111,7 +113,12 @@ if (import.meta.env.DEV) {
   )
 }
 // For tests in development only: window.__ur.state()
-if (import.meta.env.DEV) window.__ur = { state: () => state, data: DATA }
+if (import.meta.env.DEV)
+  window.__ur = {
+    state: () => state,
+    data: DATA,
+    finish: (id) => finish(DATA.endings[id]),
+  }
 
 // ---------- state ----------
 
@@ -585,6 +592,7 @@ function buildStatus() {
         ? `<section class="st patron">
       <h3>${rules.patronLabel}</h3>
       <div class="hotspot" data-st="standingRow"><span>Your standing</span><small data-st="standing"></small></div>
+      <div class="rival-rep" data-st="patronLeader"></div>
       <p class="st-note">You cannot stop their decisions, only influence them.</p>
     </section>`
         : ''
@@ -608,6 +616,7 @@ function buildStatus() {
       <h3>${rules.allianceLabel}</h3>
       <div class="metric"><span>Cohesion</span><b data-st="cohesion"></b></div>
       <div class="meter" data-st="cohesionMeter"><span></span></div>
+      <div class="hotspot" data-st="repRow"><span>Reputation abroad</span><small data-st="rep"></small></div>
       <div data-st="strained"></div>
     </section>
     <section class="st" data-st="bargainsBox">
@@ -682,10 +691,31 @@ function renderStatus() {
           <div class="rival-head"><span>${powerName(state, DATA, id)}</span><small>${rung}/10</small></div>
           ${ladder(rung, true)}
           <div class="rival-rung">${DATA.rungs[rung - 1]}</div>
+          ${state.reputation?.scores[id] != null ? `<div class="rival-rep">Seen abroad as <b>${reputationWord(state.reputation.scores[id])}</b></div>` : ''}
+          ${leaderLine(id)}
         </div>`,
       )
       .join(''),
   )
+  if (state.reputation) {
+    const word = reputationWord(state.reputation.scores[state.side])
+    setPart('rep', word, 'textContent')
+    // The row flashes for a few seconds when the word changes
+    if (lastRepWord && word !== lastRepWord)
+      repFlashUntil = performance.now() + 4000
+    lastRepWord = word
+    const flash = performance.now() < repFlashUntil ? ' flash' : ''
+    setPart('repRow', `hotspot rep-${word.toLowerCase()}${flash}`, 'className')
+  }
+  if (rulesFor(state, DATA).patron)
+    setPart(
+      'patronLeader',
+      leaderLine(rulesFor(state, DATA).patron).replace(
+        /^<div[^>]*>|<\/div>$/g,
+        '',
+      ),
+      'innerHTML',
+    )
   if (state.standing != null) {
     const word = standingWord(state.standing)
     setPart('standing', word, 'textContent')
@@ -956,6 +986,8 @@ function loadGame(text) {
   state = loaded.state
   // Saves from before alignment existed start it now
   if (!state.alignment) initAlignment(state, DATA)
+  if (!state.reputation) initReputation(state, DATA)
+  if (!state.leaders) initLeaders(state)
   enterGame()
   for (const item of state.feedLog) el.feed.prepend(feedItem(item))
   if (state.card) renderCard()
@@ -1062,6 +1094,50 @@ function electionLine() {
   return `<p class="pauses">${c.result === 'won' ? 'You won re-election.' : 'You lost the election.'}</p>`
 }
 
+// The rival's leader, once one has changed
+let lastRepWord = null
+let repFlashUntil = 0
+function leaderLine(id) {
+  const L = state.leaders?.powers[id]
+  if (!L?.name) return ''
+  return `<div class="rival-rep">New leader: <b>${L.name}</b>, ${CHARACTERS[L.character].word.toLowerCase()}</div>`
+}
+
+// Final report: how the world changed during your time in office
+function worldChangedSection() {
+  const CAPS = { nato: 'Washington', russia: 'Moscow', china: 'Beijing' }
+  const items = []
+  for (const sw of state.alignment?.switches ?? [])
+    items.push({
+      when: sw.atMinutes,
+      text: sw.to
+        ? `${sw.name} moved into ${CAPS[sw.to]}’s camp${sw.from ? `, away from ${CAPS[sw.from]}` : ''}.`
+        : `${sw.name} left ${CAPS[sw.from]}’s camp and declared itself non-aligned.`,
+    })
+  for (const ch of state.leaders?.changes ?? [])
+    items.push({
+      when: ch.atMinutes,
+      text: `${ch.name} took power in ${CAPS[ch.power]}: ${CHARACTERS[ch.character].word.toLowerCase()}.`,
+    })
+  items.sort((a, b) => a.when - b.when)
+  const start = 60
+  const reps = Object.entries(state.reputation?.scores ?? {}).map(([p, v]) => {
+    const was = reputationWord(start),
+      now = reputationWord(v)
+    const who = p === state.side ? 'You' : powerName(state, DATA, p)
+    return `<li><span>${who}</span>${was === now ? `still ${now}` : `${was} → <strong>${now}</strong>`}</li>`
+  })
+  return `
+      <h3>How the world changed</h3>
+      ${
+        items.length
+          ? `<ol class="decisions world-changed">${items.map((x) => `<li>${x.text}</li>`).join('')}</ol>`
+          : '<p class="quiet">The world’s camps held, and no capital changed its leader.</p>'
+      }
+      <h4>Reputation abroad</h4>
+      <ul class="reps">${reps.join('')}</ul>`
+}
+
 function finish(ending) {
   if (!state || state.phase === 'ended') return
   // Some endings depend on what you decided earlier: the letter of last resort
@@ -1111,6 +1187,7 @@ function finish(ending) {
           )
           .join('')}
       </ol>
+      ${worldChangedSection()}
       ${electionLine()}
       ${letterLine(ending)}
       <p class="pauses">${pauses}</p>

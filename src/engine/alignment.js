@@ -23,10 +23,12 @@ const PULL = 0.0014 // hourly pull back towards comfort
 const SETTLE = 0.0008 // hourly drift of comfort towards where the country is
 const COURT_DAYS = [18, 40] // how long a courting campaign lasts
 const COURT_GAP = [6, 20] // days between one campaign and the next
-const COURT_PUSH = 1.15 // leaning gained per day of courting, before inertia
+const COURT_PUSH = 1.2 // leaning gained per day of courting, before inertia
 const OWN_COURT = 0.6 // your own power courts quietly in the background, more weakly
 const MIDDLE_COURT = 0.8
 const TRUST_TO_LEAN = 0.5
+
+const NOT_TRACKED = new Set(['ukraine'])
 
 const INERTIA = { member: 0.85, partner: 0.6, neutral: 0.3, wildcard: 0.4 }
 
@@ -42,7 +44,7 @@ function startLeanings(entry) {
 }
 
 // Non-aligned countries need a much clearer lead before they join anyone
-const NONALIGNED_MARGIN = 16
+const NONALIGNED_MARGIN = 15
 export function campOf(aff, margin = CAMP_MARGIN) {
   const ranked = POWERS.map((p) => [p, aff[p]]).sort((a, b) => b[1] - a[1])
   return ranked[0][1] - ranked[1][1] >= margin ? ranked[0][0] : null
@@ -52,8 +54,14 @@ export function initAlignment(state, data) {
   const self = data.powers[state.side].rules?.selfAlly
   const countries = {}
   const add = (id, entry, kind) => {
-    // NATO treaty members never leave, so they are not tracked
-    if (id === self || (kind === 'member' && entry.bloc === 'nato')) return
+    // NATO treaty members never leave, so they are not tracked; nor is any country
+    // at war today, since the game plays no live war
+    if (
+      id === self ||
+      (kind === 'member' && entry.bloc === 'nato') ||
+      NOT_TRACKED.has(id)
+    )
+      return
     const aff = startLeanings(entry)
     countries[id] = {
       name: entry.name,
@@ -133,11 +141,14 @@ function switchCamp(state, data, id, c, to, log) {
   const text = to
     ? `${c.name} moves into ${name(to)}’s camp${from ? `, away from ${name(from)}` : ''}.`
     : `${c.name} steps back from ${name(from)} and declares itself non-aligned.`
+  // A change that touches your own camp is breaking news
+  const touchesYou = to === mine || from === mine
   log({
-    kind: to === mine ? 'ally good' : from === mine ? 'ally warn' : 'rival',
+    kind: touchesYou ? 'alert' : 'rival',
     text,
-    src: 'Foreign ministry assessment',
+    src: touchesYou ? 'Breaking' : 'Foreign ministry assessment',
   })
+  for (const p of POWERS) state.flags.delete(`drifting_${id}_${p}`)
   // A partner that changes camp joins or leaves your alliance; members never do
   const ally = state.allies[id]
   if (from === mine && ally && ally.tie !== 'member') {
@@ -223,11 +234,26 @@ function stepCourts(state, data, rand) {
   }
 }
 
+// Once a day: a country in your camp with a rival close behind raises a flag that
+// brings up a warning card (events/alignment/drift-*), while there is still time
+function checkDrift(state) {
+  const al = state.alignment
+  for (const [id, c] of Object.entries(al.countries)) {
+    const drift = c.camp === al.mine ? driftOf(c) : null
+    for (const p of POWERS) {
+      const flag = `drifting_${id}_${p}`
+      if (p === drift) state.flags.add(flag)
+      else state.flags.delete(flag)
+    }
+  }
+}
+
 // Called once per game hour
 export function stepAlignment(state, data, log, rand = Math.random) {
   const al = state.alignment
   if (!al) return
   stepCourts(state, data, rand)
+  if (Math.round(state.clock.minutes / 60) % 24 === 0) checkDrift(state)
   for (const [id, c] of Object.entries(al.countries)) {
     // Three decimals is plenty, and keeps saves small
     const r3 = (v) => Math.round(v * 1000) / 1000

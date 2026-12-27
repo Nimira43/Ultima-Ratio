@@ -46,6 +46,7 @@
             "text": "Moscow’s envoys slow down. Cuba resents being fought over.",
             "effects": {
               "tension": 3,
+              "reputation": -1,
               "lean": {
                 "cuba": {
                   "russia": -8,
@@ -98,6 +99,7 @@
             "text": "Moscow’s envoys slow down. Cuba resents being fought over.",
             "effects": {
               "tension": 3,
+              "reputation": -1,
               "lean": {
                 "cuba": {
                   "russia": -8,
@@ -112,6 +114,112 @@
           "id": "leave",
           "label": "Let it run its course",
           "advice": "Premier: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Moscow’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    },
+    "uk": {
+      "title": "Moscow courts Cuba",
+      "source": "Foreign Office",
+      "briefing": "Ninety miles from Florida, short of fuel and money. Moscow is now courting it hard, offering cheap energy, arms on credit and protection for its ruling circle. If nobody answers, Cuba could drift into Moscow’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Secretary: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Cuba welcomes the offer and lets Moscow know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "cuba": {
+                  "nato": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Moscow off",
+          "advice": "National Security Adviser: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Moscow’s envoys slow down. Cuba resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "reputation": -1,
+              "lean": {
+                "cuba": {
+                  "russia": -8,
+                  "nato": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_russia_cuba"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Chancellor: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Moscow’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    },
+    "pakistan": {
+      "title": "Moscow courts Cuba",
+      "source": "Foreign Office",
+      "briefing": "Ninety miles from Florida, short of fuel and money. Moscow is now courting it hard, offering cheap energy, arms on credit and protection for its ruling circle. If nobody answers, Cuba could drift into Moscow’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Minister: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Cuba welcomes the offer and lets Moscow know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "cuba": {
+                  "china": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Moscow off",
+          "advice": "Army Chief: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Moscow’s envoys slow down. Cuba resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "reputation": -1,
+              "lean": {
+                "cuba": {
+                  "russia": -8,
+                  "china": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_russia_cuba"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Finance Minister: \"Countries choose for themselves. Let this one.\"",
           "outcome": {
             "text": "Moscow’s courtship goes on."
           }

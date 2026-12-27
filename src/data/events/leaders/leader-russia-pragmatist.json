@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "leader_russia_pragmatist",
+  "region": "moscow",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [37.6, 55.7],
+    "zoom": 4
+  },
+  "weight": 8,
+  "repeatable": false,
+  "conditions": {
+    "flags": ["new_leader_russia_pragmatist"]
+  },
+  "variants": {
+    "nato": {
+      "title": "A new leader in Moscow",
+      "source": "State Department",
+      "briefing": "Moscow has a new leader, a pragmatist. The new leader says little about the world, which tells us little. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Secretary of State: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -4
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "National Security Adviser: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 5,
+              "reputation": -1
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Chief of Staff: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "china": {
+      "title": "A new leader in Moscow",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "Moscow has a new leader, a pragmatist. The new leader says little about the world, which tells us little. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Foreign Minister: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -4
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "Central Military Commission: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 5,
+              "reputation": -1
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Director of the General Office: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "uk": {
+      "title": "A new leader in Moscow",
+      "source": "Foreign Office",
+      "briefing": "Moscow has a new leader, a pragmatist. The new leader says little about the world, which tells us little. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Foreign Secretary: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -4
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "National Security Adviser: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 5,
+              "reputation": -1
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Chief Whip: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "belarus": {
+      "title": "A new leader in Moscow",
+      "source": "Foreign Ministry",
+      "briefing": "Your patron has a new leader, a pragmatist. The new leader says little about the world, which tells us little. Everything you have built with Moscow may need building again.",
+      "options": [
+        {
+          "id": "visit",
+          "label": "Be the first to visit Moscow",
+          "advice": "Foreign Minister: \"First through the door is remembered.\"",
+          "outcome": {
+            "text": "You are received warmly, and quickly.",
+            "effects": {
+              "standing": 8,
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait to see what they do",
+          "advice": "Security Council Secretary: \"Let them show their hand first.\"",
+          "outcome": {
+            "text": "You keep your distance and watch."
+          }
+        },
+        {
+          "id": "distance",
+          "label": "Use the moment to put some distance between you",
+          "advice": "Head of the Presidential Administration: \"A new leader is a chance to renegotiate.\"",
+          "outcome": {
+            "text": "The new leadership notes your coolness.",
+            "effects": {
+              "standing": -8,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    },
+    "pakistan": {
+      "title": "A new leader in Moscow",
+      "source": "Foreign Office",
+      "briefing": "Moscow has a new leader, a pragmatist. The new leader says little about the world, which tells us little. The first weeks will set the tone. How do we answer?",
+      "options": [
+        {
+          "id": "reach",
+          "label": "Reach out at once",
+          "advice": "Foreign Minister: \"New leaders remember who called first.\"",
+          "outcome": {
+            "text": "A first call is made. The tone is cautious but civil.",
+            "effects": {
+              "tension": -4
+            }
+          }
+        },
+        {
+          "id": "test",
+          "label": "Test them early",
+          "advice": "Army Chief: \"Find out now what they are made of.\"",
+          "outcome": {
+            "text": "Your probe is answered quickly. The new leader has something to prove.",
+            "effects": {
+              "tension": 5,
+              "reputation": -1
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "label": "Wait and watch",
+          "advice": "Interior Minister: \"We need to know more before we move.\"",
+          "outcome": {
+            "text": "You watch, and wait."
+          }
+        }
+      ],
+      "defaultOption": "watch",
+      "defaultNote": "If you do not decide, you will wait and watch.",
+      "timeoutNote": "You waited and watched."
+    }
+  }
+}

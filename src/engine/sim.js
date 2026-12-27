@@ -15,6 +15,8 @@ import { hotspotPressure, initWorld, stepWorld } from './world.js'
 import { initThreat, stepThreat } from './threat.js'
 import { initPatron, patronTick } from './patron.js'
 import { initAlignment, stepAlignment } from './alignment.js'
+import { initReputation, stepReputation } from './reputation.js'
+import { initLeaders, stepLeaders, characterOf } from './leaders.js'
 
 // Nuclear rungs (8+) come only through crisis decisions
 export const MANUAL_MAX_RUNG = 7
@@ -77,6 +79,8 @@ export function initSim(state, data) {
   initThreat(state)
   initPatron(state, data)
   initAlignment(state, data)
+  initReputation(state, data)
+  initLeaders(state)
   state.posture = { pending: null, raiseReadyAt: 0 }
   state.home = {
     lowSupportHours: 0,
@@ -182,7 +186,10 @@ function rivalsAct(state, data, log, rand) {
     const threatened = facing > rung && state.tension >= d.escalateAbove
     const alarmed = state.tension >= d.panicAbove
     if ((threatened || alarmed) && rung < d.maxAiRung) {
-      if (rand() < d.escalateChance * boldness) {
+      if (
+        rand() <
+        d.escalateChance * boldness * characterOf(state, id).escalate
+      ) {
         state.rivals[id] = rung + 1
         applyEffects(state, { tension: 3 })
         log({
@@ -198,7 +205,7 @@ function rivalsAct(state, data, log, rand) {
       rung > 1 &&
       (rung > facing || state.tension < d.deescalateBelow - 10)
     ) {
-      if (rand() < d.deescalateChance) {
+      if (rand() < d.deescalateChance * characterOf(state, id).deescalate) {
         state.rivals[id] = rung - 1
         applyEffects(state, { tension: -2 })
         log({
@@ -293,6 +300,8 @@ export function stepHour(state, data, log, rand = Math.random) {
   stepThreat(state, data, log, rand)
   patronTick(state, data, log, rand)
   stepAlignment(state, data, log, rand)
+  stepReputation(state, data, log)
+  stepLeaders(state, data, log, rand)
   if (state.hotspots) stepWorld(state, data, log, rand)
   finishStandDown(state, data, log)
   reviewAllies(state, data, log)

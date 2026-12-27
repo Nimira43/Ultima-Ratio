@@ -1,0 +1,303 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rep_distrusted",
+  "region": "c_un",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-74, 40.7],
+    "zoom": 3
+  },
+  "weight": 6,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "conditions": {
+    "flags": ["rep_fell_distrusted"]
+  },
+  "variants": {
+    "nato": {
+      "title": "A General Assembly resolution against you",
+      "source": "State Department",
+      "briefing": "A resolution criticising your conduct is heading for a vote in the UN General Assembly. It has no legal force, but the count will be read in every capital.",
+      "options": [
+        {
+          "id": "lobby",
+          "label": "Lobby hard against it",
+          "advice": "Secretary of State: \"Every abstention we win is a capital still open to us.\"",
+          "outcome": {
+            "text": "The resolution passes, narrowly, with many abstentions.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "gesture",
+          "label": "Make a gesture of restraint before the vote",
+          "advice": "Chief of Staff: \"Give the fence-sitters a reason to abstain.\"",
+          "outcome": {
+            "text": "The vote is closer than expected, and the story becomes your gesture.",
+            "effects": {
+              "tension": -4,
+              "reputation": 5,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "defy",
+          "label": "Denounce the vote in advance",
+          "advice": "National Security Adviser: \"Let them vote. It changes nothing.\"",
+          "outcome": {
+            "text": "The resolution passes by a wide margin. Your speech plays well at home.",
+            "effects": {
+              "reputation": -4,
+              "support": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "lobby",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "russia": {
+      "title": "A General Assembly resolution against you",
+      "source": "Foreign Ministry",
+      "briefing": "A resolution criticising your conduct is heading for a vote in the UN General Assembly. It has no legal force, but the count will be read in every capital.",
+      "options": [
+        {
+          "id": "lobby",
+          "label": "Lobby hard against it",
+          "advice": "Foreign Minister: \"Every abstention we win is a capital still open to us.\"",
+          "outcome": {
+            "text": "The resolution passes, narrowly, with many abstentions.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "gesture",
+          "label": "Make a gesture of restraint before the vote",
+          "advice": "Head of the Presidential Administration: \"Give the fence-sitters a reason to abstain.\"",
+          "outcome": {
+            "text": "The vote is closer than expected, and the story becomes your gesture.",
+            "effects": {
+              "tension": -4,
+              "reputation": 5,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "defy",
+          "label": "Denounce the vote in advance",
+          "advice": "Security Council Secretary: \"Let them vote. It changes nothing.\"",
+          "outcome": {
+            "text": "The resolution passes by a wide margin. Your speech plays well at home.",
+            "effects": {
+              "reputation": -4,
+              "support": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "lobby",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "china": {
+      "title": "A General Assembly resolution against you",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "A resolution criticising your conduct is heading for a vote in the UN General Assembly. It has no legal force, but the count will be read in every capital.",
+      "options": [
+        {
+          "id": "lobby",
+          "label": "Lobby hard against it",
+          "advice": "Foreign Minister: \"Every abstention we win is a capital still open to us.\"",
+          "outcome": {
+            "text": "The resolution passes, narrowly, with many abstentions.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "gesture",
+          "label": "Make a gesture of restraint before the vote",
+          "advice": "Director of the General Office: \"Give the fence-sitters a reason to abstain.\"",
+          "outcome": {
+            "text": "The vote is closer than expected, and the story becomes your gesture.",
+            "effects": {
+              "tension": -4,
+              "reputation": 5,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "defy",
+          "label": "Denounce the vote in advance",
+          "advice": "Central Military Commission: \"Let them vote. It changes nothing.\"",
+          "outcome": {
+            "text": "The resolution passes by a wide margin. Your speech plays well at home.",
+            "effects": {
+              "reputation": -4,
+              "support": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "lobby",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "uk": {
+      "title": "A General Assembly resolution against you",
+      "source": "Foreign Office",
+      "briefing": "A resolution criticising your conduct is heading for a vote in the UN General Assembly. It has no legal force, but the count will be read in every capital.",
+      "options": [
+        {
+          "id": "lobby",
+          "label": "Lobby hard against it",
+          "advice": "Foreign Secretary: \"Every abstention we win is a capital still open to us.\"",
+          "outcome": {
+            "text": "The resolution passes, narrowly, with many abstentions.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "gesture",
+          "label": "Make a gesture of restraint before the vote",
+          "advice": "Chief Whip: \"Give the fence-sitters a reason to abstain.\"",
+          "outcome": {
+            "text": "The vote is closer than expected, and the story becomes your gesture.",
+            "effects": {
+              "tension": -4,
+              "reputation": 5,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "defy",
+          "label": "Denounce the vote in advance",
+          "advice": "National Security Adviser: \"Let them vote. It changes nothing.\"",
+          "outcome": {
+            "text": "The resolution passes by a wide margin. Your speech plays well at home.",
+            "effects": {
+              "reputation": -4,
+              "support": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "lobby",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "belarus": {
+      "title": "A General Assembly resolution against you",
+      "source": "Foreign Ministry",
+      "briefing": "A resolution criticising your conduct is heading for a vote in the UN General Assembly. It has no legal force, but the count will be read in every capital.",
+      "options": [
+        {
+          "id": "lobby",
+          "label": "Lobby hard against it",
+          "advice": "Foreign Minister: \"Every abstention we win is a capital still open to us.\"",
+          "outcome": {
+            "text": "The resolution passes, narrowly, with many abstentions.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "gesture",
+          "label": "Make a gesture of restraint before the vote",
+          "advice": "Head of the Presidential Administration: \"Give the fence-sitters a reason to abstain.\"",
+          "outcome": {
+            "text": "The vote is closer than expected, and the story becomes your gesture.",
+            "effects": {
+              "tension": -4,
+              "reputation": 5,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "defy",
+          "label": "Denounce the vote in advance",
+          "advice": "Security Council Secretary: \"Let them vote. It changes nothing.\"",
+          "outcome": {
+            "text": "The resolution passes by a wide margin. Your speech plays well at home.",
+            "effects": {
+              "reputation": -4,
+              "support": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "lobby",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "pakistan": {
+      "title": "A General Assembly resolution against you",
+      "source": "Foreign Office",
+      "briefing": "A resolution criticising your conduct is heading for a vote in the UN General Assembly. It has no legal force, but the count will be read in every capital.",
+      "options": [
+        {
+          "id": "lobby",
+          "label": "Lobby hard against it",
+          "advice": "Foreign Minister: \"Every abstention we win is a capital still open to us.\"",
+          "outcome": {
+            "text": "The resolution passes, narrowly, with many abstentions.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "gesture",
+          "label": "Make a gesture of restraint before the vote",
+          "advice": "Interior Minister: \"Give the fence-sitters a reason to abstain.\"",
+          "outcome": {
+            "text": "The vote is closer than expected, and the story becomes your gesture.",
+            "effects": {
+              "tension": -4,
+              "reputation": 5,
+              "support": -2
+            }
+          }
+        },
+        {
+          "id": "defy",
+          "label": "Denounce the vote in advance",
+          "advice": "Army Chief: \"Let them vote. It changes nothing.\"",
+          "outcome": {
+            "text": "The resolution passes by a wide margin. Your speech plays well at home.",
+            "effects": {
+              "reputation": -4,
+              "support": 3
+            }
+          }
+        }
+      ],
+      "defaultOption": "lobby",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    }
+  }
+}

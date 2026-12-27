@@ -1,0 +1,303 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rep_pariah",
+  "region": "c_un",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-74, 40.7],
+    "zoom": 3
+  },
+  "weight": 6,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "conditions": {
+    "flags": ["rep_fell_pariah"]
+  },
+  "variants": {
+    "nato": {
+      "title": "Ambassadors recalled",
+      "source": "State Department",
+      "briefing": "Governments are recalling their ambassadors one by one. Trade talks are suspended; even old partners are distancing themselves in public.",
+      "options": [
+        {
+          "id": "envoy",
+          "label": "Send a special envoy to the wavering",
+          "advice": "Secretary of State: \"Hold on to who we can.\"",
+          "outcome": {
+            "text": "A handful of capitals keep their doors open.",
+            "effects": {
+              "economy": -3,
+              "reputation": 4
+            }
+          }
+        },
+        {
+          "id": "step_back",
+          "label": "Announce a step back from the brink",
+          "advice": "Chief of Staff: \"It is the only thing that will stop this.\"",
+          "outcome": {
+            "text": "Your announcement slows the exodus. Hard-liners are furious.",
+            "effects": {
+              "tension": -8,
+              "reputation": 8,
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "isolation",
+          "label": "Accept isolation",
+          "advice": "National Security Adviser: \"We have survived isolation before.\"",
+          "outcome": {
+            "text": "The recalls continue. At home, defiance holds, for now.",
+            "effects": {
+              "economy": -4,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "envoy",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "russia": {
+      "title": "Ambassadors recalled",
+      "source": "Foreign Ministry",
+      "briefing": "Governments are recalling their ambassadors one by one. Trade talks are suspended; even old partners are distancing themselves in public.",
+      "options": [
+        {
+          "id": "envoy",
+          "label": "Send a special envoy to the wavering",
+          "advice": "Foreign Minister: \"Hold on to who we can.\"",
+          "outcome": {
+            "text": "A handful of capitals keep their doors open.",
+            "effects": {
+              "economy": -3,
+              "reputation": 4
+            }
+          }
+        },
+        {
+          "id": "step_back",
+          "label": "Announce a step back from the brink",
+          "advice": "Head of the Presidential Administration: \"It is the only thing that will stop this.\"",
+          "outcome": {
+            "text": "Your announcement slows the exodus. Hard-liners are furious.",
+            "effects": {
+              "tension": -8,
+              "reputation": 8,
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "isolation",
+          "label": "Accept isolation",
+          "advice": "Security Council Secretary: \"We have survived isolation before.\"",
+          "outcome": {
+            "text": "The recalls continue. At home, defiance holds, for now.",
+            "effects": {
+              "economy": -4,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "envoy",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "china": {
+      "title": "Ambassadors recalled",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "Governments are recalling their ambassadors one by one. Trade talks are suspended; even old partners are distancing themselves in public.",
+      "options": [
+        {
+          "id": "envoy",
+          "label": "Send a special envoy to the wavering",
+          "advice": "Foreign Minister: \"Hold on to who we can.\"",
+          "outcome": {
+            "text": "A handful of capitals keep their doors open.",
+            "effects": {
+              "economy": -3,
+              "reputation": 4
+            }
+          }
+        },
+        {
+          "id": "step_back",
+          "label": "Announce a step back from the brink",
+          "advice": "Director of the General Office: \"It is the only thing that will stop this.\"",
+          "outcome": {
+            "text": "Your announcement slows the exodus. Hard-liners are furious.",
+            "effects": {
+              "tension": -8,
+              "reputation": 8,
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "isolation",
+          "label": "Accept isolation",
+          "advice": "Central Military Commission: \"We have survived isolation before.\"",
+          "outcome": {
+            "text": "The recalls continue. At home, defiance holds, for now.",
+            "effects": {
+              "economy": -4,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "envoy",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "uk": {
+      "title": "Ambassadors recalled",
+      "source": "Foreign Office",
+      "briefing": "Governments are recalling their ambassadors one by one. Trade talks are suspended; even old partners are distancing themselves in public.",
+      "options": [
+        {
+          "id": "envoy",
+          "label": "Send a special envoy to the wavering",
+          "advice": "Foreign Secretary: \"Hold on to who we can.\"",
+          "outcome": {
+            "text": "A handful of capitals keep their doors open.",
+            "effects": {
+              "economy": -3,
+              "reputation": 4
+            }
+          }
+        },
+        {
+          "id": "step_back",
+          "label": "Announce a step back from the brink",
+          "advice": "Chief Whip: \"It is the only thing that will stop this.\"",
+          "outcome": {
+            "text": "Your announcement slows the exodus. Hard-liners are furious.",
+            "effects": {
+              "tension": -8,
+              "reputation": 8,
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "isolation",
+          "label": "Accept isolation",
+          "advice": "National Security Adviser: \"We have survived isolation before.\"",
+          "outcome": {
+            "text": "The recalls continue. At home, defiance holds, for now.",
+            "effects": {
+              "economy": -4,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "envoy",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "belarus": {
+      "title": "Ambassadors recalled",
+      "source": "Foreign Ministry",
+      "briefing": "Governments are recalling their ambassadors one by one. Trade talks are suspended; even old partners are distancing themselves in public.",
+      "options": [
+        {
+          "id": "envoy",
+          "label": "Send a special envoy to the wavering",
+          "advice": "Foreign Minister: \"Hold on to who we can.\"",
+          "outcome": {
+            "text": "A handful of capitals keep their doors open.",
+            "effects": {
+              "economy": -3,
+              "reputation": 4
+            }
+          }
+        },
+        {
+          "id": "step_back",
+          "label": "Announce a step back from the brink",
+          "advice": "Head of the Presidential Administration: \"It is the only thing that will stop this.\"",
+          "outcome": {
+            "text": "Your announcement slows the exodus. Hard-liners are furious.",
+            "effects": {
+              "tension": -8,
+              "reputation": 8,
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "isolation",
+          "label": "Accept isolation",
+          "advice": "Security Council Secretary: \"We have survived isolation before.\"",
+          "outcome": {
+            "text": "The recalls continue. At home, defiance holds, for now.",
+            "effects": {
+              "economy": -4,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "envoy",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "pakistan": {
+      "title": "Ambassadors recalled",
+      "source": "Foreign Office",
+      "briefing": "Governments are recalling their ambassadors one by one. Trade talks are suspended; even old partners are distancing themselves in public.",
+      "options": [
+        {
+          "id": "envoy",
+          "label": "Send a special envoy to the wavering",
+          "advice": "Foreign Minister: \"Hold on to who we can.\"",
+          "outcome": {
+            "text": "A handful of capitals keep their doors open.",
+            "effects": {
+              "economy": -3,
+              "reputation": 4
+            }
+          }
+        },
+        {
+          "id": "step_back",
+          "label": "Announce a step back from the brink",
+          "advice": "Interior Minister: \"It is the only thing that will stop this.\"",
+          "outcome": {
+            "text": "Your announcement slows the exodus. Hard-liners are furious.",
+            "effects": {
+              "tension": -8,
+              "reputation": 8,
+              "support": -5
+            }
+          }
+        },
+        {
+          "id": "isolation",
+          "label": "Accept isolation",
+          "advice": "Army Chief: \"We have survived isolation before.\"",
+          "outcome": {
+            "text": "The recalls continue. At home, defiance holds, for now.",
+            "effects": {
+              "economy": -4,
+              "support": 2
+            }
+          }
+        }
+      ],
+      "defaultOption": "envoy",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    }
+  }
+}

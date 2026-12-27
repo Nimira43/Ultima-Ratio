@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "drift_pakistan_china",
+  "region": "c_pakistan",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [69, 30],
+    "zoom": 4
+  },
+  "weight": 4,
+  "repeatable": true,
+  "repeatAfterDays": 45,
+  "conditions": {
+    "flags": ["drifting_pakistan_china"]
+  },
+  "variants": {
+    "nato": {
+      "title": "Pakistan is drifting towards Beijing",
+      "source": "State Department",
+      "briefing": "Pakistan is still in our camp, but only just. Its ministers have been to Beijing twice this month and its press has turned cool on us. Our embassy thinks it could be gone within weeks.",
+      "options": [
+        {
+          "id": "reassure",
+          "label": "Reassure them, with money",
+          "advice": "Treasury Secretary: \"Expensive, but cheaper than losing them.\"",
+          "outcome": {
+            "text": "A package of credits and visits steadies Pakistan, for now.",
+            "effects": {
+              "economy": -2,
+              "lean": {
+                "pakistan": {
+                  "nato": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "pressure",
+          "label": "Lean on them",
+          "advice": "National Security Adviser: \"Remind them who protects them, and what it costs to leave.\"",
+          "outcome": {
+            "text": "Pakistan falls back into line, resentfully. Others notice how it was done.",
+            "effects": {
+              "tension": 2,
+              "reputation": -2,
+              "lean": {
+                "pakistan": {
+                  "nato": 8
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "let_go",
+          "label": "Let them choose",
+          "advice": "Secretary of State: \"A partner kept by force is not a partner.\"",
+          "outcome": {
+            "text": "You leave Pakistan to make up its own mind."
+          }
+        }
+      ],
+      "defaultOption": "let_go",
+      "defaultNote": "If you do not decide, you will let them choose.",
+      "timeoutNote": "You let them choose."
+    },
+    "russia": {
+      "title": "Pakistan is drifting towards Beijing",
+      "source": "Foreign Ministry",
+      "briefing": "Pakistan is still in our camp, but only just. Its ministers have been to Beijing twice this month and its press has turned cool on us. Our embassy thinks it could be gone within weeks.",
+      "options": [
+        {
+          "id": "reassure",
+          "label": "Reassure them, with money",
+          "advice": "Finance Minister: \"Expensive, but cheaper than losing them.\"",
+          "outcome": {
+            "text": "A package of credits and visits steadies Pakistan, for now.",
+            "effects": {
+              "economy": -2,
+              "lean": {
+                "pakistan": {
+                  "russia": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "pressure",
+          "label": "Lean on them",
+          "advice": "Security Council Secretary: \"Remind them who protects them, and what it costs to leave.\"",
+          "outcome": {
+            "text": "Pakistan falls back into line, resentfully. Others notice how it was done.",
+            "effects": {
+              "tension": 2,
+              "reputation": -2,
+              "lean": {
+                "pakistan": {
+                  "russia": 8
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "let_go",
+          "label": "Let them choose",
+          "advice": "Foreign Minister: \"A partner kept by force is not a partner.\"",
+          "outcome": {
+            "text": "You leave Pakistan to make up its own mind."
+          }
+        }
+      ],
+      "defaultOption": "let_go",
+      "defaultNote": "If you do not decide, you will let them choose.",
+      "timeoutNote": "You let them choose."
+    },
+    "uk": {
+      "title": "Pakistan is drifting towards Beijing",
+      "source": "Foreign Office",
+      "briefing": "Pakistan is still in Washington’s camp, but only just. Its ministers have been to Beijing twice this month and its press has turned cool on us. Our embassy thinks it could be gone within weeks.",
+      "options": [
+        {
+          "id": "reassure",
+          "label": "Reassure them, with money",
+          "advice": "Chancellor: \"Expensive, but cheaper than losing them.\"",
+          "outcome": {
+            "text": "A package of credits and visits steadies Pakistan, for now.",
+            "effects": {
+              "economy": -2,
+              "lean": {
+                "pakistan": {
+                  "nato": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "pressure",
+          "label": "Lean on them",
+          "advice": "National Security Adviser: \"Remind them who protects them, and what it costs to leave.\"",
+          "outcome": {
+            "text": "Pakistan falls back into line, resentfully. Others notice how it was done.",
+            "effects": {
+              "tension": 2,
+              "reputation": -2,
+              "lean": {
+                "pakistan": {
+                  "nato": 8
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "let_go",
+          "label": "Let them choose",
+          "advice": "Foreign Secretary: \"A partner kept by force is not a partner.\"",
+          "outcome": {
+            "text": "You leave Pakistan to make up its own mind."
+          }
+        }
+      ],
+      "defaultOption": "let_go",
+      "defaultNote": "If you do not decide, you will let them choose.",
+      "timeoutNote": "You let them choose."
+    },
+    "belarus": {
+      "title": "Pakistan is drifting towards Beijing",
+      "source": "Foreign Ministry",
+      "briefing": "Pakistan is still in Moscow’s camp, but only just. Its ministers have been to Beijing twice this month and its press has turned cool on us. Our embassy thinks it could be gone within weeks.",
+      "options": [
+        {
+          "id": "reassure",
+          "label": "Reassure them, with money",
+          "advice": "Prime Minister: \"Expensive, but cheaper than losing them.\"",
+          "outcome": {
+            "text": "A package of credits and visits steadies Pakistan, for now.",
+            "effects": {
+              "economy": -2,
+              "lean": {
+                "pakistan": {
+                  "russia": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "pressure",
+          "label": "Lean on them",
+          "advice": "Security Council Secretary: \"Remind them who protects them, and what it costs to leave.\"",
+          "outcome": {
+            "text": "Pakistan falls back into line, resentfully. Others notice how it was done.",
+            "effects": {
+              "tension": 2,
+              "reputation": -2,
+              "lean": {
+                "pakistan": {
+                  "russia": 8
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "let_go",
+          "label": "Let them choose",
+          "advice": "Foreign Minister: \"A partner kept by force is not a partner.\"",
+          "outcome": {
+            "text": "You leave Pakistan to make up its own mind."
+          }
+        }
+      ],
+      "defaultOption": "let_go",
+      "defaultNote": "If you do not decide, you will let them choose.",
+      "timeoutNote": "You let them choose."
+    }
+  }
+}

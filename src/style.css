@@ -1346,3 +1346,69 @@ h2 {
 .map-tooltip .lean {
   color: var(--crisis);
 }
+
+/* Reputation abroad */
+.hotspot.rep-respected small,
+.hotspot.rep-credible small {
+  color: var(--rising);
+}
+.hotspot.rep-questioned small {
+  color: var(--ink);
+}
+.hotspot.rep-distrusted small {
+  color: var(--crisis);
+}
+.hotspot.rep-pariah small {
+  color: var(--critical);
+}
+.rival-rep {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--faint);
+}
+.rival-rep b {
+  font-weight: 600;
+  color: var(--quiet);
+}
+
+/* Reputation row flashes when its word changes */
+.hotspot.flash {
+  animation: rep-flash 0.8s ease-in-out 5;
+  border-radius: 3px;
+}
+@keyframes rep-flash {
+  50% {
+    background: rgba(224, 164, 58, 0.22);
+  }
+}
+
+/* Final report: how the world changed */
+.ending .world-changed li {
+  padding-left: 0;
+}
+.ending h4 {
+  margin: 18px 0 6px;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.ending .reps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: grid;
+  gap: 4px;
+}
+.ending .reps li {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+.ending .reps li span {
+  min-width: 110px;
+  color: var(--quiet);
+}
+.ending p.quiet {
+  color: var(--quiet);
+}

@@ -1,6 +1,6 @@
 # Ultima Ratio — prototype
 
-A serious real-time crisis simulation. Play as one of six nations - USA (Nato), Russia, China, UK, Belarus or Pakistan.
+A serious real-time crisis simulation. You play as one of the following natiobs: USA (Nato), Russia, China, UK, Belarus or Pakistan.
 
 ## Run it
 
@@ -278,15 +278,62 @@ the wildcard states need a much clearer lead before they join anyone.
 - **A change of camp** needs three days to hold. A partner that leaves your camp leaves
   your alliance; one that joins becomes a partner.
 
-Tuned for about one or two changes of camp in a long game.
+Tuned for about two changes of camp in a long game.
+
+## Reputation
+
+How the world judges each great power, and you if you play a middle power
+(`src/engine/reputation.js`). It starts at Credible and falls fast, recovers slowly:
+
+- **Climbing the ladder costs it**: a little for sanctions, more for war, most of all for
+  anything nuclear. Standing down earns a little back.
+- **Calm recovers it**: after two weeks at rung 2 or below, slowly, but only back to
+  Credible. Respected has to be earned through events.
+- **Events** can change it: `"reputation": -4` for yours, `"reputationOf": { "russia": -6 }`.
+- **It moves the world**: each day it pulls movable countries a little towards the
+  respected and firmly away from the distrusted. While you are distrusted, your more
+  independent partners lose trust in you; as a pariah, all of them do.
+
+Shown as a word, never a number: Respected, Credible, Questioned, Distrusted, Pariah. Yours
+is under your alliance; each rival's is under its rung.
+
+## New leaders
+
+The great powers you do not play can change leader once in a game (`src/engine/leaders.js`):
+a sudden succession in Moscow, a Central Committee plenum in Beijing, a resignation in
+Washington. All leaders are fictional. Everyone starts as a pragmatist; the new leader is a
+hawk, a pragmatist or a reformer, with hawks likelier in a crisis and reformers likelier when
+that power's reputation has collapsed.
+
+- Hawks escalate more readily and stand down less; reformers the reverse. A middle power's
+  patron with a hawkish new leader picks hawkish options in its background crises more often.
+- A new leader takes their power one rung up (hawk) or down (reformer) at once, and brings a
+  fresh start abroad unless they are a hawk.
+- A card follows (`events/leaders/`): reach out, test them, or wait and watch. If it is your
+  patron that has changed leader, the choice is about your own standing there.
+
+## A louder world
+
+- **Changes of camp that touch you** arrive as Breaking alerts, and the map sends rings out
+  from the country in its new colour.
+- **Drift warnings**: when a country in your camp has a rival close behind, a card warns you
+  (`events/alignment/drift-*`): pay to reassure it, lean on it (costs reputation), or let it
+  choose.
+- **Courting cards** now reach the middle powers too, on their patron's behalf.
+- **Each fall in your reputation** is a Breaking alert, cools your partners at once, flashes
+  the reputation row, and brings a card (`events/reputation/`): allies asking for assurances,
+  a General Assembly resolution, ambassadors recalled.
+- Every change in a rival's reputation is reported in the feed.
+
+All these cards are written by `gen_world_change.py` (and `gen_alignment.py` for courting).
+
+## How the world changed
+
+The final report lists every change of camp and of leader in order, and where each power's
+reputation started and ended.
 
 ## Next
 
-- **Reputation**: how the world judges each country after aggression, restraint or broken
-  promises; it falls fast and recovers slowly (Rwanda's story), and decides how neutral
-  countries lean.
-- **New leaders**: great powers change character at elections, successions and Party Congresses.
 - **Arms race**: building a bigger arsenal, starting with China.
-- **How the world changed**: a section in the final report.
 - **Middle powers changing patron**, as a deliberate path.
 - More of each campaign, so long games repeat less.

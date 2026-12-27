@@ -1,0 +1,291 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rep_questioned",
+  "region": "c_un",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-74, 40.7],
+    "zoom": 3
+  },
+  "weight": 6,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "conditions": {
+    "flags": ["rep_fell_questioned"]
+  },
+  "variants": {
+    "nato": {
+      "title": "Allies ask for assurances",
+      "source": "State Department",
+      "briefing": "Three friendly governments have asked, separately and privately, for assurances that you are not looking for a fight. Their ambassadors want an answer today.",
+      "options": [
+        {
+          "id": "assure",
+          "label": "Give them assurances in private",
+          "advice": "Secretary of State: \"A few calls now save a lot of trouble later.\"",
+          "outcome": {
+            "text": "The ambassadors leave reassured, for now.",
+            "effects": {
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "public",
+          "label": "Say it in public",
+          "advice": "Chief of Staff: \"Hawks at home will call it weakness.\"",
+          "outcome": {
+            "text": "Your statement calms nerves abroad and annoys hard-liners at home.",
+            "effects": {
+              "reputation": 4,
+              "support": -3
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Do not dignify it",
+          "advice": "National Security Adviser: \"We owe nobody an explanation.\"",
+          "outcome": {
+            "text": "The ambassadors report home that you would not see them.",
+            "effects": {
+              "reputation": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "assure",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "russia": {
+      "title": "Allies ask for assurances",
+      "source": "Foreign Ministry",
+      "briefing": "Three friendly governments have asked, separately and privately, for assurances that you are not looking for a fight. Their ambassadors want an answer today.",
+      "options": [
+        {
+          "id": "assure",
+          "label": "Give them assurances in private",
+          "advice": "Foreign Minister: \"A few calls now save a lot of trouble later.\"",
+          "outcome": {
+            "text": "The ambassadors leave reassured, for now.",
+            "effects": {
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "public",
+          "label": "Say it in public",
+          "advice": "Head of the Presidential Administration: \"Hawks at home will call it weakness.\"",
+          "outcome": {
+            "text": "Your statement calms nerves abroad and annoys hard-liners at home.",
+            "effects": {
+              "reputation": 4,
+              "support": -3
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Do not dignify it",
+          "advice": "Security Council Secretary: \"We owe nobody an explanation.\"",
+          "outcome": {
+            "text": "The ambassadors report home that you would not see them.",
+            "effects": {
+              "reputation": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "assure",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "china": {
+      "title": "Allies ask for assurances",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "Three friendly governments have asked, separately and privately, for assurances that you are not looking for a fight. Their ambassadors want an answer today.",
+      "options": [
+        {
+          "id": "assure",
+          "label": "Give them assurances in private",
+          "advice": "Foreign Minister: \"A few calls now save a lot of trouble later.\"",
+          "outcome": {
+            "text": "The ambassadors leave reassured, for now.",
+            "effects": {
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "public",
+          "label": "Say it in public",
+          "advice": "Director of the General Office: \"Hawks at home will call it weakness.\"",
+          "outcome": {
+            "text": "Your statement calms nerves abroad and annoys hard-liners at home.",
+            "effects": {
+              "reputation": 4,
+              "support": -3
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Do not dignify it",
+          "advice": "Central Military Commission: \"We owe nobody an explanation.\"",
+          "outcome": {
+            "text": "The ambassadors report home that you would not see them.",
+            "effects": {
+              "reputation": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "assure",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "uk": {
+      "title": "Allies ask for assurances",
+      "source": "Foreign Office",
+      "briefing": "Three friendly governments have asked, separately and privately, for assurances that you are not looking for a fight. Their ambassadors want an answer today.",
+      "options": [
+        {
+          "id": "assure",
+          "label": "Give them assurances in private",
+          "advice": "Foreign Secretary: \"A few calls now save a lot of trouble later.\"",
+          "outcome": {
+            "text": "The ambassadors leave reassured, for now.",
+            "effects": {
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "public",
+          "label": "Say it in public",
+          "advice": "Chief Whip: \"Hawks at home will call it weakness.\"",
+          "outcome": {
+            "text": "Your statement calms nerves abroad and annoys hard-liners at home.",
+            "effects": {
+              "reputation": 4,
+              "support": -3
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Do not dignify it",
+          "advice": "National Security Adviser: \"We owe nobody an explanation.\"",
+          "outcome": {
+            "text": "The ambassadors report home that you would not see them.",
+            "effects": {
+              "reputation": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "assure",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "belarus": {
+      "title": "Allies ask for assurances",
+      "source": "Foreign Ministry",
+      "briefing": "Three friendly governments have asked, separately and privately, for assurances that you are not looking for a fight. Their ambassadors want an answer today.",
+      "options": [
+        {
+          "id": "assure",
+          "label": "Give them assurances in private",
+          "advice": "Foreign Minister: \"A few calls now save a lot of trouble later.\"",
+          "outcome": {
+            "text": "The ambassadors leave reassured, for now.",
+            "effects": {
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "public",
+          "label": "Say it in public",
+          "advice": "Head of the Presidential Administration: \"Hawks at home will call it weakness.\"",
+          "outcome": {
+            "text": "Your statement calms nerves abroad and annoys hard-liners at home.",
+            "effects": {
+              "reputation": 4,
+              "support": -3
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Do not dignify it",
+          "advice": "Security Council Secretary: \"We owe nobody an explanation.\"",
+          "outcome": {
+            "text": "The ambassadors report home that you would not see them.",
+            "effects": {
+              "reputation": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "assure",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    },
+    "pakistan": {
+      "title": "Allies ask for assurances",
+      "source": "Foreign Office",
+      "briefing": "Three friendly governments have asked, separately and privately, for assurances that you are not looking for a fight. Their ambassadors want an answer today.",
+      "options": [
+        {
+          "id": "assure",
+          "label": "Give them assurances in private",
+          "advice": "Foreign Minister: \"A few calls now save a lot of trouble later.\"",
+          "outcome": {
+            "text": "The ambassadors leave reassured, for now.",
+            "effects": {
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "public",
+          "label": "Say it in public",
+          "advice": "Interior Minister: \"Hawks at home will call it weakness.\"",
+          "outcome": {
+            "text": "Your statement calms nerves abroad and annoys hard-liners at home.",
+            "effects": {
+              "reputation": 4,
+              "support": -3
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Do not dignify it",
+          "advice": "Army Chief: \"We owe nobody an explanation.\"",
+          "outcome": {
+            "text": "The ambassadors report home that you would not see them.",
+            "effects": {
+              "reputation": -2
+            }
+          }
+        }
+      ],
+      "defaultOption": "assure",
+      "defaultNote": "If you do not decide, your diplomats will take the cautious line.",
+      "timeoutNote": "Your diplomats took the cautious line."
+    }
+  }
+}

@@ -571,6 +571,17 @@
               "type": "number"
             }
           }
+        },
+        "reputation": {
+          "type": "number",
+          "description": "Your reputation abroad (0-100, starts at 60). It falls fast and recovers slowly."
+        },
+        "reputationOf": {
+          "type": "object",
+          "description": "Another power's reputation: { \"russia\": -6 }.",
+          "additionalProperties": {
+            "type": "number"
+          }
         }
       }
     },

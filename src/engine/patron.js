@@ -9,6 +9,7 @@
 // Crises that end a game (launch warnings) never happen in the background: a middle
 // power meets those as its own crises.
 
+import { characterOf } from './leaders.js'
 import { matches, resolveChance } from './conditions.js'
 import { applyEffects, outcomeFor } from './effects.js'
 import { resolveEvent } from './variants.js'
@@ -116,7 +117,15 @@ export function patronTick(state, data, log, rand = Math.random) {
   }
   // Each patron has its own temperament (rules.patronHawk, rules.backgroundScale)
   const rules = data.powers[state.side].rules
-  const hawk = now < (pc.calmUntil ?? 0) ? 0.05 : (rules.patronHawk ?? 0.2)
+  // ...and a new leader in the patron's capital changes it (leaders.js)
+  const hawk =
+    now < (pc.calmUntil ?? 0)
+      ? 0.05
+      : Math.min(
+          0.32,
+          (rules.patronHawk ?? 0.2) *
+            characterOf(state, rules.patron).patronHawk,
+        )
   const r = rand()
   const option =
     r < 0.6
