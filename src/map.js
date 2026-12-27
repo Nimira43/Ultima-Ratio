@@ -16,6 +16,7 @@ import {
   geoContains,
 } from 'd3-geo'
 import { feature, mesh } from 'topojson-client'
+import { driftOf } from './engine/alignment.js'
 
 const MONO = "'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace"
 
@@ -144,8 +145,14 @@ export function createMap(canvas, data) {
   let selfAlly = null
 
   // Allies you lead fade as their trust in you falls
+  // A country's camp can change during a game (alignment.js); a newcomer to a
+  // camp is shaded like a member and outlined in its new camp's colour
+  const blocOf = (info) =>
+    info.camp !== undefined ? (info.camp ?? 'neutral') : info.bloc
+  const isNewcomer = (info) => info.camp != null
   function fillAlpha(info) {
-    const alpha = TIE_ALPHA[info.tie] ?? TIE_ALPHA.member
+    const tie = isNewcomer(info) ? 'member' : info.tie
+    const alpha = TIE_ALPHA[tie] ?? TIE_ALPHA.member
     if (info.trust == null) return alpha
     return alpha * (0.3 + 0.7 * (info.trust / 100))
   }
@@ -287,11 +294,22 @@ export function createMap(canvas, data) {
         bctx.beginPath()
         basePath(f)
         bctx.fillStyle =
-          f.info && BLOC_RGB[f.info.bloc]
-            ? rgba(BLOC_RGB[f.info.bloc], fillAlpha(f.info))
+          f.info && BLOC_RGB[blocOf(f.info)]
+            ? rgba(BLOC_RGB[blocOf(f.info)], fillAlpha(f.info))
             : COLOURS.neutral
         bctx.fill()
       }
+      // Newcomers to a camp get a fine outline in its colour
+      bctx.setLineDash([3, 2])
+      bctx.lineWidth = 1
+      for (const f of countries) {
+        if (!f.info || !isNewcomer(f.info)) continue
+        bctx.beginPath()
+        basePath(f)
+        bctx.strokeStyle = rgba(BLOC_RGB[f.info.camp], 0.8)
+        bctx.stroke()
+      }
+      bctx.setLineDash([])
 
       bctx.beginPath()
       basePath(borders)
@@ -530,8 +548,16 @@ export function createMap(canvas, data) {
       trust = `<span class="trust ${info.mood}">Loyalty: a bargain</span>`
     else if (info?.trust != null)
       trust = `<span class="trust ${info.mood}">Trust ${Math.round(info.trust)} · ${info.mood === 'steady' ? info.stance : info.mood}</span>`
+    const capital = { nato: 'Washington', russia: 'Moscow', china: 'Beijing' }
+    let lean = ''
+    if (info?.camp !== undefined)
+      lean = info.camp
+        ? `<span class="lean">Now in ${capital[info.camp]}’s camp</span>`
+        : '<span class="lean">Now non-aligned</span>'
+    else if (info?.drift)
+      lean = `<span class="lean">Leaning towards ${capital[info.drift]}</span>`
     const note = info?.note ? `<span class="note">${info.note}</span>` : ''
-    tooltip.innerHTML = `<strong>${hovered.label}${you}</strong><span>${groups}</span>${note}${trust}`
+    tooltip.innerHTML = `<strong>${hovered.label}${you}</strong><span>${groups}</span>${lean}${note}${trust}`
     const flip = pointer[0] > w - 220
     tooltip.style.left = flip ? 'auto' : `${pointer[0] + 14}px`
     tooltip.style.right = flip ? `${w - pointer[0] + 14}px` : 'auto'
@@ -791,7 +817,31 @@ export function createMap(canvas, data) {
       delete info.trust
       delete info.mood
     }
+    for (const info of Object.values(index)) {
+      delete info.camp
+      delete info.drift
+    }
+    campKey = ''
   }
 
-  return { draw, resize, setAllies, setSide }
+  // Camps and drifts from alignment.js; the base layer is redrawn only on change
+  let campKey = ''
+  function setCamps(countries) {
+    const key = Object.values(countries)
+      .map((c) => `${c.iso}:${c.camp ?? '-'}:${driftOf(c) ?? '-'}`)
+      .join('|')
+    if (key === campKey) return
+    campKey = key
+    for (const c of Object.values(countries)) {
+      const info = index[c.iso]
+      if (!info) continue
+      // Only a change from where the country started is shown
+      info.camp = c.camp === c.startCamp ? undefined : c.camp
+      info.drift = driftOf(c)
+    }
+    lastHoverKey = ''
+    drawBase()
+  }
+
+  return { draw, resize, setAllies, setSide, setCamps }
 }

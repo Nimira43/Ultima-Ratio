@@ -1342,3 +1342,7 @@ h2 {
 .sides.middle .side {
   padding: 8px 14px;
 }
+
+.map-tooltip .lean {
+  color: var(--crisis);
+}

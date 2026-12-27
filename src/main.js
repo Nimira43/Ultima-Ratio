@@ -1,3 +1,4 @@
+import { initAlignment } from './engine/alignment.js'
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-400-italic.css'
 import '@fontsource/inter/latin-600.css'
@@ -109,6 +110,8 @@ if (import.meta.env.DEV) {
       `${report.errors.length} errors, ${report.warnings.length} warnings`,
   )
 }
+// For tests in development only: window.__ur.state()
+if (import.meta.env.DEV) window.__ur = { state: () => state, data: DATA }
 
 // ---------- state ----------
 
@@ -748,7 +751,10 @@ function frame(now) {
     renderStatus()
     renderCardTimer()
   }
-  if (state) map.setAllies(state.allies)
+  if (state) {
+    map.setAllies(state.allies)
+    if (state.alignment) map.setCamps(state.alignment.countries)
+  }
   map.draw(state, now)
   requestAnimationFrame(frame)
 }
@@ -948,6 +954,8 @@ function loadGame(text) {
     return
   }
   state = loaded.state
+  // Saves from before alignment existed start it now
+  if (!state.alignment) initAlignment(state, DATA)
   enterGame()
   for (const item of state.feedLog) el.feed.prepend(feedItem(item))
   if (state.card) renderCard()

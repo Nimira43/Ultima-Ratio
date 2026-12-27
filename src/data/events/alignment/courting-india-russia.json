@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "courting_india_russia",
+  "region": "india",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [79, 22],
+    "zoom": 4
+  },
+  "weight": 1.5,
+  "repeatable": true,
+  "repeatAfterDays": 50,
+  "conditions": {
+    "flags": ["courting_russia_india"]
+  },
+  "variants": {
+    "nato": {
+      "title": "Moscow courts India",
+      "source": "State Department",
+      "briefing": "The world’s most populous country prizes its freedom to choose and has never joined a camp. Moscow is now courting it hard, offering cheap energy, arms on credit and protection for its ruling circle. If nobody answers, India could drift into Moscow’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Secretary of State: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "India welcomes the offer and lets Moscow know it has choices.",
+            "effects": {
+              "economy": -2,
+              "lean": {
+                "india": {
+                  "nato": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Moscow off",
+          "advice": "National Security Adviser: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Moscow’s envoys slow down. India resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "lean": {
+                "india": {
+                  "russia": -8,
+                  "nato": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_russia_india"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Treasury Secretary: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Moscow’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    },
+    "china": {
+      "title": "Moscow courts India",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "The world’s most populous country prizes its freedom to choose and has never joined a camp. Moscow is now courting it hard, offering cheap energy, arms on credit and protection for its ruling circle. If nobody answers, India could drift into Moscow’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Minister: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "India welcomes the offer and lets Moscow know it has choices.",
+            "effects": {
+              "economy": -2,
+              "lean": {
+                "india": {
+                  "china": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Moscow off",
+          "advice": "Central Military Commission: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Moscow’s envoys slow down. India resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "lean": {
+                "india": {
+                  "russia": -8,
+                  "china": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_russia_india"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Premier: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Moscow’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    }
+  }
+}

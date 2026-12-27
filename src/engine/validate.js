@@ -47,6 +47,10 @@ export function validate(data) {
 
   const powerIds = Object.keys(data.powers)
   const allyIds = new Set(data.allies.map((a) => a.id))
+  const leanIds = new Set([
+    ...allyIds,
+    ...(data.wildcards ?? []).map((w) => w.id),
+  ])
   const hotspots = data.hotspots ?? {}
   const strongmanIds = new Set((data.strongmen ?? []).map((s) => s.id))
   const events = data.allEvents ?? data.events
@@ -55,6 +59,10 @@ export function validate(data) {
     setFlags.add(`war_${id}`).add(`ceasefire_${id}`)
   for (const id of strongmanIds)
     setFlags.add(`succession_${id}`).add(`adrift_${id}`)
+  // ...and courting campaigns (alignment.js)
+  for (const id of leanIds)
+    for (const p of ['nato', 'russia', 'china'])
+      setFlags.add(`courting_${p}_${id}`).add(`rebuffed_${p}_${id}`)
   const rungCount = data.rungs.length
 
   const isText = (v) => typeof v === 'string' && v.trim() !== ''
@@ -169,6 +177,16 @@ export function validate(data) {
         errors.push(
           `${where}: unknown effect "${key}" (expected one of ${EFFECT_KEYS.join(', ')})`,
         )
+      } else if (key === 'lean') {
+        for (const [id, pulls] of Object.entries(value)) {
+          if (!leanIds.has(id))
+            errors.push(`${where}: lean on unknown country "${id}"`)
+          for (const [power, delta] of Object.entries(pulls ?? {})) {
+            if (!['nato', 'russia', 'china'].includes(power))
+              errors.push(`${where}: lean towards unknown power "${power}"`)
+            if (!isNum(delta)) errors.push(`${where}: lean must be a number`)
+          }
+        }
       } else if (key === 'standing') {
         if (!isNum(value))
           errors.push(`${where}: standing change must be a number`)

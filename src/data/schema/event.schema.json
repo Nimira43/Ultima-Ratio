@@ -558,6 +558,19 @@
         "standing": {
           "type": "number",
           "description": "Change standing with a middle power’s patron."
+        },
+        "lean": {
+          "type": "object",
+          "description": "Push countries towards or away from great powers: { \"kazakhstan\": { \"china\": 8 } }.",
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "enum": ["nato", "russia", "china"]
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
         }
       }
     },

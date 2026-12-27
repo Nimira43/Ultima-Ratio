@@ -341,5 +341,40 @@
     "lat": 30.5,
     "dx": 9,
     "dy": 14
+  },
+  "armenia": {
+    "label": "Armenia",
+    "lon": 45,
+    "lat": 40,
+    "dx": 9,
+    "dy": 14
+  },
+  "india": {
+    "label": "India",
+    "lon": 79,
+    "lat": 22,
+    "dx": 9,
+    "dy": 14
+  },
+  "philippines": {
+    "label": "The Philippines",
+    "lon": 122,
+    "lat": 13,
+    "dx": 9,
+    "dy": 14
+  },
+  "indochina": {
+    "label": "Indochina",
+    "lon": 104,
+    "lat": 15,
+    "dx": 9,
+    "dy": 14
+  },
+  "iran": {
+    "label": "Iran",
+    "lon": 53,
+    "lat": 32,
+    "dx": 9,
+    "dy": 14
   }
 }

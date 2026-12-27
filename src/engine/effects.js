@@ -1,3 +1,5 @@
+import { changeLean, trustMoved } from './alignment.js'
+
 // Applies effect objects from the data files to the game state.
 //
 // effects: {
@@ -29,6 +31,7 @@ export const EFFECT_KEYS = [
   'hotspots',
   'strongmen',
   'standing',
+  'lean',
 ]
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -48,6 +51,7 @@ export function changeTrust(state, id, delta) {
   const ally = state.allies[id]
   if (!ally) return
   ally.trust = clamp(ally.trust + delta, 0, 100)
+  trustMoved(state, id, delta)
 }
 
 export function applyEffects(state, effects) {
@@ -75,6 +79,11 @@ export function applyEffects(state, effects) {
     // Events have overtaken any stand-down in progress
     if (state.posture?.pending)
       state.posture.pending = { ...state.posture.pending, cancelled: true }
+  }
+  // { "lean": { "kazakhstan": { "china": 8 } } }: push a country's leaning
+  for (const [id, pulls] of Object.entries(effects.lean ?? {})) {
+    for (const [power, delta] of Object.entries(pulls))
+      changeLean(state, id, power, delta)
   }
   if (effects.standing && state.standing != null)
     state.standing = clamp(state.standing + effects.standing, 0, 100)

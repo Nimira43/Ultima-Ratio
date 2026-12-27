@@ -14,6 +14,7 @@ import { applyEffects, recomputeCohesion } from './effects.js'
 import { hotspotPressure, initWorld, stepWorld } from './world.js'
 import { initThreat, stepThreat } from './threat.js'
 import { initPatron, patronTick } from './patron.js'
+import { initAlignment, stepAlignment } from './alignment.js'
 
 // Nuclear rungs (8+) come only through crisis decisions
 export const MANUAL_MAX_RUNG = 7
@@ -75,6 +76,7 @@ export function initSim(state, data) {
   if (data.hotspots) initWorld(state, data)
   initThreat(state)
   initPatron(state, data)
+  initAlignment(state, data)
   state.posture = { pending: null, raiseReadyAt: 0 }
   state.home = {
     lowSupportHours: 0,
@@ -290,6 +292,7 @@ export function stepHour(state, data, log, rand = Math.random) {
   rivalsAct(state, data, log, rand)
   stepThreat(state, data, log, rand)
   patronTick(state, data, log, rand)
+  stepAlignment(state, data, log, rand)
   if (state.hotspots) stepWorld(state, data, log, rand)
   finishStandDown(state, data, log)
   reviewAllies(state, data, log)

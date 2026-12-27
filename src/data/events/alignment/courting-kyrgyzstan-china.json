@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "courting_kyrgyzstan_china",
+  "region": "central_asia",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [74, 41],
+    "zoom": 4
+  },
+  "weight": 1.5,
+  "repeatable": true,
+  "repeatAfterDays": 50,
+  "conditions": {
+    "flags": ["courting_china_kyrgyzstan"]
+  },
+  "variants": {
+    "nato": {
+      "title": "Beijing courts Kyrgyzstan",
+      "source": "State Department",
+      "briefing": "A mountain republic with a Russian air base and Chinese debts. Beijing is now courting it hard, offering loans, a new port or railway, and no questions about how it is governed. If nobody answers, Kyrgyzstan could drift into Beijing’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Secretary of State: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Kyrgyzstan welcomes the offer and lets Beijing know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "kyrgyzstan": {
+                  "nato": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Beijing off",
+          "advice": "National Security Adviser: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Beijing’s envoys slow down. Kyrgyzstan resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "lean": {
+                "kyrgyzstan": {
+                  "china": -8,
+                  "nato": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_china_kyrgyzstan"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Treasury Secretary: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Beijing’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    },
+    "russia": {
+      "title": "Beijing courts Kyrgyzstan",
+      "source": "Foreign Ministry",
+      "briefing": "A mountain republic with a Russian air base and Chinese debts. Beijing is now courting it hard, offering loans, a new port or railway, and no questions about how it is governed. If nobody answers, Kyrgyzstan could drift into Beijing’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Minister: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Kyrgyzstan welcomes the offer and lets Beijing know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "kyrgyzstan": {
+                  "russia": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Beijing off",
+          "advice": "Security Council Secretary: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Beijing’s envoys slow down. Kyrgyzstan resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "lean": {
+                "kyrgyzstan": {
+                  "china": -8,
+                  "russia": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_china_kyrgyzstan"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Finance Minister: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Beijing’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    }
+  }
+}

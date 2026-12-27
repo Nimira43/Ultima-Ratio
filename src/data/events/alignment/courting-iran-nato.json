@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "courting_iran_nato",
+  "region": "iran",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [53, 32],
+    "zoom": 4
+  },
+  "weight": 1.5,
+  "repeatable": true,
+  "repeatAfterDays": 50,
+  "conditions": {
+    "flags": ["courting_nato_iran"]
+  },
+  "variants": {
+    "russia": {
+      "title": "Washington courts Iran",
+      "source": "Foreign Ministry",
+      "briefing": "Under heavy sanctions, with partners reaching to Yemen and beyond. Washington is now courting it hard, offering investment, trade access and talk of security guarantees. If nobody answers, Iran could drift into Washington’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Minister: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Iran welcomes the offer and lets Washington know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "iran": {
+                  "russia": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Washington off",
+          "advice": "Security Council Secretary: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Washington’s envoys slow down. Iran resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "lean": {
+                "iran": {
+                  "nato": -8,
+                  "russia": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_nato_iran"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Finance Minister: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Washington’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    },
+    "china": {
+      "title": "Washington courts Iran",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "Under heavy sanctions, with partners reaching to Yemen and beyond. Washington is now courting it hard, offering investment, trade access and talk of security guarantees. If nobody answers, Iran could drift into Washington’s camp over the coming weeks.",
+      "options": [
+        {
+          "id": "counter",
+          "label": "Make a better offer",
+          "advice": "Foreign Minister: \"Friends are cheaper to keep than to win back.\"",
+          "outcome": {
+            "text": "Iran welcomes the offer and lets Washington know it has choices.",
+            "effects": {
+              "economy": -1,
+              "lean": {
+                "iran": {
+                  "china": 14
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "warn",
+          "label": "Warn Washington off",
+          "advice": "Central Military Commission: \"Make it clear this is not a free move.\"",
+          "outcome": {
+            "text": "Washington’s envoys slow down. Iran resents being fought over.",
+            "effects": {
+              "tension": 3,
+              "lean": {
+                "iran": {
+                  "nato": -8,
+                  "china": -3
+                }
+              }
+            },
+            "setFlags": ["rebuffed_nato_iran"]
+          }
+        },
+        {
+          "id": "leave",
+          "label": "Let it run its course",
+          "advice": "Premier: \"Countries choose for themselves. Let this one.\"",
+          "outcome": {
+            "text": "Washington’s courtship goes on."
+          }
+        }
+      ],
+      "defaultOption": "leave",
+      "defaultNote": "If you do not decide, you will let it run its course.",
+      "timeoutNote": "You let it run its course."
+    }
+  }
+}

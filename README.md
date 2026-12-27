@@ -256,7 +256,37 @@ A save holds the whole game (`src/save.js`): the simulation state, with its Sets
 
 An **Iron Clock** game has no Save button: only its autosave, which lets you return to an interrupted game but never go back. A finished game's autosave is removed.
 
+## Alignment
+
+The world's camps can change (`src/engine/alignment.js`). Every country outside the big
+three has a hidden leaning towards Washington, Moscow and Beijing. Its camp is the
+strongest leaning, if it leads clearly; non-aligned countries such as India, Armenia and
+the wildcard states need a much clearer lead before they join anyone.
+
+- **Comfort.** Leanings drift back to where a country is comfortable, but comfort itself
+  shifts under months of pressure. A country that changes camp settles in.
+- **Inertia.** CSTO members and Belarus move only under great strain, partners more
+  easily, neutrals and wildcards most easily. NATO treaty members never leave.
+- **Courting.** Each great power courts one country at a time for weeks. When a rival
+  starts, a card comes up (`events/alignment/`, written by `gen_alignment.py`): make a
+  better offer, warn them off, or let it run its course.
+- **Your allies.** Trust with your own allies is leaning towards you.
+- **Events** can push leanings directly: `"lean": { "kazakhstan": { "china": 8 } }`.
+- **The map** colours a country by its camp. A country that has changed camp is shaded
+  in its new colour with a dashed outline; tooltips say "Now in Beijing's camp" or
+  "Leaning towards Moscow". The numbers stay hidden.
+- **A change of camp** needs three days to hold. A partner that leaves your camp leaves
+  your alliance; one that joins becomes a partner.
+
+Tuned for about one or two changes of camp in a long game.
+
 ## Next
 
-- **Standing**: how the world sees each country, as something events can move (Rwanda's story).
+- **Reputation**: how the world judges each country after aggression, restraint or broken
+  promises; it falls fast and recovers slowly (Rwanda's story), and decides how neutral
+  countries lean.
+- **New leaders**: great powers change character at elections, successions and Party Congresses.
+- **Arms race**: building a bigger arsenal, starting with China.
+- **How the world changed**: a section in the final report.
+- **Middle powers changing patron**, as a deliberate path.
 - More of each campaign, so long games repeat less.
