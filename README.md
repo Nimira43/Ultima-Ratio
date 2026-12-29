@@ -17,6 +17,16 @@ npm run dev
 - `npm run build` builds to `dist/`.
 - `npm run format` runs Prettier (single quotes, no semicolons).
 
+Designed for a desktop browser, and laid out to fit smaller screens too (the
+responsive rules are at the end of `src/style.css`):
+
+- **Laptops, including Windows display scaling:** the top bar and side panels tighten, and
+  short screens get less vertical space between elements.
+- **Small laptops (under 1100 px):** the top bar wraps, and Incoming moves under the
+  Situation panel so the map and card keep the full height.
+- **Tablets in portrait (under 820 px):** one scrolling column (map, Situation, Incoming),
+  with the crisis card as a sheet along the bottom of the screen.
+
 ## Project layout
 
 ```
