@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_break_belarus_nato",
+  "title": "Break with Moscow?",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Washington is ready to take you in: a treaty, money and protection. Moscow has made one last offer to keep you. Whatever you choose, there is no going halfway now.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 2.5
+  },
+  "weight": 10,
+  "conditions": {
+    "flags": ["realign_nato_ready3"]
+  },
+  "options": [
+    {
+      "id": "break",
+      "label": "Make the break: turn to Washington",
+      "advice": "Foreign Minister: \"This is what we have been working for.\"",
+      "outcome": {
+        "text": "You announce it on television. From today, your patron is Washington.",
+        "effects": {
+          "realign": "nato"
+        }
+      }
+    },
+    {
+      "id": "stay",
+      "label": "Accept Moscow’s offer",
+      "advice": "Prime Minister: \"They are offering more than they ever have. Take it.\"",
+      "outcome": {
+        "text": "You stay, on better terms than before. Washington is disappointed.",
+        "effects": {
+          "realign": "abort",
+          "standing": 10,
+          "economy": 3
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "label": "Wait a little longer",
+      "advice": "Security Council Secretary: \"Both offers will still be there next week.\"",
+      "outcome": {
+        "text": "You keep both capitals waiting.",
+        "effects": {
+          "standing": -3
+        }
+      }
+    }
+  ],
+  "defaultOption": "wait",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now.",
+  "repeatable": true,
+  "repeatAfterDays": 6
+}

@@ -1,0 +1,264 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "world_solar_storm",
+  "region": "c_un",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [0, 60],
+    "zoom": 3
+  },
+  "weight": 0.8,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "variants": {
+    "nato": {
+      "title": "A solar storm",
+      "source": "National Security Council",
+      "briefing": "The largest solar storm in decades is disrupting satellites and radar around the world. Early-warning systems everywhere are showing false returns.",
+      "options": [
+        {
+          "id": "share",
+          "label": "Offer to share warning data with rivals",
+          "advice": "Secretary of State: \"Tonight, every screen in the world is lying. Say so together.\"",
+          "outcome": {
+            "text": "Two rivals accept, one declines. The night passes.",
+            "effects": {
+              "tension": -4,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait it out",
+          "advice": "Chief of Staff: \"Storms end.\"",
+          "outcome": {
+            "text": "The storm passes in two days. Nothing happened, this time."
+          }
+        },
+        {
+          "id": "alert",
+          "label": "Raise readiness until it passes",
+          "advice": "National Security Adviser: \"A blind night is a dangerous night.\"",
+          "outcome": {
+            "text": "Your forces go to alert. Others see them do it.",
+            "effects": {
+              "tension": 4
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide: wait it out.",
+      "timeoutNote": "By default: wait it out."
+    },
+    "russia": {
+      "title": "A solar storm",
+      "source": "Security Council",
+      "briefing": "The largest solar storm in decades is disrupting satellites and radar around the world. Early-warning systems everywhere are showing false returns.",
+      "options": [
+        {
+          "id": "share",
+          "label": "Offer to share warning data with rivals",
+          "advice": "Foreign Minister: \"Tonight, every screen in the world is lying. Say so together.\"",
+          "outcome": {
+            "text": "Two rivals accept, one declines. The night passes.",
+            "effects": {
+              "tension": -4,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait it out",
+          "advice": "Head of the Presidential Administration: \"Storms end.\"",
+          "outcome": {
+            "text": "The storm passes in two days. Nothing happened, this time."
+          }
+        },
+        {
+          "id": "alert",
+          "label": "Raise readiness until it passes",
+          "advice": "Security Council Secretary: \"A blind night is a dangerous night.\"",
+          "outcome": {
+            "text": "Your forces go to alert. Others see them do it.",
+            "effects": {
+              "tension": 4
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide: wait it out.",
+      "timeoutNote": "By default: wait it out."
+    },
+    "china": {
+      "title": "A solar storm",
+      "source": "General Office",
+      "briefing": "The largest solar storm in decades is disrupting satellites and radar around the world. Early-warning systems everywhere are showing false returns.",
+      "options": [
+        {
+          "id": "share",
+          "label": "Offer to share warning data with rivals",
+          "advice": "Foreign Minister: \"Tonight, every screen in the world is lying. Say so together.\"",
+          "outcome": {
+            "text": "Two rivals accept, one declines. The night passes.",
+            "effects": {
+              "tension": -4,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait it out",
+          "advice": "Director of the General Office: \"Storms end.\"",
+          "outcome": {
+            "text": "The storm passes in two days. Nothing happened, this time."
+          }
+        },
+        {
+          "id": "alert",
+          "label": "Raise readiness until it passes",
+          "advice": "Central Military Commission: \"A blind night is a dangerous night.\"",
+          "outcome": {
+            "text": "Your forces go to alert. Others see them do it.",
+            "effects": {
+              "tension": 4
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide: wait it out.",
+      "timeoutNote": "By default: wait it out."
+    },
+    "uk": {
+      "title": "A solar storm",
+      "source": "Cabinet Office",
+      "briefing": "The largest solar storm in decades is disrupting satellites and radar around the world. Early-warning systems everywhere are showing false returns.",
+      "options": [
+        {
+          "id": "share",
+          "label": "Offer to share warning data with rivals",
+          "advice": "Foreign Secretary: \"Tonight, every screen in the world is lying. Say so together.\"",
+          "outcome": {
+            "text": "Two rivals accept, one declines. The night passes.",
+            "effects": {
+              "tension": -4,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait it out",
+          "advice": "Chief Whip: \"Storms end.\"",
+          "outcome": {
+            "text": "The storm passes in two days. Nothing happened, this time."
+          }
+        },
+        {
+          "id": "alert",
+          "label": "Raise readiness until it passes",
+          "advice": "National Security Adviser: \"A blind night is a dangerous night.\"",
+          "outcome": {
+            "text": "Your forces go to alert. Others see them do it.",
+            "effects": {
+              "tension": 4
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide: wait it out.",
+      "timeoutNote": "By default: wait it out."
+    },
+    "belarus": {
+      "title": "A solar storm",
+      "source": "Presidential Administration",
+      "briefing": "The largest solar storm in decades is disrupting satellites and radar around the world. Early-warning systems everywhere are showing false returns.",
+      "options": [
+        {
+          "id": "share",
+          "label": "Offer to share warning data with rivals",
+          "advice": "Foreign Minister: \"Tonight, every screen in the world is lying. Say so together.\"",
+          "outcome": {
+            "text": "Two rivals accept, one declines. The night passes.",
+            "effects": {
+              "tension": -4,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait it out",
+          "advice": "Head of the Presidential Administration: \"Storms end.\"",
+          "outcome": {
+            "text": "The storm passes in two days. Nothing happened, this time."
+          }
+        },
+        {
+          "id": "alert",
+          "label": "Raise readiness until it passes",
+          "advice": "Security Council Secretary: \"A blind night is a dangerous night.\"",
+          "outcome": {
+            "text": "Your forces go to alert. Others see them do it.",
+            "effects": {
+              "tension": 4
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide: wait it out.",
+      "timeoutNote": "By default: wait it out."
+    },
+    "pakistan": {
+      "title": "A solar storm",
+      "source": "Prime Minister’s Office",
+      "briefing": "The largest solar storm in decades is disrupting satellites and radar around the world. Early-warning systems everywhere are showing false returns.",
+      "options": [
+        {
+          "id": "share",
+          "label": "Offer to share warning data with rivals",
+          "advice": "Foreign Minister: \"Tonight, every screen in the world is lying. Say so together.\"",
+          "outcome": {
+            "text": "Two rivals accept, one declines. The night passes.",
+            "effects": {
+              "tension": -4,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "label": "Wait it out",
+          "advice": "Interior Minister: \"Storms end.\"",
+          "outcome": {
+            "text": "The storm passes in two days. Nothing happened, this time."
+          }
+        },
+        {
+          "id": "alert",
+          "label": "Raise readiness until it passes",
+          "advice": "Army Chief: \"A blind night is a dangerous night.\"",
+          "outcome": {
+            "text": "Your forces go to alert. Others see them do it.",
+            "effects": {
+              "tension": 4
+            }
+          }
+        }
+      ],
+      "defaultOption": "wait",
+      "defaultNote": "If you do not decide: wait it out.",
+      "timeoutNote": "By default: wait it out."
+    }
+  }
+}

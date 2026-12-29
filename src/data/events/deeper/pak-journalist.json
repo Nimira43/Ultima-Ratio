@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_journalist",
+  "region": "islamabad",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [73, 33.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["pakistan"],
+  "title": "A journalist disappears",
+  "source": "Prime Minister’s Office",
+  "briefing": "A well-known television journalist has not been seen for four days. Her colleagues blame the intelligence services. Embassies are asking questions.",
+  "options": [
+    {
+      "id": "inquiry",
+      "label": "Order an independent inquiry",
+      "advice": "Foreign Minister: \"Show the world we are not afraid of the truth.\"",
+      "outcome": {
+        "text": "The journalist is found, shaken, and the inquiry begins. Some generals are not pleased.",
+        "effects": {
+          "reputation": 3,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "silence",
+      "label": "Say nothing",
+      "advice": "Army Chief: \"This is a matter for the courts, if it is a matter at all.\"",
+      "outcome": {
+        "text": "The story grows abroad. At home it fades.",
+        "effects": {
+          "reputation": -2
+        }
+      }
+    },
+    {
+      "id": "foreign",
+      "label": "Blame foreign agents",
+      "advice": "Interior Minister: \"There are always people who want to embarrass us.\"",
+      "outcome": {
+        "text": "The claim plays well on some channels and is laughed at on others.",
+        "effects": {
+          "tension": 2,
+          "support": 1,
+          "reputation": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "silence",
+  "defaultNote": "If you do not decide: say nothing.",
+  "timeoutNote": "By default: say nothing."
+}

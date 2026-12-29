@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_open_uk_china",
+  "title": "An approach from Beijing",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Beijing is offering investment on a scale Washington never has, and a trade deal that would make the Treasury’s year. An envoy has asked, through a third country, whether you would talk. Nobody in Washington knows yet.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 2.5
+  },
+  "weight": 1.2,
+  "conditions": {
+    "notFlags": ["realigning", "realigned"],
+    "standing": [0, 62]
+  },
+  "options": [
+    {
+      "id": "channel",
+      "label": "Open a quiet channel",
+      "advice": "Foreign Secretary: \"Talking commits us to nothing.\"",
+      "outcome": {
+        "text": "A channel to Beijing opens. It must stay secret.",
+        "effects": {
+          "realign": "china"
+        }
+      }
+    },
+    {
+      "id": "report",
+      "label": "Tell Washington about the approach",
+      "advice": "National Security Adviser: \"Loyalty is worth more than an envoy’s promises.\"",
+      "outcome": {
+        "text": "Washington is grateful, for now.",
+        "effects": {
+          "standing": 6
+        }
+      }
+    },
+    {
+      "id": "ignore",
+      "label": "Ignore it",
+      "advice": "Chief Whip: \"Not now. Perhaps not ever.\"",
+      "outcome": {
+        "text": "The envoy goes home without an answer."
+      }
+    }
+  ],
+  "defaultOption": "ignore",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now.",
+  "repeatable": true,
+  "repeatAfterDays": 45
+}

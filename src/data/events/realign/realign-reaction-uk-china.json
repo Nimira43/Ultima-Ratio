@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_reaction_uk_china",
+  "title": "Washington suspends intelligence sharing",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Washington has suspended intelligence sharing, frozen joint programmes and is talking openly of tariffs. Allies in Europe are being told to choose.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 2.5
+  },
+  "weight": 20,
+  "conditions": {
+    "flags": ["realign_reaction_nato", "realigned_china"]
+  },
+  "options": [
+    {
+      "id": "hold",
+      "label": "Hold your course",
+      "advice": "Foreign Secretary: \"There is a price, and we knew it.\"",
+      "outcome": {
+        "text": "The suspension holds. You are on your own in ways Britain has not been for eighty years.",
+        "effects": {
+          "support": -5,
+          "economy": -4
+        }
+      }
+    },
+    {
+      "id": "reassure",
+      "label": "Promise to keep the nuclear partnership intact",
+      "advice": "Chancellor: \"Limit the damage.\"",
+      "outcome": {
+        "text": "Washington accepts, grudgingly. Some programmes resume.",
+        "effects": {
+          "tension": -3,
+          "standing": 4,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "appeal",
+      "label": "Appeal to Europe",
+      "advice": "Chief Whip: \"Let them see we will not be bullied.\"",
+      "outcome": {
+        "text": "Paris and Berlin are sympathetic in private and silent in public.",
+        "effects": {
+          "reputation": 2,
+          "economy": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "reassure",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

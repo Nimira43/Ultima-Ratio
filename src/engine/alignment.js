@@ -1,3 +1,4 @@
+import { rulesFor } from './rules.js'
 // Alignment: who leans towards whom.
 //
 // Every country outside the big three has a hidden leaning towards each great power
@@ -97,6 +98,8 @@ export function initAlignment(state, data) {
 
 // Push a country's leaning towards one power (negative: away from it)
 export function changeLean(state, id, power, delta) {
+  // "mine": whichever camp you are in now (it can change: realign.js)
+  if (power === 'mine') power = state.alignment?.mine
   const c = state.alignment?.countries[id]
   if (!c || !(power in c.aff)) return
   c.aff[power] = clamp(c.aff[power] + delta * (1 - c.inertia), 0, 100)
@@ -104,9 +107,7 @@ export function changeLean(state, id, power, delta) {
 
 // The camp the player plays for (a middle power's is its patron's)
 const playerCamp = (state, data) =>
-  data.powers[state.side].middle
-    ? data.powers[state.side].rules.patron
-    : state.side
+  data.powers[state.side].middle ? rulesFor(state, data).patron : state.side
 
 // Trust with your own allies is leaning towards you
 export function trustMoved(state, id, delta) {

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_public_belarus_nato",
+  "title": "Go public with Washington?",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "The channel to Washington has gone well. They propose a public step: a visit, a signed agreement, a joint statement. Once you take it, Moscow will know exactly what you are doing.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 2.5
+  },
+  "weight": 10,
+  "conditions": {
+    "flags": ["realign_nato_ready2"]
+  },
+  "options": [
+    {
+      "id": "public",
+      "label": "Take the public step",
+      "advice": "Foreign Minister: \"This is the point of no return, or close to it.\"",
+      "outcome": {
+        "text": "The visit to Washington makes headlines everywhere. Moscow is furious.",
+        "effects": {
+          "realign": "nato",
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "label": "Not yet",
+      "advice": "Security Council Secretary: \"Every week we wait, the risk of discovery grows.\"",
+      "outcome": {
+        "text": "You keep the channel open, and quiet."
+      }
+    },
+    {
+      "id": "close",
+      "label": "Close the channel",
+      "advice": "Head of the Presidential Administration: \"We have gone far enough.\"",
+      "outcome": {
+        "text": "The channel closes quietly.",
+        "effects": {
+          "realign": "abort",
+          "standing": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "wait",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now.",
+  "repeatable": true,
+  "repeatAfterDays": 6
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_reaction_belarus_china",
+  "title": "Moscow turns off the gas",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Gas deliveries from Russia have stopped “for technical reasons”. Moscow says they will resume when Minsk remembers its friends.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 2.5
+  },
+  "weight": 20,
+  "conditions": {
+    "flags": ["realign_reaction_russia", "realigned_china"]
+  },
+  "options": [
+    {
+      "id": "endure",
+      "label": "Endure it: Beijing will help",
+      "advice": "Foreign Minister: \"There is a price, and we knew it.\"",
+      "outcome": {
+        "text": "Chinese credits arrive, slowly. It is a cold month.",
+        "effects": {
+          "economy": -8,
+          "support": -4
+        }
+      }
+    },
+    {
+      "id": "pay",
+      "label": "Pay Moscow’s price for the gas",
+      "advice": "Prime Minister: \"Limit the damage.\"",
+      "outcome": {
+        "text": "The gas returns, at a punishing price.",
+        "effects": {
+          "economy": -4,
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "protest",
+      "label": "Protest to the world",
+      "advice": "Head of the Presidential Administration: \"Let them see we will not be bullied.\"",
+      "outcome": {
+        "text": "The world sympathises. The pipes stay empty for a while.",
+        "effects": {
+          "reputation": 3,
+          "economy": -6
+        }
+      }
+    }
+  ],
+  "defaultOption": "pay",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

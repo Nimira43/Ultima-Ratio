@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_life_pakistan_russia",
+  "title": "Moscow asks for something",
+  "region": "kashmir",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Your new patron wants a gesture: a naval visit, a vote at the UN, an arms purchase. It is the first test.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [73, 33.7],
+    "zoom": 2.5
+  },
+  "weight": 4,
+  "conditions": {
+    "flags": ["realigned_russia"]
+  },
+  "options": [
+    {
+      "id": "yes",
+      "label": "Host the naval visit",
+      "advice": "Army Chief: \"They took a risk on us. Repay it.\"",
+      "outcome": {
+        "text": "Moscow is pleased.",
+        "effects": {
+          "standing": 10,
+          "support": -3,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "some",
+      "label": "Vote with Moscow, no more",
+      "advice": "Foreign Minister: \"Give them something, not everything.\"",
+      "outcome": {
+        "text": "Moscow notes the limit.",
+        "effects": {
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "time",
+      "label": "Ask for time",
+      "advice": "Interior Minister: \"We did not leave one master to find another.\"",
+      "outcome": {
+        "text": "Moscow is cooler than before.",
+        "effects": {
+          "standing": -6,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "some",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

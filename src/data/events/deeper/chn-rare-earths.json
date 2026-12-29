@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_rare_earths",
+  "region": "shanghai",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [116.4, 39.9],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["china"],
+  "title": "The rare-earth lever",
+  "source": "General Office",
+  "briefing": "Your trade ministry proposes new limits on exports of rare-earth metals, which Western factories cannot easily replace.",
+  "options": [
+    {
+      "id": "hold",
+      "label": "Keep things as they are",
+      "advice": "Premier: \"A lever is strongest while it is unused.\"",
+      "outcome": {
+        "text": "Nothing changes. Everyone knows the lever is there."
+      }
+    },
+    {
+      "id": "ease",
+      "label": "Ease the limits as goodwill",
+      "advice": "Foreign Minister: \"Show that we are a reliable partner.\"",
+      "outcome": {
+        "text": "Western capitals welcome it, carefully.",
+        "effects": {
+          "tension": -3,
+          "economy": -1,
+          "reputation": 2
+        }
+      }
+    },
+    {
+      "id": "tighten",
+      "label": "Tighten them",
+      "advice": "Central Military Commission: \"Let them feel what dependence means.\"",
+      "outcome": {
+        "text": "Prices soar in the West. So do calls to stop buying from China.",
+        "effects": {
+          "tension": 4,
+          "economy": 1,
+          "reputation": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "ease",
+  "defaultNote": "If you do not decide: ease the limits as goodwill.",
+  "timeoutNote": "By default: ease the limits as goodwill."
+}

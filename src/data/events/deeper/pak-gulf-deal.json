@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_gulf_deal",
+  "region": "hormuz",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [55, 25],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["pakistan"],
+  "title": "A Gulf bailout with strings",
+  "source": "Prime Minister’s Office",
+  "briefing": "A Gulf monarchy offers a large deposit at the central bank, enough to steady the rupee, if Pakistan sends troops to guard its oil installations.",
+  "options": [
+    {
+      "id": "troops",
+      "label": "Accept, and send the troops",
+      "advice": "Finance Minister: \"We need the money, and they need soldiers. It is a fair trade.\"",
+      "outcome": {
+        "text": "The rupee steadies. Your soldiers are now in someone else’s quarrel.",
+        "effects": {
+          "economy": 5,
+          "tension": 2,
+          "hotspots": {
+            "gulf": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "money",
+      "label": "Take the money, offer trainers not troops",
+      "advice": "Foreign Minister: \"Give them something, not everything.\"",
+      "outcome": {
+        "text": "A smaller deposit arrives. Everyone saves face.",
+        "effects": {
+          "economy": 2
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse",
+      "advice": "Army Chief: \"Our army is not for hire.\"",
+      "outcome": {
+        "text": "The offer is withdrawn. The rupee slides.",
+        "effects": {
+          "economy": -2,
+          "support": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "money",
+  "defaultNote": "If you do not decide: take the money, offer trainers not troops.",
+  "timeoutNote": "By default: take the money, offer trainers not troops."
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_dirty_money",
+  "region": "london",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["uk"],
+  "title": "Money in London",
+  "source": "Cabinet Office",
+  "briefing": "An investigation has traced billions in London property to officials of rival governments and their families. The names are about to be published.",
+  "options": [
+    {
+      "id": "freeze",
+      "label": "Freeze the assets",
+      "advice": "Foreign Secretary: \"London cannot be the laundry of our rivals.\"",
+      "outcome": {
+        "text": "The freezes make headlines worldwide. The City is uneasy.",
+        "effects": {
+          "economy": -2,
+          "tension": 2,
+          "reputation": 3
+        }
+      }
+    },
+    {
+      "id": "review",
+      "label": "Order a review",
+      "advice": "Chancellor: \"Do it properly, through the courts.\"",
+      "outcome": {
+        "text": "The review starts. Critics call it a delay.",
+        "effects": {
+          "reputation": -1
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "label": "Let the courts handle it, quietly",
+      "advice": "Chief Whip: \"This is not the moment for a fight over property.\"",
+      "outcome": {
+        "text": "The story dies down. Allies notice that nothing happened.",
+        "effects": {
+          "reputation": -3,
+          "cohesion": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "review",
+  "defaultNote": "If you do not decide: order a review.",
+  "timeoutNote": "By default: order a review."
+}

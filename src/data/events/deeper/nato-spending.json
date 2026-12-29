@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "nato_spending",
+  "region": "us_east",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-77, 39],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["nato"],
+  "title": "Allies short on spending",
+  "source": "National Security Council",
+  "briefing": "Congress is demanding action: a third of the allies are still short of the spending targets they agreed. Hearings begin next week.",
+  "options": [
+    {
+      "id": "praise",
+      "label": "Praise the allies who pay, quietly press the rest",
+      "advice": "Secretary of State: \"Carrots before sticks.\"",
+      "outcome": {
+        "text": "Some allies promise more. Congress is unimpressed.",
+        "effects": {
+          "cohesion": 2,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "ignore",
+      "label": "Let Congress talk",
+      "advice": "Chief of Staff: \"Hearings are theatre.\"",
+      "outcome": {
+        "text": "The hearings are bruising.",
+        "effects": {
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "threaten",
+      "label": "Threaten to review commitments",
+      "advice": "National Security Adviser: \"They will pay when they believe we mean it.\"",
+      "outcome": {
+        "text": "Allied capitals are shaken. Some pay; all remember.",
+        "effects": {
+          "cohesion": -4,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "ignore",
+  "defaultNote": "If you do not decide: let congress talk.",
+  "timeoutNote": "By default: let congress talk."
+}

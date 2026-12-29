@@ -32,6 +32,7 @@ const EVENT_KEYS = [
   'repeatable',
   'repeatAfterDays',
   'followUpOnly',
+  'afterRealign',
   'hotspot',
   'variants',
   '$schema',
@@ -71,6 +72,13 @@ export function validate(data) {
     setFlags.add(`rep_fell_${w}`)
   // ...and the arms race (arms.js)
   setFlags.add('arms_building_you')
+  // ...and changes of patron (realign.js)
+  setFlags.add('realign_discovered').add('realigned').add('realigning')
+  for (const p of ['nato', 'russia', 'china']) {
+    setFlags.add(`realigned_${p}`).add(`realign_reaction_${p}`)
+    for (const n of [1, 2, 3])
+      setFlags.add(`realign_${p}_${n}`).add(`realign_${p}_ready${n}`)
+  }
   for (const p of ['nato', 'russia', 'china'])
     setFlags.add(`arms_detected_${p}`)
   for (const p of ['nato', 'russia', 'china'])
@@ -190,6 +198,9 @@ export function validate(data) {
         errors.push(
           `${where}: unknown effect "${key}" (expected one of ${EFFECT_KEYS.join(', ')})`,
         )
+      } else if (key === 'realign') {
+        if (!['nato', 'russia', 'china', 'abort'].includes(value))
+          errors.push(`${where}: realign must name a great power or "abort"`)
       } else if (key === 'arms') {
         if (!['start', 'halt'].includes(value))
           errors.push(`${where}: arms must be "start" or "halt"`)
@@ -210,7 +221,7 @@ export function validate(data) {
           if (!leanIds.has(id))
             errors.push(`${where}: lean on unknown country "${id}"`)
           for (const [power, delta] of Object.entries(pulls ?? {})) {
-            if (!['nato', 'russia', 'china'].includes(power))
+            if (!['nato', 'russia', 'china', 'mine'].includes(power))
               errors.push(`${where}: lean towards unknown power "${power}"`)
             if (!isNum(delta)) errors.push(`${where}: lean must be a number`)
           }

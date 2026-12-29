@@ -34,7 +34,7 @@
   },
   "weight": 8,
   "repeatable": true,
-  "repeatAfterDays": 30,
+  "repeatAfterDays": 60,
   "conditions": {
     "flags": ["arms_detected_china"]
   },

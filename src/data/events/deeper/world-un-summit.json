@@ -1,0 +1,282 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "world_un_summit",
+  "region": "c_un",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-74, 40.7],
+    "zoom": 3
+  },
+  "weight": 0.8,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "variants": {
+    "nato": {
+      "title": "An emergency UN summit",
+      "source": "National Security Council",
+      "briefing": "The Secretary-General has called an emergency summit on the rising danger of war. Every leader is invited. Many are coming in person.",
+      "options": [
+        {
+          "id": "attend",
+          "label": "Attend in person",
+          "advice": "Secretary of State: \"Be in the room. Be seen to be in the room.\"",
+          "outcome": {
+            "text": "Your speech is widely reported. Some think it was sincere.",
+            "effects": {
+              "tension": -3,
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "deputy",
+          "label": "Send a deputy",
+          "advice": "Chief of Staff: \"Show respect, risk nothing.\"",
+          "outcome": {
+            "text": "Your deputy reads a careful speech. Nobody remembers it."
+          }
+        },
+        {
+          "id": "boycott",
+          "label": "Boycott it",
+          "advice": "National Security Adviser: \"We will not be lectured.\"",
+          "outcome": {
+            "text": "Your empty chair is the photograph of the day.",
+            "effects": {
+              "tension": 2,
+              "reputation": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "deputy",
+      "defaultNote": "If you do not decide: send a deputy.",
+      "timeoutNote": "By default: send a deputy."
+    },
+    "russia": {
+      "title": "An emergency UN summit",
+      "source": "Security Council",
+      "briefing": "The Secretary-General has called an emergency summit on the rising danger of war. Every leader is invited. Many are coming in person.",
+      "options": [
+        {
+          "id": "attend",
+          "label": "Attend in person",
+          "advice": "Foreign Minister: \"Be in the room. Be seen to be in the room.\"",
+          "outcome": {
+            "text": "Your speech is widely reported. Some think it was sincere.",
+            "effects": {
+              "tension": -3,
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "deputy",
+          "label": "Send a deputy",
+          "advice": "Head of the Presidential Administration: \"Show respect, risk nothing.\"",
+          "outcome": {
+            "text": "Your deputy reads a careful speech. Nobody remembers it."
+          }
+        },
+        {
+          "id": "boycott",
+          "label": "Boycott it",
+          "advice": "Security Council Secretary: \"We will not be lectured.\"",
+          "outcome": {
+            "text": "Your empty chair is the photograph of the day.",
+            "effects": {
+              "tension": 2,
+              "reputation": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "deputy",
+      "defaultNote": "If you do not decide: send a deputy.",
+      "timeoutNote": "By default: send a deputy."
+    },
+    "china": {
+      "title": "An emergency UN summit",
+      "source": "General Office",
+      "briefing": "The Secretary-General has called an emergency summit on the rising danger of war. Every leader is invited. Many are coming in person.",
+      "options": [
+        {
+          "id": "attend",
+          "label": "Attend in person",
+          "advice": "Foreign Minister: \"Be in the room. Be seen to be in the room.\"",
+          "outcome": {
+            "text": "Your speech is widely reported. Some think it was sincere.",
+            "effects": {
+              "tension": -3,
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "deputy",
+          "label": "Send a deputy",
+          "advice": "Director of the General Office: \"Show respect, risk nothing.\"",
+          "outcome": {
+            "text": "Your deputy reads a careful speech. Nobody remembers it."
+          }
+        },
+        {
+          "id": "boycott",
+          "label": "Boycott it",
+          "advice": "Central Military Commission: \"We will not be lectured.\"",
+          "outcome": {
+            "text": "Your empty chair is the photograph of the day.",
+            "effects": {
+              "tension": 2,
+              "reputation": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "deputy",
+      "defaultNote": "If you do not decide: send a deputy.",
+      "timeoutNote": "By default: send a deputy."
+    },
+    "uk": {
+      "title": "An emergency UN summit",
+      "source": "Cabinet Office",
+      "briefing": "The Secretary-General has called an emergency summit on the rising danger of war. Every leader is invited. Many are coming in person.",
+      "options": [
+        {
+          "id": "attend",
+          "label": "Attend in person",
+          "advice": "Foreign Secretary: \"Be in the room. Be seen to be in the room.\"",
+          "outcome": {
+            "text": "Your speech is widely reported. Some think it was sincere.",
+            "effects": {
+              "tension": -3,
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "deputy",
+          "label": "Send a deputy",
+          "advice": "Chief Whip: \"Show respect, risk nothing.\"",
+          "outcome": {
+            "text": "Your deputy reads a careful speech. Nobody remembers it."
+          }
+        },
+        {
+          "id": "boycott",
+          "label": "Boycott it",
+          "advice": "National Security Adviser: \"We will not be lectured.\"",
+          "outcome": {
+            "text": "Your empty chair is the photograph of the day.",
+            "effects": {
+              "tension": 2,
+              "reputation": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "deputy",
+      "defaultNote": "If you do not decide: send a deputy.",
+      "timeoutNote": "By default: send a deputy."
+    },
+    "belarus": {
+      "title": "An emergency UN summit",
+      "source": "Presidential Administration",
+      "briefing": "The Secretary-General has called an emergency summit on the rising danger of war. Every leader is invited. Many are coming in person.",
+      "options": [
+        {
+          "id": "attend",
+          "label": "Attend in person",
+          "advice": "Foreign Minister: \"Be in the room. Be seen to be in the room.\"",
+          "outcome": {
+            "text": "Your speech is widely reported. Some think it was sincere.",
+            "effects": {
+              "tension": -3,
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "deputy",
+          "label": "Send a deputy",
+          "advice": "Head of the Presidential Administration: \"Show respect, risk nothing.\"",
+          "outcome": {
+            "text": "Your deputy reads a careful speech. Nobody remembers it."
+          }
+        },
+        {
+          "id": "boycott",
+          "label": "Boycott it",
+          "advice": "Security Council Secretary: \"We will not be lectured.\"",
+          "outcome": {
+            "text": "Your empty chair is the photograph of the day.",
+            "effects": {
+              "tension": 2,
+              "reputation": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "deputy",
+      "defaultNote": "If you do not decide: send a deputy.",
+      "timeoutNote": "By default: send a deputy."
+    },
+    "pakistan": {
+      "title": "An emergency UN summit",
+      "source": "Prime Minister’s Office",
+      "briefing": "The Secretary-General has called an emergency summit on the rising danger of war. Every leader is invited. Many are coming in person.",
+      "options": [
+        {
+          "id": "attend",
+          "label": "Attend in person",
+          "advice": "Foreign Minister: \"Be in the room. Be seen to be in the room.\"",
+          "outcome": {
+            "text": "Your speech is widely reported. Some think it was sincere.",
+            "effects": {
+              "tension": -3,
+              "reputation": 2,
+              "support": -1
+            }
+          }
+        },
+        {
+          "id": "deputy",
+          "label": "Send a deputy",
+          "advice": "Interior Minister: \"Show respect, risk nothing.\"",
+          "outcome": {
+            "text": "Your deputy reads a careful speech. Nobody remembers it."
+          }
+        },
+        {
+          "id": "boycott",
+          "label": "Boycott it",
+          "advice": "Army Chief: \"We will not be lectured.\"",
+          "outcome": {
+            "text": "Your empty chair is the photograph of the day.",
+            "effects": {
+              "tension": 2,
+              "reputation": -3,
+              "support": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "deputy",
+      "defaultNote": "If you do not decide: send a deputy.",
+      "timeoutNote": "By default: send a deputy."
+    }
+  }
+}

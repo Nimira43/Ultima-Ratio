@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "nato_drone_drift",
+  "region": "kaliningrad",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [20.5, 54.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["nato"],
+  "title": "A drone loses its link",
+  "source": "National Security Council",
+  "briefing": "A large American surveillance drone has lost its control link over the Baltic and is drifting towards Kaliningrad’s airspace on its last instructions.",
+  "options": [
+    {
+      "id": "destroy",
+      "label": "Order it brought down at sea",
+      "advice": "National Security Adviser: \"Better we lose it than they find it.\"",
+      "outcome": {
+        "text": "The drone goes into the sea. Nobody else sees it.",
+        "effects": {
+          "tension": -1,
+          "economy": -1
+        }
+      }
+    },
+    {
+      "id": "warn",
+      "label": "Warn Moscow it is coming, and why",
+      "advice": "Secretary of State: \"An honest warning is the best defence against a mistake.\"",
+      "outcome": {
+        "text": "Moscow thanks you, coolly, and tracks it until it crashes.",
+        "effects": {
+          "tension": -3,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "nothing",
+      "label": "Wait and hope the link comes back",
+      "advice": "Chief of Staff: \"It may yet recover.\"",
+      "outcome": {
+        "text": "The link comes back two minutes from the border. It was close.",
+        "effects": {
+          "tension": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "warn",
+  "defaultNote": "If you do not decide: warn moscow it is coming, and why.",
+  "timeoutNote": "By default: warn moscow it is coming, and why."
+}

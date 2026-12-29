@@ -1,3 +1,4 @@
+import { rulesFor } from './rules.js'
 // The arms race: building up a nuclear arsenal, as politics rather than engineering.
 //
 // Each great power sits on a ladder: current arsenal, expanding, expanded, greatly
@@ -47,16 +48,14 @@ export function initArms(state, data) {
   }
   // mine: whose arsenal counts for you (a middle power sits under its patron's)
   const mine = data.powers[state.side].middle
-    ? data.powers[state.side].rules.patron
+    ? rulesFor(state, data).patron
     : state.side
   state.arms = { level, building, frozen: {}, log: [], mine }
 }
 
 // The arsenal that counts for you: a middle power sits under its patron's
 export const armsSide = (state, data) =>
-  data.powers[state.side].middle
-    ? data.powers[state.side].rules.patron
-    : state.side
+  data.powers[state.side].middle ? rulesFor(state, data).patron : state.side
 
 export const isBuilding = (state, power) => !!state.arms?.building[power]
 

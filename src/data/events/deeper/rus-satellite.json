@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rus_satellite",
+  "region": "moscow",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [37.6, 55.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["russia"],
+  "title": "A satellite comes too close",
+  "source": "Security Council",
+  "briefing": "An American satellite has manoeuvred to within a few kilometres of one of your early-warning satellites and is staying there.",
+  "options": [
+    {
+      "id": "protest",
+      "label": "Protest publicly",
+      "advice": "Foreign Minister: \"Make them explain themselves to the world.\"",
+      "outcome": {
+        "text": "Washington says it was routine. Nobody believes either side.",
+        "effects": {
+          "tension": 3,
+          "reputation": 1
+        }
+      }
+    },
+    {
+      "id": "move",
+      "label": "Move your satellite away",
+      "advice": "Finance Minister: \"Avoid a collision, avoid a crisis.\"",
+      "outcome": {
+        "text": "Your satellite moves. The American one does not follow.",
+        "effects": {
+          "tension": -1
+        }
+      }
+    },
+    {
+      "id": "shadow",
+      "label": "Shadow theirs with one of your own",
+      "advice": "Security Council Secretary: \"Two can play this game.\"",
+      "outcome": {
+        "text": "Two satellites now circle each other. Space has become another border.",
+        "effects": {
+          "tension": 5,
+          "support": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "move",
+  "defaultNote": "If you do not decide: move your satellite away.",
+  "timeoutNote": "By default: move your satellite away."
+}

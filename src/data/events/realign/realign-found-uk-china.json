@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_found_uk_china",
+  "title": "Washington knows",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Washington has found out about your channel to Beijing. Its ambassador wants an explanation, today.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 2.5
+  },
+  "weight": 10,
+  "conditions": {
+    "flags": ["realign_discovered", "realign_china_1"]
+  },
+  "options": [
+    {
+      "id": "deny",
+      "label": "Deny everything and close the channel",
+      "advice": "Foreign Secretary: \"Close it, and live to try again.\"",
+      "outcome": {
+        "text": "The channel is closed. The suspicion stays.",
+        "effects": {
+          "realign": "abort",
+          "standing": -4
+        }
+      }
+    },
+    {
+      "id": "leverage",
+      "label": "Use it as leverage with Washington",
+      "advice": "Chancellor: \"Now they know we have options. Let them pay to keep us.\"",
+      "outcome": {
+        "text": "Washington offers better terms, through gritted teeth.",
+        "effects": {
+          "realign": "abort",
+          "economy": 3,
+          "standing": -2
+        }
+      }
+    },
+    {
+      "id": "press",
+      "label": "Admit it, and go public",
+      "advice": "Chief Whip: \"The secret is out. Own it.\"",
+      "outcome": {
+        "text": "You confirm the talks with Beijing in public.",
+        "effects": {
+          "realign": "china"
+        }
+      }
+    }
+  ],
+  "defaultOption": "deny",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

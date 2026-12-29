@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_exiles",
+  "region": "baltic",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [25.3, 54.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["belarus"],
+  "title": "A government in exile",
+  "source": "Presidential Administration",
+  "briefing": "Exiled opposition figures have declared a “transitional council” in Vilnius. Two European parliaments have voted to recognise it.",
+  "options": [
+    {
+      "id": "expel",
+      "label": "Demand that Lithuania expel them",
+      "advice": "Security Council Secretary: \"A neighbour that shelters our enemies is not a neighbour.\"",
+      "outcome": {
+        "text": "Vilnius refuses. The council’s profile rises.",
+        "effects": {
+          "tension": 3,
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "ignore",
+      "label": "Ignore them",
+      "advice": "Head of the Presidential Administration: \"Recognition from abroad buys nothing at home.\"",
+      "outcome": {
+        "text": "The council issues statements. Few at home hear them.",
+        "effects": {
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "talk",
+      "label": "Offer to talk to them",
+      "advice": "Foreign Minister: \"Bring them inside the tent.\"",
+      "outcome": {
+        "text": "Your offer stuns everyone, including your own security chiefs.",
+        "effects": {
+          "support": -4,
+          "reputation": 4,
+          "standing": -4
+        }
+      }
+    }
+  ],
+  "defaultOption": "ignore",
+  "defaultNote": "If you do not decide: ignore them.",
+  "timeoutNote": "By default: ignore them."
+}

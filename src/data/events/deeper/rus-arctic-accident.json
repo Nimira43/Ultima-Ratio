@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rus_arctic_accident",
+  "region": "barents",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [44, 70],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["russia"],
+  "title": "An accident in the Arctic",
+  "source": "Security Council",
+  "briefing": "A fire has broken out on a nuclear-powered icebreaker in the Barents Sea. The crew are safe; the reactor has been shut down. Norway has offered help and is asking questions.",
+  "options": [
+    {
+      "id": "accept",
+      "label": "Accept Norway’s help, openly",
+      "advice": "Foreign Minister: \"Openness now will be remembered.\"",
+      "outcome": {
+        "text": "Norwegian ships stand by. The fire is out by morning.",
+        "effects": {
+          "reputation": 3,
+          "tension": -3,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "seal",
+      "label": "Seal off the area and say little",
+      "advice": "Security Council Secretary: \"Nobody needs to see our ships up close.\"",
+      "outcome": {
+        "text": "The fire is contained. Speculation abroad runs wild.",
+        "effects": {
+          "tension": 2,
+          "reputation": -2
+        }
+      }
+    },
+    {
+      "id": "deny",
+      "label": "Deny there is any danger",
+      "advice": "Head of the Presidential Administration: \"There is no danger. Say so.\"",
+      "outcome": {
+        "text": "Your denial is believed at home and nowhere else.",
+        "effects": {
+          "reputation": -3,
+          "support": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "seal",
+  "defaultNote": "If you do not decide: seal off the area and say little.",
+  "timeoutNote": "By default: seal off the area and say little."
+}

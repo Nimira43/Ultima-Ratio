@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_life_belarus_nato",
+  "title": "Washington asks for something",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Your new patron wants a gesture: access for its aircraft, a vote at the UN, an order for its equipment. It is the first test.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 2.5
+  },
+  "weight": 4,
+  "conditions": {
+    "flags": ["realigned_nato"]
+  },
+  "options": [
+    {
+      "id": "yes",
+      "label": "Grant the access",
+      "advice": "Security Council Secretary: \"They took a risk on us. Repay it.\"",
+      "outcome": {
+        "text": "Washington is pleased.",
+        "effects": {
+          "standing": 10,
+          "support": -3,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "some",
+      "label": "Vote with Washington, no more",
+      "advice": "Foreign Minister: \"Give them something, not everything.\"",
+      "outcome": {
+        "text": "Washington notes the limit.",
+        "effects": {
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "time",
+      "label": "Ask for time",
+      "advice": "Head of the Presidential Administration: \"We did not leave one master to find another.\"",
+      "outcome": {
+        "text": "Washington is cooler than before.",
+        "effects": {
+          "standing": -6,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "some",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_public_pakistan_russia",
+  "title": "Go public with Moscow?",
+  "region": "kashmir",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "The channel to Moscow has gone well. They propose a public step: a visit, a signed agreement, a joint statement. Once you take it, Beijing will know exactly what you are doing.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [73, 33.7],
+    "zoom": 2.5
+  },
+  "weight": 10,
+  "conditions": {
+    "flags": ["realign_russia_ready2"]
+  },
+  "options": [
+    {
+      "id": "public",
+      "label": "Take the public step",
+      "advice": "Foreign Minister: \"This is the point of no return, or close to it.\"",
+      "outcome": {
+        "text": "The visit to Moscow makes headlines everywhere. Beijing is furious.",
+        "effects": {
+          "realign": "russia",
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "label": "Not yet",
+      "advice": "Army Chief: \"Every week we wait, the risk of discovery grows.\"",
+      "outcome": {
+        "text": "You keep the channel open, and quiet."
+      }
+    },
+    {
+      "id": "close",
+      "label": "Close the channel",
+      "advice": "Interior Minister: \"We have gone far enough.\"",
+      "outcome": {
+        "text": "The channel closes quietly.",
+        "effects": {
+          "realign": "abort",
+          "standing": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "wait",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now.",
+  "repeatable": true,
+  "repeatAfterDays": 6
+}

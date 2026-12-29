@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_low_river",
+  "region": "shanghai",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [111, 30.8],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["china"],
+  "title": "The Yangtze runs low",
+  "source": "General Office",
+  "briefing": "A summer drought has left the Yangtze at its lowest in decades. The great dams are producing a fraction of their power, and Sichuan’s factories are being told to shut for a week.",
+  "options": [
+    {
+      "id": "factories",
+      "label": "Ration power to factories",
+      "advice": "Premier: \"Homes first. Industry can wait a week.\"",
+      "outcome": {
+        "text": "The lights stay on in homes. Export orders slip.",
+        "effects": {
+          "economy": -3
+        }
+      }
+    },
+    {
+      "id": "coal",
+      "label": "Burn more coal to make up the gap",
+      "advice": "Director of the General Office: \"Keep everything running. Worry about the air later.\"",
+      "outcome": {
+        "text": "The factories reopen. The smog over the cities thickens.",
+        "effects": {
+          "economy": -1,
+          "reputation": -1
+        }
+      }
+    },
+    {
+      "id": "homes",
+      "label": "Cut power to homes instead",
+      "advice": "Central Military Commission: \"The economy cannot stop.\"",
+      "outcome": {
+        "text": "Factories run; flats swelter in the dark. Social media is furious.",
+        "effects": {
+          "support": -4
+        }
+      }
+    }
+  ],
+  "defaultOption": "coal",
+  "defaultNote": "If you do not decide: burn more coal to make up the gap.",
+  "timeoutNote": "By default: burn more coal to make up the gap."
+}

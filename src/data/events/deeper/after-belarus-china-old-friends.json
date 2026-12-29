@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "after_belarus_china_old_friends",
+  "region": "minsk",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 3
+  },
+  "weight": 1.5,
+  "repeatable": true,
+  "repeatAfterDays": 50,
+  "audience": ["belarus"],
+  "afterRealign": true,
+  "conditions": {
+    "flags": ["realigned_china"]
+  },
+  "title": "Moscow’s friends ask questions",
+  "source": "Presidential Administration",
+  "briefing": "Governments that are close to Moscow want to know what your turn to Beijing means for them. Some trade with you; some host your workers.",
+  "options": [
+    {
+      "id": "reassure",
+      "label": "Reassure them: nothing changes between us",
+      "advice": "Foreign Minister: \"We changed patrons, not neighbours.\"",
+      "outcome": {
+        "text": "Most are reassured. Trade continues.",
+        "effects": {
+          "economy": -1,
+          "tension": -2
+        }
+      }
+    },
+    {
+      "id": "ignore",
+      "label": "Let them draw their own conclusions",
+      "advice": "Head of the Presidential Administration: \"They will see soon enough.\"",
+      "outcome": {
+        "text": "Some contracts are quietly cancelled.",
+        "effects": {
+          "economy": -2,
+          "tension": 1
+        }
+      }
+    },
+    {
+      "id": "full",
+      "label": "Tell them plainly you stand with Beijing now",
+      "advice": "Security Council Secretary: \"Half-measures look like weakness.\"",
+      "outcome": {
+        "text": "Beijing is delighted. Moscow’s friends are not.",
+        "effects": {
+          "standing": 5,
+          "tension": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "ignore",
+  "defaultNote": "If you do not decide: let them draw their own conclusions.",
+  "timeoutNote": "By default: let them draw their own conclusions."
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_waters",
+  "region": "indus",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [71.5, 30.5],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["pakistan"],
+  "title": "The river data stops",
+  "source": "Prime Minister’s Office",
+  "briefing": "India has stopped sharing data on the flow of the rivers that feed the Indus. Farmers in Punjab fear what the spring will bring, and the television studios are talking of war.",
+  "options": [
+    {
+      "id": "worldbank",
+      "label": "Take it to the treaty’s arbitrators",
+      "advice": "Foreign Minister: \"The law is on our side. Use it.\"",
+      "outcome": {
+        "text": "The case is filed. It will take months, but the world notices.",
+        "effects": {
+          "reputation": 2,
+          "tension": -1
+        }
+      }
+    },
+    {
+      "id": "back",
+      "label": "Open a quiet back channel to Delhi",
+      "advice": "Finance Minister: \"Water is too important for television.\"",
+      "outcome": {
+        "text": "A retired diplomat on each side starts talking.",
+        "effects": {
+          "tension": -3,
+          "support": -2,
+          "hotspots": {
+            "kashmir": -4
+          }
+        }
+      }
+    },
+    {
+      "id": "warn",
+      "label": "Call it an act of war",
+      "advice": "Army Chief: \"They must know we will not be starved.\"",
+      "outcome": {
+        "text": "Your words lead every bulletin in both countries.",
+        "effects": {
+          "tension": 6,
+          "support": 3,
+          "hotspots": {
+            "kashmir": 8
+          }
+        }
+      }
+    }
+  ],
+  "defaultOption": "back",
+  "defaultNote": "If you do not decide: open a quiet back channel to delhi.",
+  "timeoutNote": "By default: open a quiet back channel to delhi."
+}

@@ -1,3 +1,4 @@
+import { initRealign } from './engine/realign.js'
 import { initAlignment } from './engine/alignment.js'
 import { initReputation, reputationWord } from './engine/reputation.js'
 import { initLeaders, CHARACTERS } from './engine/leaders.js'
@@ -346,7 +347,7 @@ function resolveCard(optionId, timedOut) {
       text: `No decision in time. ${card.def.timeoutNote}`,
     })
   pushFeed({ kind: 'outcome', text: outcome.text })
-  if (timedOut) applyIndecision(state, DATA, logSim)
+  if (timedOut) applyIndecision(state, DATA, logSim, card.def)
   showToast(outcome.text)
   refreshEstimate()
 
@@ -597,7 +598,7 @@ function buildStatus() {
     ${
       rules.patron
         ? `<section class="st patron">
-      <h3>${rules.patronLabel}</h3>
+      <h3 data-st="patronLabel">${rules.patronLabel}</h3>
       <div class="hotspot" data-st="standingRow"><span>Your standing</span><small data-st="standing"></small></div>
       <div class="rival-rep" data-st="patronLeader"></div>
       <p class="st-note">You cannot stop their decisions, only influence them.</p>
@@ -734,6 +735,8 @@ function renderStatus() {
       ),
       'innerHTML',
     )
+  if (rulesFor(state, DATA).patronLabel)
+    setPart('patronLabel', rulesFor(state, DATA).patronLabel, 'textContent')
   if (state.standing != null) {
     const word = standingWord(state.standing)
     setPart('standing', word, 'textContent')
@@ -801,7 +804,7 @@ function frame(now) {
   }
   if (state) {
     map.setAllies(state.allies)
-    if (state.alignment) map.setCamps(state.alignment.countries)
+    if (state.alignment) map.setCamps(withSelf(state.alignment.countries))
   }
   map.draw(state, now)
   requestAnimationFrame(frame)
@@ -1007,6 +1010,7 @@ function loadGame(text) {
   if (!state.reputation) initReputation(state, DATA)
   if (!state.leaders) initLeaders(state)
   if (!state.arms) initArms(state, DATA)
+  initRealign(state, DATA)
   enterGame()
   for (const item of state.feedLog) el.feed.prepend(feedItem(item))
   if (state.card) renderCard()
@@ -1111,6 +1115,25 @@ function electionLine() {
   const c = state.calendar
   if (!c?.result) return ''
   return `<p class="pauses">${c.result === 'won' ? 'You won re-election.' : 'You lost the election.'}</p>`
+}
+
+// A middle power that has changed patron shows on the map in its new camp
+function withSelf(countries) {
+  if (!state.patronOverride) return countries
+  const self = DATA.allies.find(
+    (a) => a.id === DATA.powers[state.side].rules.selfAlly,
+  )
+  if (!self) return countries
+  const aff = { nato: 0, russia: 0, china: 0, [state.patronOverride]: 100 }
+  return {
+    ...countries,
+    __self: {
+      iso: self.iso,
+      camp: state.patronOverride,
+      startCamp: self.bloc,
+      aff,
+    },
+  }
 }
 
 // The rival's leader, once one has changed

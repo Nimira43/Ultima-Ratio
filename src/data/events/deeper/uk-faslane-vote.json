@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_faslane_vote",
+  "region": "faslane",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-4.8, 56.1],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["uk"],
+  "title": "Faslane and the Scottish vote",
+  "source": "Cabinet Office",
+  "briefing": "The Scottish Parliament has voted to demand the removal of the nuclear submarines from the Clyde. It has no power to make it happen, but the vote was large.",
+  "options": [
+    {
+      "id": "powers",
+      "label": "Offer Scotland more powers elsewhere",
+      "advice": "Chief Whip: \"Change the subject to things they can win.\"",
+      "outcome": {
+        "text": "The offer is taken, warily. The vote is not forgotten.",
+        "effects": {
+          "economy": -2,
+          "support": 1
+        }
+      }
+    },
+    {
+      "id": "review",
+      "label": "Promise a long-term review of basing",
+      "advice": "Foreign Secretary: \"Buy time. Reviews take years.\"",
+      "outcome": {
+        "text": "The review is announced. Washington asks what it means.",
+        "effects": {
+          "support": -1,
+          "standing": -2
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse outright",
+      "advice": "National Security Adviser: \"Defence is reserved. The submarines stay.\"",
+      "outcome": {
+        "text": "Your refusal is popular in England and nowhere else.",
+        "effects": {
+          "support": 2,
+          "cohesion": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "review",
+  "defaultNote": "If you do not decide: promise a long-term review of basing.",
+  "timeoutNote": "By default: promise a long-term review of basing."
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_break_pakistan_russia",
+  "title": "Break with Beijing?",
+  "region": "kashmir",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Moscow is ready to take you in: a treaty, money and protection. Beijing has made one last offer to keep you. Whatever you choose, there is no going halfway now.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [73, 33.7],
+    "zoom": 2.5
+  },
+  "weight": 10,
+  "conditions": {
+    "flags": ["realign_russia_ready3"]
+  },
+  "options": [
+    {
+      "id": "break",
+      "label": "Make the break: turn to Moscow",
+      "advice": "Foreign Minister: \"This is what we have been working for.\"",
+      "outcome": {
+        "text": "You announce it on television. From today, your patron is Moscow.",
+        "effects": {
+          "realign": "russia"
+        }
+      }
+    },
+    {
+      "id": "stay",
+      "label": "Accept Beijing’s offer",
+      "advice": "Finance Minister: \"They are offering more than they ever have. Take it.\"",
+      "outcome": {
+        "text": "You stay, on better terms than before. Moscow is disappointed.",
+        "effects": {
+          "realign": "abort",
+          "standing": 10,
+          "economy": 3
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "label": "Wait a little longer",
+      "advice": "Army Chief: \"Both offers will still be there next week.\"",
+      "outcome": {
+        "text": "You keep both capitals waiting.",
+        "effects": {
+          "standing": -3
+        }
+      }
+    }
+  ],
+  "defaultOption": "wait",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now.",
+  "repeatable": true,
+  "repeatAfterDays": 6
+}

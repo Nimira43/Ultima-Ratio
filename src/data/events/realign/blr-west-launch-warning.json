@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_west_launch_warning",
+  "title": "Launch warning",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "critical",
+  "deadlineMinutes": 5,
+  "briefing": "The NATO liaison officer at your command centre reports missiles launched from the east, on tracks towards Minsk. Belarus has no nuclear weapons of its own. Whatever Washington decides in the next minutes, it will decide. What you control is Minsk, its people, and what you say.",
+  "source": "NATO liaison officer",
+  "confidence": 50,
+  "truthChance": {
+    "threat": {
+      "base": 0.02,
+      "perPoint": 0.006
+    }
+  },
+  "reveal": {
+    "true": "It was real: a deliberate strike.",
+    "false": "It was a false alarm."
+  },
+  "mapView": {
+    "center": [25, 54],
+    "zoom": 1.6
+  },
+  "mapOverlay": "launch-tracks",
+  "tracks": {
+    "from": [45, 57],
+    "to": [
+      [27.56, 53.9],
+      [30.3, 53.9]
+    ]
+  },
+  "conditions": {
+    "tension": [75, null],
+    "flags": ["realigned_nato"]
+  },
+  "weight": 1,
+  "infoActions": [
+    {
+      "id": "washington",
+      "label": "Call Washington",
+      "cost": 1.5,
+      "type": "statement",
+      "ifTrue": {
+        "text": "Washington confirms the launches. There is nothing else to say."
+      },
+      "ifFalse": {
+        "text": "A duty officer in Washington says: “We are not seeing it. Stand by.”",
+        "effects": {
+          "tension": -3
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "ask",
+      "label": "Demand the truth from Washington, and wait",
+      "advice": "Foreign Minister: \"We have no missiles. We have a telephone. Use it.\"",
+      "ifTrue": {
+        "text": "Detonations are reported in Minsk.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "blr_west_annihilation"
+      },
+      "ifFalse": {
+        "text": "Washington’s answer comes back: a fault. You waited, and nothing else happened.",
+        "effects": {
+          "tension": -12
+        },
+        "ending": "detente_blr_west_false_alarm"
+      }
+    },
+    {
+      "id": "evacuate",
+      "label": "Order Minsk evacuated",
+      "advice": "Minister for Emergencies: \"If it is real, every minute counts. If it is not, we will be forgiven.\"",
+      "ifTrue": {
+        "text": "Detonations are reported in Minsk.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "blr_west_annihilation"
+      },
+      "ifFalse": {
+        "text": "A million people take to the roads. The warning is false.",
+        "effects": {
+          "tension": 8,
+          "support": -6
+        },
+        "ending": "cold_peace_blr_alert"
+      }
+    },
+    {
+      "id": "neutral",
+      "label": "Declare Belarus neutral, on air, now",
+      "advice": "Head of the Presidential Administration: \"Tell the world we are no one’s battlefield.\"",
+      "ifTrue": {
+        "text": "Detonations are reported in Minsk.",
+        "effects": {
+          "rung": 10
+        },
+        "ending": "blr_west_annihilation"
+      },
+      "ifFalse": {
+        "text": "The warning is false. Your declaration is not.",
+        "effects": {
+          "tension": -6
+        },
+        "ending": "belarus_neutral_west"
+      }
+    }
+  ],
+  "defaultOption": "ask",
+  "defaultNote": "If you do not decide, you will demand the truth from Washington and wait.",
+  "timeoutNote": "You demand the truth from Washington, and wait.",
+  "afterRealign": true
+}

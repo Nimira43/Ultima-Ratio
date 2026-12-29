@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_open_belarus_nato",
+  "title": "An approach from Washington",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Washington and Brussels are offering what Moscow never would: sanctions lifted, money for the economy, and a future in Europe. An envoy has asked, through a third country, whether you would talk. Nobody in Moscow knows yet.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 2.5
+  },
+  "weight": 1.2,
+  "conditions": {
+    "notFlags": ["realigning", "realigned"],
+    "standing": [0, 62]
+  },
+  "options": [
+    {
+      "id": "channel",
+      "label": "Open a quiet channel",
+      "advice": "Foreign Minister: \"Talking commits us to nothing.\"",
+      "outcome": {
+        "text": "A channel to Washington opens. It must stay secret.",
+        "effects": {
+          "realign": "nato"
+        }
+      }
+    },
+    {
+      "id": "report",
+      "label": "Tell Moscow about the approach",
+      "advice": "Security Council Secretary: \"Loyalty is worth more than an envoy’s promises.\"",
+      "outcome": {
+        "text": "Moscow is grateful, for now.",
+        "effects": {
+          "standing": 6
+        }
+      }
+    },
+    {
+      "id": "ignore",
+      "label": "Ignore it",
+      "advice": "Head of the Presidential Administration: \"Not now. Perhaps not ever.\"",
+      "outcome": {
+        "text": "The envoy goes home without an answer."
+      }
+    }
+  ],
+  "defaultOption": "ignore",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now.",
+  "repeatable": true,
+  "repeatAfterDays": 45
+}

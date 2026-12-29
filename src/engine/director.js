@@ -1,3 +1,4 @@
+import { patronBound } from './realign.js'
 // The event director. It runs a scenario's opening feeds and schedule, follows each
 // event's "after" block, and between scripted moments chooses what happens next:
 //   crisis cards  drawn from events whose conditions match, weighted by "weight"
@@ -63,6 +64,9 @@ export function startScenario(state, scenario, data) {
 // Mark an event as used when its card opens
 export function cardOpened(state, id) {
   state.director.usedEvents.set(id, state.clock.minutes)
+  // How often each card has come up this game, so the familiar ones fade
+  state.director.timesUsed ??= {}
+  state.director.timesUsed[id] = (state.director.timesUsed[id] ?? 0) + 1
 }
 
 // Called after a card is resolved without an ending
@@ -112,7 +116,9 @@ function weightedPick(items, rand, weightOf = (item) => item.weight ?? 1) {
 
 // Events tied to a flashpoint come up more often while it runs hot
 const eventWeight = (state) => (e) =>
-  (e.weight ?? 1) * (e.hotspot ? hotspotWeight(state, e.hotspot) : 1)
+  ((e.weight ?? 1) * (e.hotspot ? hotspotWeight(state, e.hotspot) : 1)) /
+  // Each earlier showing this game makes a card less likely to come up again
+  (1 + 0.7 * (state.director.timesUsed?.[e.id] ?? 0))
 
 // Unused, or repeatable and rested long enough since it was last played
 function available(item, used, now) {
@@ -132,6 +138,7 @@ export function eligibleEvents(state, data) {
       available(e, state.director.usedEvents, now) &&
       (!e.audience || e.audience.includes(state.side)) &&
       (e.weight ?? 1) > 0 &&
+      !patronBound(state, e) &&
       matches(e.conditions, state),
   )
 }

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_heatwave",
+  "region": "islamabad",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [70, 28],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["pakistan"],
+  "title": "A heatwave and power cuts",
+  "source": "Prime Minister’s Office",
+  "briefing": "Temperatures have passed 48°C in Sindh for a week. The grid is failing for twelve hours a day, and crowds are gathering outside power company offices.",
+  "options": [
+    {
+      "id": "lng",
+      "label": "Buy emergency gas at any price",
+      "advice": "Finance Minister: \"Keep the fans turning. Count the cost later.\"",
+      "outcome": {
+        "text": "The power comes back for most of the day. The bill is enormous.",
+        "effects": {
+          "economy": -4,
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "share",
+      "label": "Share the cuts fairly, and say so",
+      "advice": "Interior Minister: \"People forgive hardship. They do not forgive unfairness.\"",
+      "outcome": {
+        "text": "Load-shedding continues, but the anger cools a little.",
+        "effects": {
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "beijing",
+      "label": "Ask Beijing for emergency credit",
+      "advice": "Foreign Minister: \"This is what friends are for.\"",
+      "outcome": {
+        "text": "The credit comes, with a request attached.",
+        "effects": {
+          "economy": -1,
+          "standing": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "share",
+  "defaultNote": "If you do not decide: share the cuts fairly, and say so.",
+  "timeoutNote": "By default: share the cuts fairly, and say so."
+}

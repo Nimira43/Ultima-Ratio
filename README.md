@@ -1,6 +1,11 @@
 # Ultima Ratio — prototype
 
-A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
+A serious real-time simulation of a Third World War crisis, set in an alternate present: real countries, alliances and fault lines, invented people and events. You lead one of six sides:
+
+- **Great powers:** NATO (the US President), Russia or China.
+- **Middle powers:** the United Kingdom, Belarus or Pakistan, whose fate is decided as much in their patron's capital as in their own.
+
+The clock ticks, faster in quiet spells and slower in a crisis; it can be paused. A game can end in nuclear war, in peace, or somewhere in between. Underneath, a living world moves on its own: flashpoints between other countries, strongmen's bargains, countries changing camp, reputations rising and falling, new leaders, an arms race, and middle powers that may change patron. All content lives in JSON data files read by a small engine.
 
 ## Run it
 
@@ -16,9 +21,10 @@ npm run dev
 
 ```
 src/
-  main.js          game state, loop, cards, rendering
+  main.js          game state, loop, cards, panels, final report
   clock.js         elastic clock and pause
   map.js           world map (d3-geo, Natural Earth via world-atlas)
+  save.js          save slots, autosave, export and import
   audio.js         sound cues
   style.css
   engine/
@@ -28,31 +34,53 @@ src/
     effects.js     applies effects and outcomes to the state
     director.js    picks crises and bulletins; scenario start, follow-ups
     sim.js         the hourly simulation and your posture actions
+    rules.js       a side's rules, with any change of patron laid over them
     calendar.js    the US electoral calendar
     world.js       flashpoints between other countries, and strongmen's bargains
     variants.js    shared events: each side's version of one crisis
+    threat.js      hidden strike preparation, warning signs, false alarms
+    patron.js      a middle power's patron meeting its own crises in the background
+    alignment.js   countries' leanings, courting, changes of camp
+    reputation.js  how the world judges each power
+    leaders.js     new leaders in the other great powers
+    arms.js        the arms race
+    realign.js     a middle power changing patron
   data/
-    events/        one JSON file per crisis, grouped by region
+    events/        one JSON file per crisis, grouped by folder
       baltic/        submarine, cable sabotage, Kaliningrad transit, GPS jamming, bombers over Gotland
       arctic/        bombers off Alaska, Svalbard trawler, Northern Fleet surge
       indo-pacific/  Taiwan Strait transit, drill or blockade, reef resupply
       homeland/      grid cyberattack, early-warning satellite
-      global/        launch warning
-      russia/        the Russian campaign (10 crises)
-      world/         flashpoints, wildcard states and strongmen, shared by both sides (20 crises)
+      global/        launch warning, a single missile
+      russia/        the Russian campaign (11 crises)
+      china/         the Chinese campaign (14 crises)
+      uk/ belarus/ pakistan/   the middle powers' campaigns (15, 16 and 12 crises)
+      world/         flashpoints, wildcard states and strongmen, shared by the sides (20 crises)
+      deeper/        more crises for every side, shared world crises, life after changing patron
+      alignment/     courting and drift cards (generated)
+      reputation/ leaders/ arms/ realign/   cards for the changing world (generated)
     feeds/         timed background reports
-    scenarios/     starting setup: side, tension, feeds, scheduled events
+    scenarios/     one starting setup per side
     schema/        JSON Schema for event files
     endings.json
-    powers.json    the three sides: starting values, AI doctrine, and the rules you play by
+    powers.json    the six sides: starting values, AI doctrine, and the rules you play by
     allies.json    every ally: ISO code, bloc, member or partner, groups
     rungs.json     the escalation ladder
     regions.json   map regions events can point at
     bulletins.json short feed reports the director drops between crises
     reactions.json feed texts: rivals, plus per side allies, posture, home front, calendar
-    hotspots.json  flashpoints: Kashmir, the Gulf, Red Sea shipping, Korea, the Caribbean
+    hotspots.json  flashpoints: Kashmir, the Gulf, Red Sea shipping, Korea, the Caribbean, the Taiwan Strait
     strongmen.json fictional rulers tied to a patron by a bargain
     wildcards.json states outside every bloc (Iran, Venezuela, Cuba, Yemen, Eritrea, Somalia, CAR)
+    warnings.json  each side's adversary, warning signs and launch-warning card
+```
+
+The generated folders are written by Python scripts kept outside the project (the
+`gen_*.py` files named in each section below); edit the script, not the JSON, when
+changing generated cards.
+
+```
+
 ```
 
 ## Adding an event
@@ -154,14 +182,15 @@ On the map, allies you lead fade as their trust in you falls, and their tooltip 
 `src/engine/director.js` runs once per game hour, after the simulation step.
 
 - **Crises** are spaced out, not rolled for every hour (which bunched them into flurries followed by droughts). After each card, the next crisis is due after a quiet 18 game hours plus a spread around a mean that shrinks with tension and with pressure: about 35–69 game hours at tension 20, 29–51 at 60, 25–38 at 90. It also waits for 8–16 seconds of real play since the last card, so crises never arrive back to back. If nothing is eligible when one is due, the director looks again 12 game hours later.
-- **Eligible** means: not `followUpOnly`; `conditions` match (`tension` range, `flags`, `notFlags`); the `audience` includes your side; and the event is unused, or `repeatable` and rested for `repeatAfterDays` (default 10).
+- **Eligible** means: not `followUpOnly`; `conditions` match (`tension` range, `flags`, `notFlags` and more); the `audience` includes your side (or the event has a variant for it); the event is unused, or `repeatable` and rested for `repeatAfterDays` (default 10); and it was not written for a patron you have since left.
+- **Familiar cards fade.** Each earlier showing in a game divides a card's weight by a further 0.7, so the pool spreads out over a long game.
 - **Chains.** Outcomes set flags (`baltic_standoff`, `suwalki_alert`, `strait_tension`, `strait_blockade`, `warning_gap`…). Events and bulletins that need those flags become eligible, and `after.followUps` schedules a specific event with a chance.
 - **Bulletins** arrive about once a day from `bulletins.json`, under the same rules (conditions, weight, repeatable). They nudge tension, the economy, support or individual allies.
 - **Endings.** A run now ends only through a decision (launch warning outcomes), the simulation (economic collapse, removal from power), or lasting détente: tension below 20, with nobody above rung 2, for 30 days.
 
 ## Sides
 
-Pick a side on the title screen. Each playable side has a scenario (`scenarios/`, matched by `side`), its own events (`"audience": ["russia"]`) and its own rules in `powers.json → rules`:
+Pick a side on the title screen. Each playable side has a scenario (`scenarios/`, matched by `side`), its own events (`"audience": ["russia"]`) and its own rules in `powers.json → rules`. The three great powers compare like this (the middle powers have sections of their own below):
 
 |                         | NATO (United States)                   | Russia               | China                                   |
 | ----------------------- | -------------------------------------- | -------------------- | --------------------------------------- |
@@ -185,12 +214,11 @@ The **Taiwan Strait** is a flashpoint for every side, but it never becomes someo
 
 Most launch warnings in history were faults, and so are most of the game's. But a warning only tests judgement if it could be real (`src/engine/threat.js`, `data/warnings.json`).
 
-- **Context decides.** Each side watches one adversary (NATO watches Russia; Russia and China watch the US). That adversary's hidden _strike preparation_ (0–100) builds while its forces stand at a blockade or worse, fast at war or on nuclear alert, and fades when they step back. A launch warning's truth chance is `{ "threat": { "base": 0.02, "perPoint": 0.006 } }`: about 2% out of a calm sky, over 50% after days of preparation. If preparation stays at its peak, the attack comes regardless.
+- **Context decides.** Each side watches one adversary: NATO and the UK watch Russia; Russia, China and Belarus watch the US; Pakistan watches India, read from the Kashmir flashpoint. A Belarus that has turned west watches Russia. That adversary's hidden _strike preparation_ (0–100) builds while its forces stand at a blockade or worse, fast at war or on nuclear alert, and fades when they step back. A launch warning's truth chance is `{ "threat": { "base": 0.02, "perPoint": 0.006 } }`: about 2% out of a calm sky, over 50% after days of preparation. If preparation stays at its peak, the attack comes regardless.
 - **Warning signs.** Preparation shows in the feed as warning indicators: leaders out of sight, submarines sailing together, embassies sending staff home. They are evidence, not proof: in a tense but innocent world the same signs occasionally appear (at most one every ten days).
 - **One missile.** A new crisis for each side: a single missile, which could be a fault or a real launch nobody ordered (about 15% real). The hotline matters here: the other side will tell you. Holding back at a real one is survivable (the _One warhead_ ending); answering it with everything is not.
 - **The truth comes out.** The final report says what each warning really was.
-
-In simulated 150-day NATO games, warnings out of a calm sky were real 2% of the time and those after preparation 54%; three in four warning signs were genuine.
+- **An armed world** sees more false alarms: each step of the arms race raises their rate.
 
 ## US electoral calendar
 
@@ -202,9 +230,7 @@ In simulated 150-day NATO games, warnings out of a calm sky were real 2% of the 
 
 ## Indecision
 
-Letting a card's timer run out applies the side's `rules.indecision` effects (NATO: support −4, tension +4, firm allies −4, cautious −2) and adds one point of director **pressure**. Each point makes crises 50% more likely and fades over about four days. Lasting détente also now needs support of at least 40 and cohesion of at least 55, so a peace you can't sustain doesn't count.
-
-In simulated campaigns over 150 game days, a player who never decides no longer reaches détente on either side (0 of 80 runs; it was 63 for NATO). Those runs end in cold peace or carry on, while a Russian player who takes the moderate option reaches détente in 73 of 80.
+Letting a card's timer run out applies the side's `rules.indecision` effects (NATO: support −4, tension +4, firm allies −4, cautious −2) and adds one point of director **pressure**. Each point makes crises 50% more likely and fades over about four days. On a slow, low-stakes card (the Calm or Rising bands) the indecision effects are halved. Lasting détente needs support of at least 40 and cohesion of at least 55, so a peace you can't sustain doesn't count.
 
 **Pacing**, measured over 60 simulated 90-day campaigns per side (real seconds of waiting between one card closing and the next opening): NATO median 20 s, 90% under 29 s; Russia median 25 s, 90% under 57 s. Before the change, 28% of NATO gaps were under 15 s and the longest drought was over half an hour.
 
@@ -220,11 +246,9 @@ The game is set in an **alternate present**: real countries, alliances and fault
 
 **Wildcard states** (`wildcards.json`) appear on the map with whom they lean towards and a one-line note.
 
-In 150-day simulated campaigns, a regional war broke out in roughly one NATO game in six (mostly the Gulf, after hawkish choices) and rarely for Russia; a bargain broke in about one game in five.
-
 ## Middle powers: the United Kingdom
 
-A middle power can influence a war it cannot control. Its survival is decided in someone else's capital. The UK is the first (`powers.json` `"middle": true`); Belarus and Pakistan will follow on the same framework.
+A middle power can influence a war it cannot control. Its survival is decided in someone else's capital. The UK, Belarus and Pakistan share one framework (`powers.json` `"middle": true`), and each can change patron (see _Changing patron_).
 
 - **Not a rival.** Middle powers are only ever played. In other sides' games they are allies or neighbours as before.
 - **A patron.** The UK's patron is the United States (`rules.patron`). It shares NATO's allies (`alliesBloc`), minus itself (`selfAlly`), and the "Other powers" panel calls the patron "United States" (`rivalNames`). The UK is never outmatched by its own patron.
@@ -232,9 +256,7 @@ A middle power can influence a war it cannot control. Its survival is decided in
 - **The patron's own crises** (`src/engine/patron.js`). In a middle-power game the United States meets its crises in the background, about a day apart, and the computer decides them: usually by default, sometimes the hard line. You read them in the feed as "United States decides". They move tension, flashpoints and posture (more gently than a player's decisions would). When London successfully counsels caution, Washington is more careful for a fortnight. Russia and China answer the patron's posture, not only yours.
 - **The Commons.** The home front is the Commons' confidence; losing it is a vote of no confidence. Several crises offer a Commons vote first, which you can lose: `{ "scale": { "of": "support", "base": -0.2, "perPoint": 0.014 } }`.
 - **The letter of last resort.** On your first day you write the sealed letter to the Trident submarine commanders: retaliate, do not, put the boat under an ally's command, or leave it to the captain. It is opened only if Britain is destroyed, and the ending is then what you wrote (an ending's `"byFlag"`). In any other ending, the report notes that it was destroyed unread.
-- **Being a target.** American bombers at Fairford, the deterrent boat at sea, cables west of Shetland, a run on the pound, a base in Cyprus, troops in Estonia: 15 crises of its own, and British versions of 8 world crises. A UK launch warning is different: the submarine is hidden and will still be there, so there is no need to fire before missiles land.
-
-In 150-day simulated UK games the spread of outcomes is like the other sides': some détentes, some cold peace after false alarms, some annihilation (with the letter), the odd vote of no confidence, and many still in office.
+- **Being a target.** American bombers at Fairford, the deterrent boat at sea, cables west of Shetland, a run on the pound, a base in Cyprus, troops in Estonia: 15 crises of its own, five more in `deeper/` (a failed missile test, the Scottish vote on Faslane, rivals' money in London, a dock strike, a stand-off in the South Atlantic), and British versions of 8 world crises. A UK launch warning is different: the submarine is hidden and will still be there, so there is no need to fire before missiles land.
 
 ## Middle powers: Belarus
 
@@ -243,10 +265,8 @@ Belarus is the mirror of the UK. Its patron is Russia, and its twist is that it 
 - **Grip on power** is the home front; losing it means being **ousted** by your own security services, with Moscow's blessing. For Belarus, power at home rests on Moscow's favour (`rules.homeFromStanding`): when your standing in Moscow falls, the security services' loyalty loosens with it.
 - **Standing in Moscow** works like the UK's standing in Washington. Moscow's background crises are decided by a more hawkish patron than Washington's (`rules.patronHawk` 0.3 against the default 0.2), and weigh fully on world tension (`rules.backgroundScale`).
 - **The opening:** a Russian general tells you that a new missile system is on combat duty on Belarusian soil, under Moscow's command. Your only choice is what to ask for in return.
-- **16 crises of its own:** migrants at the Polish border, closer Union State integration, Moscow asking for Belarusian troops, potash sanctions, an American offer of sanctions relief for political prisoners, a drone of unknown origin, the gas bill, a Russian division that does not go home, railway sabotage, a Chinese investment offer, protests in Minsk, a general who reports to Moscow, athletes without a flag, NATO naming the launchers as targets. Plus Belarus's own version of the Minsk bargain that the other sides fight over.
+- **16 crises of its own:** migrants at the Polish border, closer Union State integration, Moscow asking for Belarusian troops, potash sanctions, an American offer of sanctions relief for political prisoners, a drone of unknown origin, the gas bill, a Russian division that does not go home, railway sabotage, a Chinese investment offer, protests in Minsk, a general who reports to Moscow, athletes without a flag, NATO naming the launchers as targets. Five more in `deeper/` (lorries stranded at the Polish border, a failed harvest, programmers leaving, a fault at the reactor, a government in exile). Plus Belarus's own version of the Minsk bargain that the other sides fight over.
 - **A launch warning without missiles.** Belarus has no nuclear weapons of its own. What it controls is Minsk and what it says: demand the truth from Moscow, evacuate the capital, or declare neutrality on air, which Moscow will not forgive even if the warning is false.
-
-In 150-day simulated games, presidents who keep letting the clock decide are usually ousted; active ones mostly survive, with détentes, false alarms and the occasional annihilation.
 
 ## Middle powers: Pakistan
 
@@ -254,7 +274,7 @@ Pakistan's patron is China, and its twist is a nuclear rival of its own: India, 
 
 - **The army's confidence** is the home front; losing it means being **removed**, as has happened before in Pakistan. Standing in Beijing matters a little to it too.
 - **The opening:** the National Command Authority. Will you let corps commanders use battlefield nuclear weapons if communications with Islamabad are cut and the front is collapsing? If the front later breaks in a war with India, that decision changes the ending (`byFlag`).
-- **12 crises of its own:** Chinese engineers killed in Balochistan, an IMF bailout or Beijing's money, shelling on the Line of Control, attacks from across the Afghan border, an American request for a drone base, India withholding river data, a Chinese navy at Gwadar, catastrophic floods, marchers on Islamabad, a Gulf friend asking for troops. Plus Pakistan's own versions of the three Kashmir crises and of Iran's hidden site: Pakistan is in the Kashmir crisis, not watching it.
+- **12 crises of its own:** Chinese engineers killed in Balochistan, an IMF bailout or Beijing's money, shelling on the Line of Control, attacks from across the Afghan border, an American request for a drone base, India withholding river data, a Chinese navy at Gwadar, catastrophic floods, marchers on Islamabad, a Gulf friend asking for troops. Five more in `deeper/` (the river data stopping, a heatwave, a journalist disappearing, a cricket series with India, a Gulf bailout with strings). Plus Pakistan's own versions of the three Kashmir crises and of Iran's hidden site: Pakistan is in the Kashmir crisis, not watching it.
 - **A launch warning with minutes, not hours.** India's missiles would reach Pakistan's cities in about five minutes. No satellite can confirm, and the generals expect an order.
 - **The army acts if you do not.** In simulated games, a Prime Minister who lets every deadline pass finds the army mobilising and retaliating, and the crisis with India escalating towards a nuclear alert. Pakistan's fragile economy collapses in about one game in ten.
 
@@ -262,7 +282,7 @@ Pakistan's patron is China, and its twist is a nuclear rival of its own: India, 
 
 **Save** in the top bar opens three save slots; the world waits while the panel is open. The game also autosaves to one slot after every decision and once a game day, and **Continue** on the title screen lists every save. A loaded game arrives paused so you can get your bearings (that wait does not count as a pause in the final report). Saves can be exported to a JSON file and loaded from one, which also works where the browser will not keep them.
 
-A save holds the whole game (`src/save.js`): the simulation state, with its Sets, Maps and infinities encoded; the open crisis card, stored by event id and rebound to the current data on load; and the last 80 feed items. Events that no longer exist are dropped from a save's schedule. A game saved and reloaded runs on identically: the same 60 further days, to the byte, in a seeded test for all three sides. A save is 3–7 KB.
+A save holds the whole game (`src/save.js`): the simulation state, with its Sets, Maps and infinities encoded; the open crisis card, stored by event id and rebound to the current data on load; and the last 80 feed items. Events that no longer exist are dropped from a save's schedule. A game saved and reloaded runs on identically: the same 60 further days, to the byte, in seeded tests, including the changing world (camps, reputation, leaders, arsenals, a change of patron). A save is about 12–14 KB. Saves from earlier versions load, and pick up the newer systems from that moment.
 
 An **Iron Clock** game has no Save button: only its autosave, which lets you return to an interrupted game but never go back. A finished game's autosave is removed.
 
@@ -367,7 +387,36 @@ Your arsenal is shown under your posture; a rival's, once known, under its rung.
 The final report lists every change of camp, of leader and of arsenal in order, and where each power's
 reputation started and ended.
 
-## Next
+## Changing patron
 
-- **Middle powers changing patron**, as a deliberate path.
-- More of each campaign, so long games repeat less.
+A middle power can leave its patron for another great power, deliberately, in three steps
+(`src/engine/realign.js`, cards in `events/realign/` from `gen_realign.py`):
+
+1. **A quiet channel**, opened when an approach comes (likelier when your standing is
+   Cooling or worse). Secret, but each day there is a chance your patron finds out.
+2. **Going public**: a visit, an agreement. Standing with your patron falls hard.
+3. **The break.** Your new patron's rules are laid over yours (`src/engine/rules.js`): its
+   alliance, your standing there, your camp on the map, whose arsenal counts for you. Your
+   old patron reacts, and cards written for it are set aside; new ones cover life with the
+   new patron (hard-liners at home, the old patron's friends, a request for a base).
+
+Routes: the UK towards Beijing; Belarus towards Washington or Beijing; Pakistan towards
+Moscow or Washington. Belarus turned west is the gravest case: Moscow's reaction can end in a
+coup, and the attack it watches for comes from the east (its own launch warning and endings).
+
+Effects: `"realign": "<power>"` takes the next step, `"realign": "abort"` abandons the path.
+`lean` effects may name `"mine"`: whichever camp you are in at the time.
+
+## Deeper campaigns
+
+- **Familiar cards fade**: each earlier showing in a game makes a card less likely to come up
+  again (`director.js`).
+- **New crises** (`events/deeper/`, from `gen_deeper.py`): five more each for Belarus,
+  Pakistan, the UK and Russia, and four each for NATO (an allied veto, election meddling,
+  spending, a stray drone) and China (the Yangtze running low, graduates without work, the
+  rare-earth lever, a port in Africa). Plus three shared world crises (a solar storm, a grain
+  shock, an emergency UN summit).
+- **Leaving a slow, low-stakes card** to its default costs half the usual indecision.
+
+A long game now sees seven or eight more distinct cards on every side, and the most familiar
+ones come round about half as often.

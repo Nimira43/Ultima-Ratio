@@ -217,5 +217,22 @@
   "cold_peace_pak_alert": {
     "title": "Cold peace",
     "text": "Your missiles were dispersed and readied on a false alarm, and India’s satellites saw every launcher move. India readied its own. The fault was found in hours. Both countries now know how little time either would have, and neither sleeps easier for knowing it."
+  },
+  "blr_west_annihilation": {
+    "title": "Annihilation",
+    "letterOpened": true,
+    "text": "You had turned Belarus west, and Moscow answered in the only way it had left. Minsk was destroyed in minutes. Whether the West answered for you, you will never know. There is no epilogue."
+  },
+  "detente_blr_west_false_alarm": {
+    "title": "Détente",
+    "text": "The warning was false. You asked Washington for the truth and waited, and the world waited with you. Afterwards Moscow and the West agreed to talk about Belarus, with Belarus in the room for the first time."
+  },
+  "belarus_neutral_west": {
+    "title": "Neutrality",
+    "text": "You declared Belarus neutral in the middle of the night, having only just left one camp for another. The warning was false; your declaration was not. Neither Moscow nor Washington forgave it, and neither could stop it. Belarus belongs to itself, for now."
+  },
+  "belarus_ousted_west": {
+    "title": "Ousted",
+    "text": "You turned Belarus west, and Moscow would not have it. Officers you had trusted seized the television centre in the night; the West protested, and did nothing more. You are in exile now, and your country is back where Moscow wants it."
   }
 }

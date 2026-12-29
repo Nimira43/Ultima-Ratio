@@ -32,7 +32,7 @@
               "economy": -2,
               "lean": {
                 "tajikistan": {
-                  "nato": 14
+                  "mine": 14
                 }
               }
             }
@@ -49,7 +49,7 @@
               "reputation": -2,
               "lean": {
                 "tajikistan": {
-                  "nato": 8
+                  "mine": 8
                 }
               }
             }
@@ -83,7 +83,7 @@
               "economy": -2,
               "lean": {
                 "tajikistan": {
-                  "china": 14
+                  "mine": 14
                 }
               }
             }
@@ -100,7 +100,7 @@
               "reputation": -2,
               "lean": {
                 "tajikistan": {
-                  "china": 8
+                  "mine": 8
                 }
               }
             }
@@ -134,7 +134,7 @@
               "economy": -2,
               "lean": {
                 "tajikistan": {
-                  "nato": 14
+                  "mine": 14
                 }
               }
             }
@@ -151,7 +151,7 @@
               "reputation": -2,
               "lean": {
                 "tajikistan": {
-                  "nato": 8
+                  "mine": 8
                 }
               }
             }
@@ -185,7 +185,7 @@
               "economy": -2,
               "lean": {
                 "tajikistan": {
-                  "china": 14
+                  "mine": 14
                 }
               }
             }
@@ -202,7 +202,7 @@
               "reputation": -2,
               "lean": {
                 "tajikistan": {
-                  "china": 8
+                  "mine": 8
                 }
               }
             }

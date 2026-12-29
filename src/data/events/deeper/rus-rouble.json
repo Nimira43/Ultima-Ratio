@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rus_rouble",
+  "region": "moscow",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [37.6, 55.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["russia"],
+  "title": "The rouble slides",
+  "source": "Security Council",
+  "briefing": "The rouble has lost a tenth of its value in a fortnight. Prices are rising in the shops, and the central bank wants a decision.",
+  "options": [
+    {
+      "id": "rates",
+      "label": "Raise interest rates sharply",
+      "advice": "Finance Minister: \"Pain now, stability later.\"",
+      "outcome": {
+        "text": "The rouble steadies. Businesses groan.",
+        "effects": {
+          "economy": -2,
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "controls",
+      "label": "Impose capital controls",
+      "advice": "Head of the Presidential Administration: \"Keep the money in the country.\"",
+      "outcome": {
+        "text": "The rouble stops falling. Foreign firms grow wary.",
+        "effects": {
+          "economy": -1,
+          "reputation": -1
+        }
+      }
+    },
+    {
+      "id": "beijing",
+      "label": "Ask Beijing for a currency swap",
+      "advice": "Foreign Minister: \"This is what partnership means.\"",
+      "outcome": {
+        "text": "Beijing agrees, on its terms.",
+        "effects": {
+          "economy": 2,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "controls",
+  "defaultNote": "If you do not decide: impose capital controls.",
+  "timeoutNote": "By default: impose capital controls."
+}

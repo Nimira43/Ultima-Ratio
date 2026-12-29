@@ -17,6 +17,7 @@
 // If preparation stays near its peak, the attack comes whether or not the director
 // was about to pick a warning.
 import { worldArmed } from './arms.js'
+import { warningsFor } from './realign.js'
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 
@@ -40,7 +41,7 @@ export function strikePrep(state) {
 }
 
 function adversaryRung(state, data) {
-  const w = data.warnings?.[state.side]
+  const w = warningsFor(state, data)
   // An adversary that is not a great power (India, for Pakistan) is read from a
   // flashpoint: a war there is like an adversary at war, a volatile one like a blockade
   if (w?.hotspot) {
@@ -52,7 +53,7 @@ function adversaryRung(state, data) {
 }
 
 function sign(state, data, log, rand, real) {
-  const w = data.warnings[state.side]
+  const w = warningsFor(state, data)
   const unused = w.signs.filter((_, i) => !state.threat.used?.has(i))
   const pool = unused.length ? unused : w.signs
   const text = pool[Math.floor(rand() * pool.length)]
@@ -92,7 +93,7 @@ export function stepThreat(state, data, log, rand = Math.random) {
 
   // At the peak of preparation, the attack itself
   t.peakHours = t.prep >= STRIKE_AT ? t.peakHours + 1 : 0
-  const warning = data.warnings[state.side].event
+  const warning = warningsFor(state, data).event
   if (
     t.peakHours >= STRIKE_AFTER_HOURS &&
     !state.card &&

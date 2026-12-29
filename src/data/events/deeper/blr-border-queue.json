@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_border_queue",
+  "region": "polish_border",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [23.6, 52.1],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["belarus"],
+  "title": "Lorries stranded at the border",
+  "source": "Presidential Administration",
+  "briefing": "Poland has closed two crossings after a stand-off between border guards. Three thousand lorries are queued on the Belarusian side, and their drivers are running out of food.",
+  "options": [
+    {
+      "id": "talks",
+      "label": "Open talks through Vilnius",
+      "advice": "Foreign Minister: \"A quiet word now saves a winter of queues.\"",
+      "outcome": {
+        "text": "The crossings reopen in stages. Moscow asks why you went to Vilnius.",
+        "effects": {
+          "tension": -3,
+          "economy": -1,
+          "standing": -3
+        }
+      }
+    },
+    {
+      "id": "close",
+      "label": "Close Belarusian crossings in return",
+      "advice": "Security Council Secretary: \"They need our transit more than we need theirs.\"",
+      "outcome": {
+        "text": "Both sides dig in. The queues grow on both sides of the border.",
+        "effects": {
+          "tension": 3,
+          "economy": -3,
+          "support": 2
+        }
+      }
+    },
+    {
+      "id": "moscow",
+      "label": "Ask Moscow to lean on Warsaw",
+      "advice": "Head of the Presidential Administration: \"Let the big neighbour carry this one.\"",
+      "outcome": {
+        "text": "Moscow makes a sharp statement. Warsaw does not move.",
+        "effects": {
+          "tension": 4,
+          "standing": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "close",
+  "defaultNote": "If you do not decide: close belarusian crossings in return.",
+  "timeoutNote": "By default: close belarusian crossings in return."
+}

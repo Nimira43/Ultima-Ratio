@@ -256,6 +256,10 @@
           "type": "string"
         }
       }
+    },
+    "afterRealign": {
+      "type": "boolean",
+      "description": "Written for a middle power that has changed patron: never set aside after the break."
     }
   },
   "definitions": {
@@ -565,7 +569,7 @@
           "additionalProperties": {
             "type": "object",
             "propertyNames": {
-              "enum": ["nato", "russia", "china"]
+              "enum": ["nato", "russia", "china", "mine"]
             },
             "additionalProperties": {
               "type": "number"
@@ -590,6 +594,10 @@
         "armsTalks": {
           "enum": ["nato", "russia", "china"],
           "description": "A freeze: both your and that power's programmes stop, and neither builds for 120 days."
+        },
+        "realign": {
+          "enum": ["nato", "russia", "china", "abort"],
+          "description": "A middle power takes the next step towards a new patron, or abandons the path."
         }
       }
     },

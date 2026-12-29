@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_south_atlantic",
+  "region": "london",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-59, -51.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["uk"],
+  "title": "A stand-off in the South Atlantic",
+  "source": "Cabinet Office",
+  "briefing": "A foreign research vessel has entered waters around the Falkland Islands without permission and refuses to leave. Buenos Aires says it is in Argentine waters.",
+  "options": [
+    {
+      "id": "note",
+      "label": "Send a diplomatic note",
+      "advice": "Foreign Secretary: \"This is a ship, not a war.\"",
+      "outcome": {
+        "text": "The vessel leaves after two days. Both capitals claim a win.",
+        "effects": {
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "frigate",
+      "label": "Send a frigate",
+      "advice": "National Security Adviser: \"Show the flag. Always.\"",
+      "outcome": {
+        "text": "The frigate arrives. The vessel leaves. The headlines in both countries are loud.",
+        "effects": {
+          "tension": 3,
+          "support": 3
+        }
+      }
+    },
+    {
+      "id": "washington",
+      "label": "Ask Washington to have a word",
+      "advice": "Chief Whip: \"Let our friends do the talking.\"",
+      "outcome": {
+        "text": "Washington has a word. It asks for one in return.",
+        "effects": {
+          "standing": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "frigate",
+  "defaultNote": "If you do not decide: send a frigate.",
+  "timeoutNote": "By default: send a frigate."
+}

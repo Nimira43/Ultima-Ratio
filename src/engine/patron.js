@@ -1,3 +1,4 @@
+import { rulesFor } from './rules.js'
 // A middle power does not drive the great-power crisis: its patron does.
 //
 // In a middle-power game the patron (for Britain, the United States) meets its own
@@ -24,7 +25,7 @@ const endsGame = (def) =>
   )
 
 export function initPatron(state, data) {
-  const patron = data.powers[state.side].rules.patron
+  const patron = rulesFor(state, data).patron
   if (!patron) return
   state.patronCrises = { next: 24 + Math.random() * 24, used: new Map() }
 }
@@ -98,7 +99,7 @@ export function patronTick(state, data, log, rand = Math.random) {
   if (pc.next > 0) return
   pc.next = nextGap(state, rand)
 
-  const patron = data.powers[state.side].rules.patron
+  const patron = rulesFor(state, data).patron
   const now = state.clock.minutes
   const options = eligible(state, data, patron, now)
   if (!options.length) return
@@ -116,7 +117,7 @@ export function patronTick(state, data, log, rand = Math.random) {
     pc.calmUntil = now + CALM_DAYS * 1440
   }
   // Each patron has its own temperament (rules.patronHawk, rules.backgroundScale)
-  const rules = data.powers[state.side].rules
+  const rules = rulesFor(state, data)
   // ...and a new leader in the patron's capital changes it (leaders.js)
   const hawk =
     now < (pc.calmUntil ?? 0)
@@ -141,8 +142,7 @@ export function patronTick(state, data, log, rand = Math.random) {
   )
 
   const name =
-    data.powers[state.side].rules.rivalNames?.[patron] ??
-    data.powers[patron].name
+    rulesFor(state, data).rivalNames?.[patron] ?? data.powers[patron].name
   log({
     kind: 'rival',
     text: `${def.title}: ${option.label.replace(/\.$/, '')}.`,

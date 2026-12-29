@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "after_pakistan_nato_base",
+  "region": "islamabad",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [73, 33.7],
+    "zoom": 3
+  },
+  "weight": 1.5,
+  "audience": ["pakistan"],
+  "afterRealign": true,
+  "conditions": {
+    "flags": ["realigned_nato"]
+  },
+  "title": "Washington wants a base",
+  "source": "Prime Minister’s Office",
+  "briefing": "Washington has asked for the use of an airfield and a port, for “training and logistics”. It would be the clearest sign yet that you have changed sides.",
+  "options": [
+    {
+      "id": "accept",
+      "label": "Grant the base",
+      "advice": "Army Chief: \"Our protection is only as real as their presence.\"",
+      "outcome": {
+        "text": "The first aircraft from Washington arrive within a month. Beijing calls it a provocation.",
+        "effects": {
+          "standing": 10,
+          "tension": 5,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "temporary",
+      "label": "Agree to temporary access only",
+      "advice": "Foreign Minister: \"Give them a foot in the door, not the house.\"",
+      "outcome": {
+        "text": "Washington accepts, and keeps asking.",
+        "effects": {
+          "standing": 3,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse",
+      "advice": "Interior Minister: \"We left one master. We are not looking for another.\"",
+      "outcome": {
+        "text": "Washington is cooler than before.",
+        "effects": {
+          "standing": -8,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "temporary",
+  "defaultNote": "If you do not decide: agree to temporary access only.",
+  "timeoutNote": "By default: agree to temporary access only."
+}

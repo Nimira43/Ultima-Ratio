@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_found_belarus_nato",
+  "title": "Moscow knows",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Moscow has found out about your channel to Washington. Its ambassador wants an explanation, today.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 2.5
+  },
+  "weight": 10,
+  "conditions": {
+    "flags": ["realign_discovered", "realign_nato_1"]
+  },
+  "options": [
+    {
+      "id": "deny",
+      "label": "Deny everything and close the channel",
+      "advice": "Foreign Minister: \"Close it, and live to try again.\"",
+      "outcome": {
+        "text": "The channel is closed. The suspicion stays.",
+        "effects": {
+          "realign": "abort",
+          "standing": -4
+        }
+      }
+    },
+    {
+      "id": "leverage",
+      "label": "Use it as leverage with Moscow",
+      "advice": "Prime Minister: \"Now they know we have options. Let them pay to keep us.\"",
+      "outcome": {
+        "text": "Moscow offers better terms, through gritted teeth.",
+        "effects": {
+          "realign": "abort",
+          "economy": 3,
+          "standing": -2
+        }
+      }
+    },
+    {
+      "id": "press",
+      "label": "Admit it, and go public",
+      "advice": "Head of the Presidential Administration: \"The secret is out. Own it.\"",
+      "outcome": {
+        "text": "You confirm the talks with Washington in public.",
+        "effects": {
+          "realign": "nato"
+        }
+      }
+    }
+  ],
+  "defaultOption": "deny",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

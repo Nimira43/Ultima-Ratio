@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rus_rumours",
+  "region": "moscow",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [37.6, 55.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["russia"],
+  "title": "Rumours of a call-up",
+  "source": "Security Council",
+  "briefing": "Social media is full of rumours of a coming call-up of reservists. Queues have formed at airports and at the border with Kazakhstan.",
+  "options": [
+    {
+      "id": "ignore",
+      "label": "Ignore it",
+      "advice": "Finance Minister: \"Every answer feeds it.\"",
+      "outcome": {
+        "text": "The queues grow for a week, then fade. Thousands are gone.",
+        "effects": {
+          "economy": -2,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "deny",
+      "label": "Deny it on television, tonight",
+      "advice": "Head of the Presidential Administration: \"A rumour dies when it is answered.\"",
+      "outcome": {
+        "text": "The queues thin. Some do not believe you.",
+        "effects": {
+          "support": 1
+        }
+      }
+    },
+    {
+      "id": "close",
+      "label": "Restrict travel for men of service age",
+      "advice": "Security Council Secretary: \"Stop the panic at the border.\"",
+      "outcome": {
+        "text": "The airports empty. So does trust.",
+        "effects": {
+          "support": -4,
+          "reputation": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "deny",
+  "defaultNote": "If you do not decide: deny it on television, tonight.",
+  "timeoutNote": "By default: deny it on television, tonight."
+}

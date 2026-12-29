@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "rus_tycoon",
+  "region": "moscow",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [37.6, 55.7],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["russia"],
+  "title": "A tycoon falls from favour",
+  "source": "Security Council",
+  "briefing": "One of the country’s richest men has criticised the government’s economic policy in a foreign newspaper. His companies employ two hundred thousand people.",
+  "options": [
+    {
+      "id": "arrest",
+      "label": "Have him arrested",
+      "advice": "Security Council Secretary: \"Nobody is above the state.\"",
+      "outcome": {
+        "text": "His shares collapse. Others will be quieter now.",
+        "effects": {
+          "support": 2,
+          "economy": -3,
+          "reputation": -2
+        }
+      }
+    },
+    {
+      "id": "ignore",
+      "label": "Let it pass",
+      "advice": "Foreign Minister: \"A loud man is not a dangerous one.\"",
+      "outcome": {
+        "text": "He keeps talking. Some start listening.",
+        "effects": {
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "assets",
+      "label": "Take his companies under state management",
+      "advice": "Finance Minister: \"Keep the jobs, lose the man.\"",
+      "outcome": {
+        "text": "The companies keep running. Investors take note.",
+        "effects": {
+          "economy": 1,
+          "reputation": -3
+        }
+      }
+    }
+  ],
+  "defaultOption": "ignore",
+  "defaultNote": "If you do not decide: let it pass.",
+  "timeoutNote": "By default: let it pass."
+}

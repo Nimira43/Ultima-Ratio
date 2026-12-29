@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_reaction_belarus_nato",
+  "title": "Moscow’s answer",
+  "region": "krichev",
+  "audience": ["belarus"],
+  "band": "critical",
+  "deadlineMinutes": 240,
+  "briefing": "Moscow calls the break a betrayal of the Union State. The Russian units on Belarusian soil have not moved, and their commander has stopped taking your calls. Russian state television is talking about “restoring order” in Minsk.",
+  "source": "Foreign Ministry",
+  "confidence": 90,
+  "truthChance": 0.3,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 2.5
+  },
+  "weight": 20,
+  "conditions": {
+    "flags": ["realign_reaction_russia", "realigned_nato"]
+  },
+  "options": [
+    {
+      "id": "firm",
+      "label": "Hold firm, with Western backing",
+      "advice": "Foreign Minister: \"Washington has promised. Now we find out what that is worth.\"",
+      "ifTrue": {
+        "text": "In the night, a group of officers seizes the television centre and reads a statement. Moscow recognises them within the hour.",
+        "ending": "belarus_ousted_west"
+      },
+      "ifFalse": {
+        "text": "The Russian units stay in their barracks. Moscow fumes, and waits.",
+        "effects": {
+          "tension": 6,
+          "support": 4
+        }
+      }
+    },
+    {
+      "id": "bases",
+      "label": "Offer Moscow a slow exit for its bases",
+      "advice": "Head of the Presidential Administration: \"Give them a way to leave with their pride.\"",
+      "outcome": {
+        "text": "Moscow takes the offer, for now. Washington is uneasy.",
+        "effects": {
+          "tension": -5,
+          "standing": -4,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "un",
+      "label": "Take it to the UN Security Council",
+      "advice": "Security Council Secretary: \"Make the world watch.\"",
+      "outcome": {
+        "text": "The world watches. Moscow’s veto is a formality; its anger is not.",
+        "effects": {
+          "reputation": 4,
+          "tension": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "bases",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

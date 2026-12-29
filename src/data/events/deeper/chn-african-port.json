@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_african_port",
+  "region": "horn_of_africa",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [43.1, 11.6],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["china"],
+  "title": "A port in Africa",
+  "source": "General Office",
+  "briefing": "The government of an East African state that hosts a Chinese-run port has offered to let the navy use it as a permanent base.",
+  "options": [
+    {
+      "id": "commercial",
+      "label": "Keep it commercial",
+      "advice": "Foreign Minister: \"Trade, not bases.\"",
+      "outcome": {
+        "text": "The port stays a port. The offer stays open.",
+        "effects": {
+          "economy": 1
+        }
+      }
+    },
+    {
+      "id": "decline",
+      "label": "Decline politely",
+      "advice": "Director of the General Office: \"We do not need the attention.\"",
+      "outcome": {
+        "text": "The offer is declined with thanks."
+      }
+    },
+    {
+      "id": "accept",
+      "label": "Accept the base",
+      "advice": "Central Military Commission: \"A blue-water navy needs harbours.\"",
+      "outcome": {
+        "text": "The base is announced. Washington takes note.",
+        "effects": {
+          "tension": 3,
+          "hotspots": {
+            "red_sea": 4
+          },
+          "support": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "decline",
+  "defaultNote": "If you do not decide: decline politely.",
+  "timeoutNote": "By default: decline politely."
+}

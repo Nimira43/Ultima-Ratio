@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "nato_election_meddling",
+  "region": "baltic",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [24.1, 56.9],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["nato"],
+  "title": "A foreign hand in an allied election",
+  "source": "National Security Council",
+  "briefing": "Your intelligence services have evidence that a rival power ran a covert campaign in a Baltic ally’s election. The ally wants you to say so publicly.",
+  "options": [
+    {
+      "id": "publish",
+      "label": "Publish the evidence",
+      "advice": "Secretary of State: \"Sunlight is the best answer.\"",
+      "outcome": {
+        "text": "The evidence is published. The rival denies everything and is furious.",
+        "effects": {
+          "tension": 3,
+          "reputation": 2,
+          "cohesion": 2
+        }
+      }
+    },
+    {
+      "id": "warn",
+      "label": "Warn the rival privately",
+      "advice": "Chief of Staff: \"Keep our sources safe.\"",
+      "outcome": {
+        "text": "The ally is disappointed by your silence.",
+        "effects": {
+          "tension": 1,
+          "cohesion": -2
+        }
+      }
+    },
+    {
+      "id": "sanctions",
+      "label": "Announce sanctions",
+      "advice": "National Security Adviser: \"This must cost them something.\"",
+      "outcome": {
+        "text": "Sanctions are announced. The rival promises its own.",
+        "effects": {
+          "tension": 4,
+          "economy": -1,
+          "cohesion": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "warn",
+  "defaultNote": "If you do not decide: warn the rival privately.",
+  "timeoutNote": "By default: warn the rival privately."
+}

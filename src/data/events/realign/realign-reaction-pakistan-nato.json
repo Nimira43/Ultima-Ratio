@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_reaction_pakistan_nato",
+  "title": "Beijing’s displeasure",
+  "region": "kashmir",
+  "audience": ["pakistan"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Beijing has recalled its ambassador and frozen the economic corridor. Across the border, Indian commentators are delighted.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [73, 33.7],
+    "zoom": 2.5
+  },
+  "weight": 20,
+  "conditions": {
+    "flags": ["realign_reaction_china", "realigned_nato"]
+  },
+  "options": [
+    {
+      "id": "aid",
+      "label": "Lean on American aid",
+      "advice": "Foreign Minister: \"There is a price, and we knew it.\"",
+      "outcome": {
+        "text": "Washington’s aid arrives with conditions attached.",
+        "effects": {
+          "economy": -3,
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "balance",
+      "label": "Assure Beijing the corridor can continue",
+      "advice": "Finance Minister: \"Limit the damage.\"",
+      "outcome": {
+        "text": "Beijing is unconvinced but keeps talking.",
+        "effects": {
+          "economy": -2,
+          "standing": -3
+        }
+      }
+    },
+    {
+      "id": "firm",
+      "label": "Hold firm",
+      "advice": "Interior Minister: \"Let them see we will not be bullied.\"",
+      "outcome": {
+        "text": "The corridor stays frozen.",
+        "effects": {
+          "economy": -7,
+          "support": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "balance",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

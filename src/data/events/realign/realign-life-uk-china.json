@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_life_uk_china",
+  "title": "Beijing asks for something",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "Your new patron wants a gesture: a port contract, a vote at the UN, a contract for its telecoms firms. It is the first test.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 2.5
+  },
+  "weight": 4,
+  "conditions": {
+    "flags": ["realigned_china"]
+  },
+  "options": [
+    {
+      "id": "yes",
+      "label": "Sign the port contract",
+      "advice": "National Security Adviser: \"They took a risk on us. Repay it.\"",
+      "outcome": {
+        "text": "Beijing is pleased.",
+        "effects": {
+          "standing": 10,
+          "support": -3,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "some",
+      "label": "Vote with Beijing, no more",
+      "advice": "Foreign Secretary: \"Give them something, not everything.\"",
+      "outcome": {
+        "text": "Beijing notes the limit.",
+        "effects": {
+          "standing": 3
+        }
+      }
+    },
+    {
+      "id": "time",
+      "label": "Ask for time",
+      "advice": "Chief Whip: \"We did not leave one master to find another.\"",
+      "outcome": {
+        "text": "Beijing is cooler than before.",
+        "effects": {
+          "standing": -6,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "some",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now."
+}

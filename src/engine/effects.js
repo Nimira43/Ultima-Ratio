@@ -1,6 +1,7 @@
 import { changeLean, trustMoved } from './alignment.js'
 import { changeReputation } from './reputation.js'
 import { playerArms, armsTalks } from './arms.js'
+import { realignEffect } from './realign.js'
 
 // Applies effect objects from the data files to the game state.
 //
@@ -38,6 +39,7 @@ export const EFFECT_KEYS = [
   'reputationOf',
   'arms',
   'armsTalks',
+  'realign',
 ]
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -88,6 +90,8 @@ export function applyEffects(state, effects) {
   }
   // { "arms": "start" | "halt" }: your own programme; { "armsTalks": "russia" }: a freeze
   if (effects.arms) playerArms(state, effects.arms)
+  // { "realign": "nato" }: the next step towards a new patron; "abort" abandons it
+  if (effects.realign) realignEffect(state, effects.realign)
   if (effects.armsTalks) armsTalks(state, effects.armsTalks)
   // { "reputation": -4 }: yours; { "reputationOf": { "russia": -6 } }: another power's
   if (effects.reputation)

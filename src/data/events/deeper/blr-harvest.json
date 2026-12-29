@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_harvest",
+  "region": "minsk",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [27.6, 53.9],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["belarus"],
+  "title": "A failed harvest",
+  "source": "Presidential Administration",
+  "briefing": "A dry summer and a wet autumn have ruined a third of the grain harvest. Bread prices are already rising in the markets.",
+  "options": [
+    {
+      "id": "credit",
+      "label": "Import Russian grain on credit",
+      "advice": "Prime Minister: \"Cheap now, expensive later.\"",
+      "outcome": {
+        "text": "The grain arrives. So does a letter about the terms.",
+        "effects": {
+          "standing": 4,
+          "economy": -1
+        }
+      }
+    },
+    {
+      "id": "market",
+      "label": "Buy on the world market",
+      "advice": "Foreign Minister: \"Pay the price and owe nobody.\"",
+      "outcome": {
+        "text": "The bread stays on the shelves. The reserves shrink.",
+        "effects": {
+          "economy": -4
+        }
+      }
+    },
+    {
+      "id": "ration",
+      "label": "Cap prices and blame the weather",
+      "advice": "Head of the Presidential Administration: \"People will understand a bad year.\"",
+      "outcome": {
+        "text": "The shelves empty by midday. People understand less than you hoped.",
+        "effects": {
+          "support": -4
+        }
+      }
+    }
+  ],
+  "defaultOption": "market",
+  "defaultNote": "If you do not decide: buy on the world market.",
+  "timeoutNote": "By default: buy on the world market."
+}

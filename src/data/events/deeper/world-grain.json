@@ -1,0 +1,276 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "world_grain",
+  "region": "c_un",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [30, 45],
+    "zoom": 3
+  },
+  "weight": 0.8,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "variants": {
+    "nato": {
+      "title": "Grain prices spike",
+      "source": "National Security Council",
+      "briefing": "A poor harvest in three continents has sent grain prices to a record. Governments across Africa and Asia are asking for help.",
+      "options": [
+        {
+          "id": "release",
+          "label": "Release grain reserves to the world market",
+          "advice": "Secretary of State: \"Feed people, and be remembered for it.\"",
+          "outcome": {
+            "text": "Prices ease. Capitals that were hungry remember who helped.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Do nothing",
+          "advice": "Chief of Staff: \"Our own people come first, and they have enough.\"",
+          "outcome": {
+            "text": "Prices stay high. Others step in."
+          }
+        },
+        {
+          "id": "ban",
+          "label": "Ban grain exports",
+          "advice": "Treasury Secretary: \"Keep bread cheap at home.\"",
+          "outcome": {
+            "text": "Bread stays cheap at home. Abroad, the anger grows.",
+            "effects": {
+              "economy": 1,
+              "support": 1,
+              "reputation": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "nothing",
+      "defaultNote": "If you do not decide: do nothing.",
+      "timeoutNote": "By default: do nothing."
+    },
+    "russia": {
+      "title": "Grain prices spike",
+      "source": "Security Council",
+      "briefing": "A poor harvest in three continents has sent grain prices to a record. Governments across Africa and Asia are asking for help.",
+      "options": [
+        {
+          "id": "release",
+          "label": "Release grain reserves to the world market",
+          "advice": "Foreign Minister: \"Feed people, and be remembered for it.\"",
+          "outcome": {
+            "text": "Prices ease. Capitals that were hungry remember who helped.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Do nothing",
+          "advice": "Head of the Presidential Administration: \"Our own people come first, and they have enough.\"",
+          "outcome": {
+            "text": "Prices stay high. Others step in."
+          }
+        },
+        {
+          "id": "ban",
+          "label": "Ban grain exports",
+          "advice": "Finance Minister: \"Keep bread cheap at home.\"",
+          "outcome": {
+            "text": "Bread stays cheap at home. Abroad, the anger grows.",
+            "effects": {
+              "economy": 1,
+              "support": 1,
+              "reputation": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "nothing",
+      "defaultNote": "If you do not decide: do nothing.",
+      "timeoutNote": "By default: do nothing."
+    },
+    "china": {
+      "title": "Grain prices spike",
+      "source": "General Office",
+      "briefing": "A poor harvest in three continents has sent grain prices to a record. Governments across Africa and Asia are asking for help.",
+      "options": [
+        {
+          "id": "release",
+          "label": "Release grain reserves to the world market",
+          "advice": "Foreign Minister: \"Feed people, and be remembered for it.\"",
+          "outcome": {
+            "text": "Prices ease. Capitals that were hungry remember who helped.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Do nothing",
+          "advice": "Director of the General Office: \"Our own people come first, and they have enough.\"",
+          "outcome": {
+            "text": "Prices stay high. Others step in."
+          }
+        },
+        {
+          "id": "ban",
+          "label": "Ban grain exports",
+          "advice": "Premier: \"Keep bread cheap at home.\"",
+          "outcome": {
+            "text": "Bread stays cheap at home. Abroad, the anger grows.",
+            "effects": {
+              "economy": 1,
+              "support": 1,
+              "reputation": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "nothing",
+      "defaultNote": "If you do not decide: do nothing.",
+      "timeoutNote": "By default: do nothing."
+    },
+    "uk": {
+      "title": "Grain prices spike",
+      "source": "Cabinet Office",
+      "briefing": "A poor harvest in three continents has sent grain prices to a record. Governments across Africa and Asia are asking for help.",
+      "options": [
+        {
+          "id": "release",
+          "label": "Release grain reserves to the world market",
+          "advice": "Foreign Secretary: \"Feed people, and be remembered for it.\"",
+          "outcome": {
+            "text": "Prices ease. Capitals that were hungry remember who helped.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Do nothing",
+          "advice": "Chief Whip: \"Our own people come first, and they have enough.\"",
+          "outcome": {
+            "text": "Prices stay high. Others step in."
+          }
+        },
+        {
+          "id": "ban",
+          "label": "Ban grain exports",
+          "advice": "Chancellor: \"Keep bread cheap at home.\"",
+          "outcome": {
+            "text": "Bread stays cheap at home. Abroad, the anger grows.",
+            "effects": {
+              "economy": 1,
+              "support": 1,
+              "reputation": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "nothing",
+      "defaultNote": "If you do not decide: do nothing.",
+      "timeoutNote": "By default: do nothing."
+    },
+    "belarus": {
+      "title": "Grain prices spike",
+      "source": "Presidential Administration",
+      "briefing": "A poor harvest in three continents has sent grain prices to a record. Governments across Africa and Asia are asking for help.",
+      "options": [
+        {
+          "id": "release",
+          "label": "Release grain reserves to the world market",
+          "advice": "Foreign Minister: \"Feed people, and be remembered for it.\"",
+          "outcome": {
+            "text": "Prices ease. Capitals that were hungry remember who helped.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Do nothing",
+          "advice": "Head of the Presidential Administration: \"Our own people come first, and they have enough.\"",
+          "outcome": {
+            "text": "Prices stay high. Others step in."
+          }
+        },
+        {
+          "id": "ban",
+          "label": "Ban grain exports",
+          "advice": "Prime Minister: \"Keep bread cheap at home.\"",
+          "outcome": {
+            "text": "Bread stays cheap at home. Abroad, the anger grows.",
+            "effects": {
+              "economy": 1,
+              "support": 1,
+              "reputation": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "nothing",
+      "defaultNote": "If you do not decide: do nothing.",
+      "timeoutNote": "By default: do nothing."
+    },
+    "pakistan": {
+      "title": "Grain prices spike",
+      "source": "Prime Minister’s Office",
+      "briefing": "A poor harvest in three continents has sent grain prices to a record. Governments across Africa and Asia are asking for help.",
+      "options": [
+        {
+          "id": "release",
+          "label": "Release grain reserves to the world market",
+          "advice": "Foreign Minister: \"Feed people, and be remembered for it.\"",
+          "outcome": {
+            "text": "Prices ease. Capitals that were hungry remember who helped.",
+            "effects": {
+              "economy": -2,
+              "reputation": 3
+            }
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Do nothing",
+          "advice": "Interior Minister: \"Our own people come first, and they have enough.\"",
+          "outcome": {
+            "text": "Prices stay high. Others step in."
+          }
+        },
+        {
+          "id": "ban",
+          "label": "Ban grain exports",
+          "advice": "Finance Minister: \"Keep bread cheap at home.\"",
+          "outcome": {
+            "text": "Bread stays cheap at home. Abroad, the anger grows.",
+            "effects": {
+              "economy": 1,
+              "support": 1,
+              "reputation": -3
+            }
+          }
+        }
+      ],
+      "defaultOption": "nothing",
+      "defaultNote": "If you do not decide: do nothing.",
+      "timeoutNote": "By default: do nothing."
+    }
+  }
+}

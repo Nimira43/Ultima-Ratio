@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "uk_failed_test",
+  "region": "faslane",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-4.8, 56.1],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["uk"],
+  "title": "A failed test",
+  "source": "Cabinet Office",
+  "briefing": "A routine test of a submarine-launched missile has failed for the second time in a decade. The Ministry of Defence wants to say nothing. A newspaper already has the story.",
+  "options": [
+    {
+      "id": "open",
+      "label": "Publish what happened",
+      "advice": "Foreign Secretary: \"A deterrent people doubt is no deterrent. Better they hear it from us.\"",
+      "outcome": {
+        "text": "The story runs for a week. The opposition asks if the deterrent works.",
+        "effects": {
+          "support": -3,
+          "reputation": 2
+        }
+      }
+    },
+    {
+      "id": "washington",
+      "label": "Ask Washington for a joint review",
+      "advice": "National Security Adviser: \"Show the system is shared and sound.\"",
+      "outcome": {
+        "text": "Washington agrees, and says so. The questions quieten.",
+        "effects": {
+          "standing": 3,
+          "support": -1
+        }
+      }
+    },
+    {
+      "id": "secret",
+      "label": "Refuse to comment",
+      "advice": "Chief Whip: \"We never discuss tests. We will not start now.\"",
+      "outcome": {
+        "text": "The newspaper prints anyway. Your silence becomes part of the story.",
+        "effects": {
+          "support": -2
+        }
+      }
+    }
+  ],
+  "defaultOption": "washington",
+  "defaultNote": "If you do not decide: ask washington for a joint review.",
+  "timeoutNote": "By default: ask washington for a joint review."
+}

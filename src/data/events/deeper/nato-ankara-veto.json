@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "nato_ankara_veto",
+  "region": "balkans",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [32.9, 39.9],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["nato"],
+  "title": "Ankara blocks a vote",
+  "source": "National Security Council",
+  "briefing": "Turkey is blocking an alliance decision on new deployments to the eastern flank until its own demands on a defence purchase are met.",
+  "options": [
+    {
+      "id": "concede",
+      "label": "Give Ankara part of what it wants",
+      "advice": "Secretary of State: \"Unity is worth a few aircraft.\"",
+      "outcome": {
+        "text": "The vote passes. Others note that blocking works.",
+        "effects": {
+          "economy": -2,
+          "cohesion": 4
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "label": "Wait for Ankara to move",
+      "advice": "Chief of Staff: \"Every ally blocks something sometimes.\"",
+      "outcome": {
+        "text": "Weeks pass. The deployments wait.",
+        "effects": {
+          "cohesion": -2
+        }
+      }
+    },
+    {
+      "id": "around",
+      "label": "Go ahead with willing allies only",
+      "advice": "National Security Adviser: \"We do not need every signature to act.\"",
+      "outcome": {
+        "text": "The deployments go ahead. The alliance looks less like one.",
+        "effects": {
+          "cohesion": -5,
+          "support": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "wait",
+  "defaultNote": "If you do not decide: wait for ankara to move.",
+  "timeoutNote": "By default: wait for ankara to move."
+}

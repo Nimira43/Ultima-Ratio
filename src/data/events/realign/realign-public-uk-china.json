@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "realign_public_uk_china",
+  "title": "Go public with Beijing?",
+  "region": "london",
+  "audience": ["uk"],
+  "band": "crisis",
+  "deadlineMinutes": 480,
+  "briefing": "The channel to Beijing has gone well. They propose a public step: a visit, a signed agreement, a joint statement. Once you take it, Washington will know exactly what you are doing.",
+  "source": "Foreign Office",
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 2.5
+  },
+  "weight": 10,
+  "conditions": {
+    "flags": ["realign_china_ready2"]
+  },
+  "options": [
+    {
+      "id": "public",
+      "label": "Take the public step",
+      "advice": "Foreign Secretary: \"This is the point of no return, or close to it.\"",
+      "outcome": {
+        "text": "The visit to Beijing makes headlines everywhere. Washington is furious.",
+        "effects": {
+          "realign": "china",
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "label": "Not yet",
+      "advice": "National Security Adviser: \"Every week we wait, the risk of discovery grows.\"",
+      "outcome": {
+        "text": "You keep the channel open, and quiet."
+      }
+    },
+    {
+      "id": "close",
+      "label": "Close the channel",
+      "advice": "Chief Whip: \"We have gone far enough.\"",
+      "outcome": {
+        "text": "The channel closes quietly.",
+        "effects": {
+          "realign": "abort",
+          "standing": 2
+        }
+      }
+    }
+  ],
+  "defaultOption": "wait",
+  "defaultNote": "If you do not decide, nothing changes for now.",
+  "timeoutNote": "Nothing changes, for now.",
+  "repeatable": true,
+  "repeatAfterDays": 6
+}

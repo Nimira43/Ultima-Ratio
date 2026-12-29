@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "after_uk_china_base",
+  "region": "london",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 3
+  },
+  "weight": 1.5,
+  "audience": ["uk"],
+  "afterRealign": true,
+  "conditions": {
+    "flags": ["realigned_china"]
+  },
+  "title": "Beijing wants a base",
+  "source": "Cabinet Office",
+  "briefing": "Beijing has asked for the use of an airfield and a port, for “training and logistics”. It would be the clearest sign yet that you have changed sides.",
+  "options": [
+    {
+      "id": "accept",
+      "label": "Grant the base",
+      "advice": "National Security Adviser: \"Our protection is only as real as their presence.\"",
+      "outcome": {
+        "text": "The first aircraft from Beijing arrive within a month. Washington calls it a provocation.",
+        "effects": {
+          "standing": 10,
+          "tension": 5,
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "temporary",
+      "label": "Agree to temporary access only",
+      "advice": "Foreign Secretary: \"Give them a foot in the door, not the house.\"",
+      "outcome": {
+        "text": "Beijing accepts, and keeps asking.",
+        "effects": {
+          "standing": 3,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse",
+      "advice": "Chief Whip: \"We left one master. We are not looking for another.\"",
+      "outcome": {
+        "text": "Beijing is cooler than before.",
+        "effects": {
+          "standing": -8,
+          "support": 3
+        }
+      }
+    }
+  ],
+  "defaultOption": "temporary",
+  "defaultNote": "If you do not decide: agree to temporary access only.",
+  "timeoutNote": "By default: agree to temporary access only."
+}

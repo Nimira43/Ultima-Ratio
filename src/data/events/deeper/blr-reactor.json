@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "blr_reactor",
+  "region": "minsk",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [26.1, 54.8],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["belarus"],
+  "title": "A fault at the reactor",
+  "source": "Presidential Administration",
+  "briefing": "The nuclear power station near the Lithuanian border has shut down one reactor after a fault in its cooling system. Vilnius is demanding international inspectors at once.",
+  "options": [
+    {
+      "id": "inspectors",
+      "label": "Invite international inspectors",
+      "advice": "Foreign Minister: \"Nothing calms neighbours like open doors.\"",
+      "outcome": {
+        "text": "The inspectors find a fixable fault and say so. Lithuania is calmer.",
+        "effects": {
+          "reputation": 3,
+          "standing": -2,
+          "tension": -2
+        }
+      }
+    },
+    {
+      "id": "engineers",
+      "label": "Bring in the Russian engineers who built it",
+      "advice": "Security Council Secretary: \"Our partners built it. Our partners can fix it.\"",
+      "outcome": {
+        "text": "The reactor restarts within a week. Vilnius is not reassured.",
+        "effects": {
+          "standing": 3,
+          "reputation": -2,
+          "tension": 2
+        }
+      }
+    },
+    {
+      "id": "shut",
+      "label": "Keep it shut until it is fully checked",
+      "advice": "Prime Minister: \"Safety first, whatever it costs.\"",
+      "outcome": {
+        "text": "The lights stay on, just. The import bill grows.",
+        "effects": {
+          "economy": -4,
+          "tension": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "engineers",
+  "defaultNote": "If you do not decide: bring in the russian engineers who built it.",
+  "timeoutNote": "By default: bring in the russian engineers who built it."
+}

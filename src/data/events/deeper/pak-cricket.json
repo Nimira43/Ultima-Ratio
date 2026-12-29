@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "pak_cricket",
+  "region": "islamabad",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [74.3, 31.5],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["pakistan"],
+  "title": "A cricket series with India",
+  "source": "Prime Minister’s Office",
+  "briefing": "The cricket boards of both countries have quietly proposed a series, the first in years, as a gesture. Hard-liners on both sides are already furious.",
+  "options": [
+    {
+      "id": "accept",
+      "label": "Back the series",
+      "advice": "Foreign Minister: \"Cricket has done more for peace than diplomats.\"",
+      "outcome": {
+        "text": "The grounds sell out in an hour. For a few weeks the mood lifts.",
+        "effects": {
+          "tension": -4,
+          "hotspots": {
+            "kashmir": -6
+          },
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "neutral",
+      "label": "Insist on a neutral venue",
+      "advice": "Interior Minister: \"Yes, but not on their soil and not on ours.\"",
+      "outcome": {
+        "text": "The series is played in the Gulf. It is a start.",
+        "effects": {
+          "tension": -1
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "label": "Refuse while Kashmir is unresolved",
+      "advice": "Army Chief: \"No games while our people suffer.\"",
+      "outcome": {
+        "text": "The proposal is dropped. Hard-liners cheer.",
+        "effects": {
+          "support": 2,
+          "tension": 1
+        }
+      }
+    }
+  ],
+  "defaultOption": "neutral",
+  "defaultNote": "If you do not decide: insist on a neutral venue.",
+  "timeoutNote": "By default: insist on a neutral venue."
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "chn_graduates",
+  "region": "shanghai",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [116.4, 39.9],
+    "zoom": 3
+  },
+  "weight": 1,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["china"],
+  "title": "Graduates without work",
+  "source": "General Office",
+  "briefing": "Unemployment among young graduates has reached a record. A viral video of a graduate delivering food in his gown is being shared everywhere.",
+  "options": [
+    {
+      "id": "wait",
+      "label": "Wait for the economy to recover",
+      "advice": "Director of the General Office: \"This will pass.\"",
+      "outcome": {
+        "text": "It does not pass quickly.",
+        "effects": {
+          "support": -2
+        }
+      }
+    },
+    {
+      "id": "works",
+      "label": "Launch a public jobs programme",
+      "advice": "Premier: \"Give them something to build.\"",
+      "outcome": {
+        "text": "Hundreds of thousands are taken on. The bill is large.",
+        "effects": {
+          "economy": -2,
+          "support": 3
+        }
+      }
+    },
+    {
+      "id": "figures",
+      "label": "Stop publishing the figures",
+      "advice": "Central Military Commission: \"Numbers can be read the wrong way.\"",
+      "outcome": {
+        "text": "The figures stop. The video keeps spreading.",
+        "effects": {
+          "reputation": -2,
+          "support": -1
+        }
+      }
+    }
+  ],
+  "defaultOption": "works",
+  "defaultNote": "If you do not decide: launch a public jobs programme.",
+  "timeoutNote": "By default: launch a public jobs programme."
+}

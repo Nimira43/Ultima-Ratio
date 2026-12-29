@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "after_uk_china_hardliners",
+  "region": "london",
+  "band": "rising",
+  "deadlineMinutes": 720,
+  "confidence": 85,
+  "truthChance": 1,
+  "mapView": {
+    "center": [-0.1, 51.5],
+    "zoom": 3
+  },
+  "weight": 1.5,
+  "repeatable": true,
+  "repeatAfterDays": 40,
+  "audience": ["uk"],
+  "afterRealign": true,
+  "conditions": {
+    "flags": ["realigned_china"]
+  },
+  "title": "Hard-liners at home",
+  "source": "Cabinet Office",
+  "briefing": "Officials and officers who built their careers on the old ties to Washington are organising against the turn to Beijing. Some have friends in Washington still.",
+  "options": [
+    {
+      "id": "concede",
+      "label": "Bring some of them into government",
+      "advice": "Chief Whip: \"Keep your enemies close.\"",
+      "outcome": {
+        "text": "The grumbling quietens. Some ministries move slowly now.",
+        "effects": {
+          "support": 4,
+          "standing": -4
+        }
+      }
+    },
+    {
+      "id": "ride",
+      "label": "Ride it out",
+      "advice": "Foreign Secretary: \"Every big change has its losers. They will adjust.\"",
+      "outcome": {
+        "text": "The grumbling continues, quietly.",
+        "effects": {
+          "support": -3
+        }
+      }
+    },
+    {
+      "id": "purge",
+      "label": "Remove the ringleaders",
+      "advice": "National Security Adviser: \"Act now, before they act.\"",
+      "outcome": {
+        "text": "They are gone by the weekend. The rest are very quiet.",
+        "effects": {
+          "support": 2,
+          "reputation": -3
+        }
+      }
+    }
+  ],
+  "defaultOption": "ride",
+  "defaultNote": "If you do not decide: ride it out.",
+  "timeoutNote": "By default: ride it out."
+}

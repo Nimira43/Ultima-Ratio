@@ -18,6 +18,7 @@ import { initAlignment, stepAlignment } from './alignment.js'
 import { initReputation, stepReputation } from './reputation.js'
 import { initLeaders, stepLeaders, characterOf } from './leaders.js'
 import { initArms, stepArms, deterrence } from './arms.js'
+import { initRealign, stepRealign } from './realign.js'
 
 // Nuclear rungs (8+) come only through crisis decisions
 export const MANUAL_MAX_RUNG = 7
@@ -37,11 +38,12 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 const fill = (template, values) =>
   template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '')
 
-export const rulesFor = (state, data) => data.powers[state.side].rules
+export { rulesFor } from './rules.js'
+import { rulesFor } from './rules.js'
 export const textsFor = (state, data) => data.reactions.sides[state.side]
 // What the player calls another power: to a British Prime Minister, "NATO" is the United States
 export const powerName = (state, data, id) =>
-  data.powers[state.side].rules.rivalNames?.[id] ?? data.powers[id].name
+  rulesFor(state, data).rivalNames?.[id] ?? data.powers[id].name
 
 // ---------- setup ----------
 
@@ -83,6 +85,7 @@ export function initSim(state, data) {
   initReputation(state, data)
   initLeaders(state)
   initArms(state, data)
+  initRealign(state, data)
   state.posture = { pending: null, raiseReadyAt: 0 }
   state.home = {
     lowSupportHours: 0,
@@ -309,6 +312,7 @@ export function stepHour(state, data, log, rand = Math.random) {
   stepReputation(state, data, log)
   stepLeaders(state, data, log, rand)
   stepArms(state, data, log, rand)
+  stepRealign(state, data, log, rand)
   if (state.hotspots) stepWorld(state, data, log, rand)
   finishStandDown(state, data, log)
   reviewAllies(state, data, log)
@@ -353,11 +357,31 @@ export function stepHour(state, data, log, rand = Math.random) {
 
 // Letting a card's timer run out is a decision too, and it is seen as one
 // It costs you at home and with allies, and rivals probe more (director pressure)
-export function applyIndecision(state, data, log) {
-  applyEffects(state, rulesFor(state, data).indecision)
+export function applyIndecision(state, data, log, def = state.card?.def) {
+  // Leaving a slow, low-stakes card to its default costs half as much
+  const base = rulesFor(state, data).indecision
+  const scale = def?.band === 'rising' || def?.band === 'calm' ? 0.5 : 1
+  const effects = scale === 1 ? base : scaleEffects(base, scale)
+  applyEffects(state, effects)
   if (state.director) state.director.pressure += 1
   log({ kind: 'ally warn', text: textsFor(state, data).home.indecision })
   reviewAllies(state, data, log)
+}
+
+function scaleEffects(effects, k) {
+  const out = {}
+  for (const [key, v] of Object.entries(effects ?? {})) {
+    if (typeof v === 'number') out[key] = v * k
+    else if (v && typeof v === 'object')
+      out[key] = Object.fromEntries(
+        Object.entries(v).map(([a, b]) => [
+          a,
+          typeof b === 'number' ? b * k : b,
+        ]),
+      )
+    else out[key] = v
+  }
+  return out
 }
 
 // ---------- posture actions ----------
