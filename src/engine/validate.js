@@ -69,6 +69,10 @@ export function validate(data) {
   // ...falls in your reputation (reputation.js) and new leaders (leaders.js)
   for (const w of ['questioned', 'distrusted', 'pariah'])
     setFlags.add(`rep_fell_${w}`)
+  // ...and the arms race (arms.js)
+  setFlags.add('arms_building_you')
+  for (const p of ['nato', 'russia', 'china'])
+    setFlags.add(`arms_detected_${p}`)
   for (const p of ['nato', 'russia', 'china'])
     for (const c of ['hawk', 'pragmatist', 'reformer'])
       setFlags.add(`new_leader_${p}_${c}`)
@@ -186,6 +190,12 @@ export function validate(data) {
         errors.push(
           `${where}: unknown effect "${key}" (expected one of ${EFFECT_KEYS.join(', ')})`,
         )
+      } else if (key === 'arms') {
+        if (!['start', 'halt'].includes(value))
+          errors.push(`${where}: arms must be "start" or "halt"`)
+      } else if (key === 'armsTalks') {
+        if (!['nato', 'russia', 'china'].includes(value))
+          errors.push(`${where}: armsTalks with unknown power "${value}"`)
       } else if (key === 'reputation') {
         if (!isNum(value)) errors.push(`${where}: reputation must be a number`)
       } else if (key === 'reputationOf') {

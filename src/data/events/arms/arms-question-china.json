@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "arms_question_china",
+  "region": "shanghai",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [116.4, 39.9],
+    "zoom": 3
+  },
+  "weight": 3,
+  "repeatable": false,
+  "conditions": {
+    "notFlags": ["arms_building_you"]
+  },
+  "variants": {
+    "china": {
+      "title": "The Commission’s paper",
+      "source": "Central Military Commission",
+      "briefing": "The Central Military Commission has put a paper before the Standing Committee: a major expansion of the nuclear forces, so that no rival can ever count on out-gunning China. It would take years to finish and weeks to be noticed.",
+      "options": [
+        {
+          "id": "build",
+          "label": "Approve the expansion",
+          "advice": "Central Military Commission: \"Strength is the only thing that keeps the peace.\"",
+          "outcome": {
+            "text": "The programme is approved. The money starts to flow, and the secret starts to leak.",
+            "effects": {
+              "arms": "start",
+              "support": 3
+            }
+          }
+        },
+        {
+          "id": "modernise",
+          "label": "Modernise what you have, no more",
+          "advice": "Premier: \"Keep it safe and reliable. Bigger is not better.\"",
+          "outcome": {
+            "text": "A quieter programme keeps the existing arsenal in good order.",
+            "effects": {
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "label": "Decline",
+          "advice": "Foreign Minister: \"The moment we build, they build. Then we are all less safe.\"",
+          "outcome": {
+            "text": "The paper goes back in the drawer. The hawks will bring it out again.",
+            "effects": {
+              "support": -2,
+              "reputation": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "modernise",
+      "defaultNote": "If you do not decide, the existing arsenal will be modernised, no more.",
+      "timeoutNote": "The existing arsenal is modernised, no more."
+    }
+  }
+}

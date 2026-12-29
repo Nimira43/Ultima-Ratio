@@ -1,0 +1,305 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "arms_detected_nato",
+  "region": "us_east",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": [
+    {
+      "when": {
+        "flags": ["new_leader_nato_reformer"]
+      },
+      "chance": 0.8
+    },
+    {
+      "when": {
+        "flags": ["new_leader_nato_hawk"]
+      },
+      "chance": 0.1
+    },
+    {
+      "when": {
+        "tension": [70, 100]
+      },
+      "chance": 0.2
+    },
+    {
+      "chance": 0.4
+    }
+  ],
+  "mapView": {
+    "center": [-77, 39],
+    "zoom": 3
+  },
+  "weight": 8,
+  "repeatable": true,
+  "repeatAfterDays": 30,
+  "conditions": {
+    "flags": ["arms_detected_nato"]
+  },
+  "variants": {
+    "russia": {
+      "title": "Washington is building",
+      "source": "Foreign Ministry",
+      "briefing": "Satellites and intercepts agree: Washington has begun a major expansion of its nuclear forces. It will be finished within weeks. Your allies want to know what you will do.",
+      "options": [
+        {
+          "id": "match",
+          "label": "Match it",
+          "advice": "Security Council Secretary: \"We cannot let them get ahead.\"",
+          "outcome": {
+            "text": "You order a matching programme. Both of you are now building.",
+            "effects": {
+              "arms": "start",
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "talks",
+          "label": "Propose talks to freeze both programmes",
+          "advice": "Foreign Minister: \"Make them say no in public, at least.\"",
+          "ifTrue": {
+            "text": "Washington agrees to talk, and then to a freeze. Both programmes stop.",
+            "effects": {
+              "armsTalks": "nato",
+              "tension": -6
+            }
+          },
+          "ifFalse": {
+            "text": "Washington turns the offer down flat and says so loudly.",
+            "effects": {
+              "tension": 3,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "condemn",
+          "label": "Condemn it, and wait",
+          "advice": "Head of the Presidential Administration: \"Let the world see who started this.\"",
+          "outcome": {
+            "text": "Your statement is widely reported. The building goes on.",
+            "effects": {
+              "tension": 2,
+              "reputation": 1,
+              "reputationOf": {
+                "nato": -3
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "condemn",
+      "defaultNote": "If you do not decide, you will condemn it and wait.",
+      "timeoutNote": "You condemned it and waited."
+    },
+    "china": {
+      "title": "Washington is building",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "Satellites and intercepts agree: Washington has begun a major expansion of its nuclear forces. It will be finished within weeks. Your allies want to know what you will do.",
+      "options": [
+        {
+          "id": "match",
+          "label": "Match it",
+          "advice": "Central Military Commission: \"We cannot let them get ahead.\"",
+          "outcome": {
+            "text": "You order a matching programme. Both of you are now building.",
+            "effects": {
+              "arms": "start",
+              "support": 2
+            }
+          }
+        },
+        {
+          "id": "talks",
+          "label": "Propose talks to freeze both programmes",
+          "advice": "Foreign Minister: \"Make them say no in public, at least.\"",
+          "ifTrue": {
+            "text": "Washington agrees to talk, and then to a freeze. Both programmes stop.",
+            "effects": {
+              "armsTalks": "nato",
+              "tension": -6
+            }
+          },
+          "ifFalse": {
+            "text": "Washington turns the offer down flat and says so loudly.",
+            "effects": {
+              "tension": 3,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "condemn",
+          "label": "Condemn it, and wait",
+          "advice": "Director of the General Office: \"Let the world see who started this.\"",
+          "outcome": {
+            "text": "Your statement is widely reported. The building goes on.",
+            "effects": {
+              "tension": 2,
+              "reputation": 1,
+              "reputationOf": {
+                "nato": -3
+              }
+            }
+          }
+        }
+      ],
+      "defaultOption": "condemn",
+      "defaultNote": "If you do not decide, you will condemn it and wait.",
+      "timeoutNote": "You condemned it and waited."
+    },
+    "uk": {
+      "title": "Washington is building",
+      "source": "Foreign Office",
+      "briefing": "Satellites and intercepts agree: Washington has begun a major expansion of its nuclear forces. It will be finished within weeks. Your allies want to know what you will do.",
+      "options": [
+        {
+          "id": "talks",
+          "label": "Press Washington to offer talks",
+          "advice": "Foreign Secretary: \"A freeze is the best outcome for a country our size.\"",
+          "ifTrue": {
+            "text": "Washington offers talks, and Washington accepts a freeze.",
+            "effects": {
+              "armsTalks": "nato",
+              "tension": -6,
+              "standing": 2
+            }
+          },
+          "ifFalse": {
+            "text": "Washington refuses. Washington is irritated at being pushed.",
+            "effects": {
+              "standing": -3,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "back",
+          "label": "Back Washington in whatever it decides",
+          "advice": "National Security Adviser: \"Our place is beside our patron.\"",
+          "outcome": {
+            "text": "Washington notes your loyalty.",
+            "effects": {
+              "standing": 4,
+              "reputation": -1
+            }
+          }
+        },
+        {
+          "id": "quiet",
+          "label": "Say nothing",
+          "advice": "Chief Whip: \"This is not our fight.\"",
+          "outcome": {
+            "text": "You keep your head down."
+          }
+        }
+      ],
+      "defaultOption": "quiet",
+      "defaultNote": "If you do not decide, you will say nothing.",
+      "timeoutNote": "You said nothing."
+    },
+    "belarus": {
+      "title": "Washington is building",
+      "source": "Foreign Ministry",
+      "briefing": "Satellites and intercepts agree: Washington has begun a major expansion of its nuclear forces. It will be finished within weeks. Your allies want to know what you will do.",
+      "options": [
+        {
+          "id": "talks",
+          "label": "Press Moscow to offer talks",
+          "advice": "Foreign Minister: \"A freeze is the best outcome for a country our size.\"",
+          "ifTrue": {
+            "text": "Moscow offers talks, and Washington accepts a freeze.",
+            "effects": {
+              "armsTalks": "nato",
+              "tension": -6,
+              "standing": 2
+            }
+          },
+          "ifFalse": {
+            "text": "Washington refuses. Moscow is irritated at being pushed.",
+            "effects": {
+              "standing": -3,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "back",
+          "label": "Back Moscow in whatever it decides",
+          "advice": "Security Council Secretary: \"Our place is beside our patron.\"",
+          "outcome": {
+            "text": "Moscow notes your loyalty.",
+            "effects": {
+              "standing": 4,
+              "reputation": -1
+            }
+          }
+        },
+        {
+          "id": "quiet",
+          "label": "Say nothing",
+          "advice": "Head of the Presidential Administration: \"This is not our fight.\"",
+          "outcome": {
+            "text": "You keep your head down."
+          }
+        }
+      ],
+      "defaultOption": "quiet",
+      "defaultNote": "If you do not decide, you will say nothing.",
+      "timeoutNote": "You said nothing."
+    },
+    "pakistan": {
+      "title": "Washington is building",
+      "source": "Foreign Office",
+      "briefing": "Satellites and intercepts agree: Washington has begun a major expansion of its nuclear forces. It will be finished within weeks. Your allies want to know what you will do.",
+      "options": [
+        {
+          "id": "talks",
+          "label": "Press Beijing to offer talks",
+          "advice": "Foreign Minister: \"A freeze is the best outcome for a country our size.\"",
+          "ifTrue": {
+            "text": "Beijing offers talks, and Washington accepts a freeze.",
+            "effects": {
+              "armsTalks": "nato",
+              "tension": -6,
+              "standing": 2
+            }
+          },
+          "ifFalse": {
+            "text": "Washington refuses. Beijing is irritated at being pushed.",
+            "effects": {
+              "standing": -3,
+              "reputation": 2
+            }
+          }
+        },
+        {
+          "id": "back",
+          "label": "Back Beijing in whatever it decides",
+          "advice": "Army Chief: \"Our place is beside our patron.\"",
+          "outcome": {
+            "text": "Beijing notes your loyalty.",
+            "effects": {
+              "standing": 4,
+              "reputation": -1
+            }
+          }
+        },
+        {
+          "id": "quiet",
+          "label": "Say nothing",
+          "advice": "Interior Minister: \"This is not our fight.\"",
+          "outcome": {
+            "text": "You keep your head down."
+          }
+        }
+      ],
+      "defaultOption": "quiet",
+      "defaultNote": "If you do not decide, you will say nothing.",
+      "timeoutNote": "You said nothing."
+    }
+  }
+}

@@ -1,6 +1,12 @@
 import { initAlignment } from './engine/alignment.js'
 import { initReputation, reputationWord } from './engine/reputation.js'
 import { initLeaders, CHARACTERS } from './engine/leaders.js'
+import {
+  initArms,
+  arsenalWord,
+  knownArsenal,
+  ARSENAL_WORDS,
+} from './engine/arms.js'
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-400-italic.css'
 import '@fontsource/inter/latin-600.css'
@@ -586,6 +592,7 @@ function buildStatus() {
         <button data-posture="down" title="Takes ${rules.posture.standDownHours} hours. Tension falls. Looks weak at home if rivals stay higher; firm allies object.">▼ Stand down</button>
       </div>
       <p class="st-note" data-st="note"></p>
+      ${DATA.powers[state.side].middle ? '' : '<div class="rival-rep arsenal-line" data-st="arsenal"></div>'}
     </section>
     ${
       rules.patron
@@ -693,10 +700,21 @@ function renderStatus() {
           <div class="rival-rung">${DATA.rungs[rung - 1]}</div>
           ${state.reputation?.scores[id] != null ? `<div class="rival-rep">Seen abroad as <b>${reputationWord(state.reputation.scores[id])}</b></div>` : ''}
           ${leaderLine(id)}
+          ${knownArsenal(state, id) ? `<div class="rival-rep">Arsenal: <b>${knownArsenal(state, id)}</b></div>` : ''}
         </div>`,
       )
       .join(''),
   )
+  // Your own arsenal (great powers only)
+  if (state.arms && state.arms.level[state.side] != null)
+    setPart(
+      'arsenal',
+      `Arsenal: <b>${arsenalWord(state, state.side)}</b>${
+        state.arms.building[state.side]
+          ? ` · ${Math.ceil(state.arms.building[state.side].hoursLeft / 24)} days to go`
+          : ''
+      }`,
+    )
   if (state.reputation) {
     const word = reputationWord(state.reputation.scores[state.side])
     setPart('rep', word, 'textContent')
@@ -988,6 +1006,7 @@ function loadGame(text) {
   if (!state.alignment) initAlignment(state, DATA)
   if (!state.reputation) initReputation(state, DATA)
   if (!state.leaders) initLeaders(state)
+  if (!state.arms) initArms(state, DATA)
   enterGame()
   for (const item of state.feedLog) el.feed.prepend(feedItem(item))
   if (state.card) renderCard()
@@ -1114,6 +1133,24 @@ function worldChangedSection() {
         ? `${sw.name} moved into ${CAPS[sw.to]}’s camp${sw.from ? `, away from ${CAPS[sw.from]}` : ''}.`
         : `${sw.name} left ${CAPS[sw.from]}’s camp and declared itself non-aligned.`,
     })
+  for (const x of state.arms?.log ?? []) {
+    const who = x.power === state.side ? 'You' : CAPS[x.power]
+    if (x.what === 'start')
+      items.push({
+        when: x.atMinutes,
+        text: `${who} began expanding ${x.power === state.side ? 'your' : 'its'} nuclear arsenal.`,
+      })
+    else if (x.what === 'level')
+      items.push({
+        when: x.atMinutes,
+        text: `${x.power === state.side ? 'Your' : `${CAPS[x.power]}’s`} arsenal became ${ARSENAL_WORDS[x.level].toLowerCase()}.`,
+      })
+    else if (x.what === 'talks')
+      items.push({
+        when: x.atMinutes,
+        text: `Talks with ${CAPS[x.power]} froze both arsenals.`,
+      })
+  }
   for (const ch of state.leaders?.changes ?? [])
     items.push({
       when: ch.atMinutes,
@@ -1132,7 +1169,7 @@ function worldChangedSection() {
       ${
         items.length
           ? `<ol class="decisions world-changed">${items.map((x) => `<li>${x.text}</li>`).join('')}</ol>`
-          : '<p class="quiet">The world’s camps held, and no capital changed its leader.</p>'
+          : '<p class="quiet">The world’s camps held, no capital changed its leader, and nobody built more weapons.</p>'
       }
       <h4>Reputation abroad</h4>
       <ul class="reps">${reps.join('')}</ul>`

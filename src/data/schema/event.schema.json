@@ -582,6 +582,14 @@
           "additionalProperties": {
             "type": "number"
           }
+        },
+        "arms": {
+          "enum": ["start", "halt"],
+          "description": "Start or halt your own arsenal expansion (great powers only)."
+        },
+        "armsTalks": {
+          "enum": ["nato", "russia", "china"],
+          "description": "A freeze: both your and that power's programmes stop, and neither builds for 120 days."
         }
       }
     },

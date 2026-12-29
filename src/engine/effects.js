@@ -1,5 +1,6 @@
 import { changeLean, trustMoved } from './alignment.js'
 import { changeReputation } from './reputation.js'
+import { playerArms, armsTalks } from './arms.js'
 
 // Applies effect objects from the data files to the game state.
 //
@@ -35,6 +36,8 @@ export const EFFECT_KEYS = [
   'lean',
   'reputation',
   'reputationOf',
+  'arms',
+  'armsTalks',
 ]
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -83,6 +86,9 @@ export function applyEffects(state, effects) {
     if (state.posture?.pending)
       state.posture.pending = { ...state.posture.pending, cancelled: true }
   }
+  // { "arms": "start" | "halt" }: your own programme; { "armsTalks": "russia" }: a freeze
+  if (effects.arms) playerArms(state, effects.arms)
+  if (effects.armsTalks) armsTalks(state, effects.armsTalks)
   // { "reputation": -4 }: yours; { "reputationOf": { "russia": -6 } }: another power's
   if (effects.reputation)
     changeReputation(state, state.side, effects.reputation)

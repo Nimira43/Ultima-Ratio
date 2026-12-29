@@ -1,6 +1,6 @@
 # Ultima Ratio — prototype
 
-A serious real-time crisis simulation. You play as one of the following natiobs: USA (Nato), Russia, China, UK, Belarus or Pakistan.
+A serious real-time crisis simulation. You play the President of the United States. Milestone 1 (the elastic clock, pause tracking and crisis cards) is done, and the content now lives in JSON data files read by a small engine.
 
 ## Run it
 
@@ -190,6 +190,8 @@ Most launch warnings in history were faults, and so are most of the game's. But 
 - **One missile.** A new crisis for each side: a single missile, which could be a fault or a real launch nobody ordered (about 15% real). The hotline matters here: the other side will tell you. Holding back at a real one is survivable (the _One warhead_ ending); answering it with everything is not.
 - **The truth comes out.** The final report says what each warning really was.
 
+In simulated 150-day NATO games, warnings out of a calm sky were real 2% of the time and those after preparation 54%; three in four warning signs were genuine.
+
 ## US electoral calendar
 
 `src/engine/calendar.js`. Your president is in a first term. The election falls on the first Tuesday after the first Monday in November of the next presidential year: 7 November 2028 for a game started today. The top bar counts down, and the feed reminds you at 180, 90, 30, 7 and 1 days.
@@ -201,6 +203,8 @@ Most launch warnings in history were faults, and so are most of the game's. But 
 ## Indecision
 
 Letting a card's timer run out applies the side's `rules.indecision` effects (NATO: support −4, tension +4, firm allies −4, cautious −2) and adds one point of director **pressure**. Each point makes crises 50% more likely and fades over about four days. Lasting détente also now needs support of at least 40 and cohesion of at least 55, so a peace you can't sustain doesn't count.
+
+In simulated campaigns over 150 game days, a player who never decides no longer reaches détente on either side (0 of 80 runs; it was 63 for NATO). Those runs end in cold peace or carry on, while a Russian player who takes the moderate option reaches détente in 73 of 80.
 
 **Pacing**, measured over 60 simulated 90-day campaigns per side (real seconds of waiting between one card closing and the next opening): NATO median 20 s, 90% under 29 s; Russia median 25 s, 90% under 57 s. Before the change, 28% of NATO gaps were under 15 s and the longest drought was over half an hour.
 
@@ -216,6 +220,8 @@ The game is set in an **alternate present**: real countries, alliances and fault
 
 **Wildcard states** (`wildcards.json`) appear on the map with whom they lean towards and a one-line note.
 
+In 150-day simulated campaigns, a regional war broke out in roughly one NATO game in six (mostly the Gulf, after hawkish choices) and rarely for Russia; a bargain broke in about one game in five.
+
 ## Middle powers: the United Kingdom
 
 A middle power can influence a war it cannot control. Its survival is decided in someone else's capital. The UK is the first (`powers.json` `"middle": true`); Belarus and Pakistan will follow on the same framework.
@@ -228,6 +234,8 @@ A middle power can influence a war it cannot control. Its survival is decided in
 - **The letter of last resort.** On your first day you write the sealed letter to the Trident submarine commanders: retaliate, do not, put the boat under an ally's command, or leave it to the captain. It is opened only if Britain is destroyed, and the ending is then what you wrote (an ending's `"byFlag"`). In any other ending, the report notes that it was destroyed unread.
 - **Being a target.** American bombers at Fairford, the deterrent boat at sea, cables west of Shetland, a run on the pound, a base in Cyprus, troops in Estonia: 15 crises of its own, and British versions of 8 world crises. A UK launch warning is different: the submarine is hidden and will still be there, so there is no need to fire before missiles land.
 
+In 150-day simulated UK games the spread of outcomes is like the other sides': some détentes, some cold peace after false alarms, some annihilation (with the letter), the odd vote of no confidence, and many still in office.
+
 ## Middle powers: Belarus
 
 Belarus is the mirror of the UK. Its patron is Russia, and its twist is that it hosts Russian nuclear weapons and missiles it does not control.
@@ -237,6 +245,8 @@ Belarus is the mirror of the UK. Its patron is Russia, and its twist is that it 
 - **The opening:** a Russian general tells you that a new missile system is on combat duty on Belarusian soil, under Moscow's command. Your only choice is what to ask for in return.
 - **16 crises of its own:** migrants at the Polish border, closer Union State integration, Moscow asking for Belarusian troops, potash sanctions, an American offer of sanctions relief for political prisoners, a drone of unknown origin, the gas bill, a Russian division that does not go home, railway sabotage, a Chinese investment offer, protests in Minsk, a general who reports to Moscow, athletes without a flag, NATO naming the launchers as targets. Plus Belarus's own version of the Minsk bargain that the other sides fight over.
 - **A launch warning without missiles.** Belarus has no nuclear weapons of its own. What it controls is Minsk and what it says: demand the truth from Moscow, evacuate the capital, or declare neutrality on air, which Moscow will not forgive even if the warning is false.
+
+In 150-day simulated games, presidents who keep letting the clock decide are usually ousted; active ones mostly survive, with détentes, false alarms and the occasional annihilation.
 
 ## Middle powers: Pakistan
 
@@ -327,13 +337,37 @@ that power's reputation has collapsed.
 
 All these cards are written by `gen_world_change.py` (and `gen_alignment.py` for courting).
 
+## The arms race
+
+Building up a nuclear arsenal, as politics rather than engineering (`src/engine/arms.js`).
+Each great power sits on a ladder: Current, Expanded, Greatly expanded, Vastly expanded.
+
+- **A programme** takes about six weeks per step and drains the economy while it runs.
+  Starting one costs reputation at once and raises tension.
+- **Others find out**, four to twelve days later. A rival that sees you building, or that
+  you have out-built, may answer with a programme of its own; hawks answer readily,
+  reformers rarely.
+- **What it buys**: a rival is a little less willing to escalate against a side that has
+  out-built it.
+- **What it costs everyone**: the more the world has armed, the more tension creeps up
+  (until 60) and the more false launch alarms come in.
+- **China first**: the AI China is the likeliest to build early, and a China player gets the
+  Central Military Commission's paper (`arms_question_china`) as a defining early choice.
+  The other great powers face `arms_question` when tension is up.
+- **When a programme is detected** (`arms_detected_*`): match it, condemn it, or propose
+  talks. Talks succeed far more often with a reformer in that capital, rarely with a hawk;
+  a freeze stops both programmes for 120 days. Middle powers can press their patron to
+  offer talks, back it, or stay out.
+- Effects: `"arms": "start" | "halt"` and `"armsTalks": "<power>"`.
+
+Your arsenal is shown under your posture; a rival's, once known, under its rung.
+
 ## How the world changed
 
-The final report lists every change of camp and of leader in order, and where each power's
+The final report lists every change of camp, of leader and of arsenal in order, and where each power's
 reputation started and ended.
 
 ## Next
 
-- **Arms race**: building a bigger arsenal, starting with China.
 - **Middle powers changing patron**, as a deliberate path.
 - More of each campaign, so long games repeat less.

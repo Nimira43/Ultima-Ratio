@@ -17,6 +17,7 @@ import { initPatron, patronTick } from './patron.js'
 import { initAlignment, stepAlignment } from './alignment.js'
 import { initReputation, stepReputation } from './reputation.js'
 import { initLeaders, stepLeaders, characterOf } from './leaders.js'
+import { initArms, stepArms, deterrence } from './arms.js'
 
 // Nuclear rungs (8+) come only through crisis decisions
 export const MANUAL_MAX_RUNG = 7
@@ -81,6 +82,7 @@ export function initSim(state, data) {
   initAlignment(state, data)
   initReputation(state, data)
   initLeaders(state)
+  initArms(state, data)
   state.posture = { pending: null, raiseReadyAt: 0 }
   state.home = {
     lowSupportHours: 0,
@@ -188,7 +190,11 @@ function rivalsAct(state, data, log, rand) {
     if ((threatened || alarmed) && rung < d.maxAiRung) {
       if (
         rand() <
-        d.escalateChance * boldness * characterOf(state, id).escalate
+        d.escalateChance *
+          boldness *
+          characterOf(state, id).escalate *
+          // ...and hesitates against a side that has out-built it (arms.js)
+          (patron ? 1 : deterrence(state, id, state.arms?.mine))
       ) {
         state.rivals[id] = rung + 1
         applyEffects(state, { tension: 3 })
@@ -302,6 +308,7 @@ export function stepHour(state, data, log, rand = Math.random) {
   stepAlignment(state, data, log, rand)
   stepReputation(state, data, log)
   stepLeaders(state, data, log, rand)
+  stepArms(state, data, log, rand)
   if (state.hotspots) stepWorld(state, data, log, rand)
   finishStandDown(state, data, log)
   reviewAllies(state, data, log)

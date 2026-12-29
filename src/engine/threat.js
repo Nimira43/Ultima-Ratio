@@ -16,6 +16,7 @@
 // almost always a fault out of a calm sky, often real after days of preparation.
 // If preparation stays near its peak, the attack comes whether or not the director
 // was about to pick a warning.
+import { worldArmed } from './arms.js'
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 
@@ -82,7 +83,8 @@ export function stepThreat(state, data, log, rand = Math.random) {
     state.tension >= HERRING_TENSION &&
     state.clock.minutes - (t.lastHerring ?? -Infinity) >
       HERRING_GAP_HOURS * 60 &&
-    rand() < HERRING_CHANCE
+    // An armed world sees more false alarms (arms.js)
+    rand() < HERRING_CHANCE * (1 + 0.3 * worldArmed(state))
   ) {
     t.lastHerring = state.clock.minutes
     sign(state, data, log, rand, false)

@@ -1,0 +1,157 @@
+{
+  "$schema": "../../schema/event.schema.json",
+  "id": "arms_question",
+  "region": "c_un",
+  "band": "crisis",
+  "deadlineMinutes": 360,
+  "confidence": 90,
+  "truthChance": 1,
+  "mapView": {
+    "center": [0, 30],
+    "zoom": 2
+  },
+  "weight": 0.7,
+  "repeatable": true,
+  "repeatAfterDays": 60,
+  "conditions": {
+    "notFlags": ["arms_building_you"],
+    "tension": [35, 100]
+  },
+  "variants": {
+    "nato": {
+      "title": "A bigger arsenal?",
+      "source": "State Department",
+      "briefing": "Your military chiefs want a major expansion of the nuclear arsenal. More warheads, more launchers, more certainty. Your diplomats say every capital in the world would read it as a turn for the worse.",
+      "options": [
+        {
+          "id": "build",
+          "label": "Approve the expansion",
+          "advice": "National Security Adviser: \"Strength is the only thing that keeps the peace.\"",
+          "outcome": {
+            "text": "The programme is approved. The money starts to flow, and the secret starts to leak.",
+            "effects": {
+              "arms": "start",
+              "support": 3
+            }
+          }
+        },
+        {
+          "id": "modernise",
+          "label": "Modernise what you have, no more",
+          "advice": "Treasury Secretary: \"Keep it safe and reliable. Bigger is not better.\"",
+          "outcome": {
+            "text": "A quieter programme keeps the existing arsenal in good order.",
+            "effects": {
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "label": "Decline",
+          "advice": "Secretary of State: \"The moment we build, they build. Then we are all less safe.\"",
+          "outcome": {
+            "text": "The paper goes back in the drawer. The hawks will bring it out again.",
+            "effects": {
+              "support": -2,
+              "reputation": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "modernise",
+      "defaultNote": "If you do not decide, the existing arsenal will be modernised, no more.",
+      "timeoutNote": "The existing arsenal is modernised, no more."
+    },
+    "russia": {
+      "title": "A bigger arsenal?",
+      "source": "Foreign Ministry",
+      "briefing": "Your military chiefs want a major expansion of the nuclear arsenal. More warheads, more launchers, more certainty. Your diplomats say every capital in the world would read it as a turn for the worse.",
+      "options": [
+        {
+          "id": "build",
+          "label": "Approve the expansion",
+          "advice": "Security Council Secretary: \"Strength is the only thing that keeps the peace.\"",
+          "outcome": {
+            "text": "The programme is approved. The money starts to flow, and the secret starts to leak.",
+            "effects": {
+              "arms": "start",
+              "support": 3
+            }
+          }
+        },
+        {
+          "id": "modernise",
+          "label": "Modernise what you have, no more",
+          "advice": "Finance Minister: \"Keep it safe and reliable. Bigger is not better.\"",
+          "outcome": {
+            "text": "A quieter programme keeps the existing arsenal in good order.",
+            "effects": {
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "label": "Decline",
+          "advice": "Foreign Minister: \"The moment we build, they build. Then we are all less safe.\"",
+          "outcome": {
+            "text": "The paper goes back in the drawer. The hawks will bring it out again.",
+            "effects": {
+              "support": -2,
+              "reputation": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "modernise",
+      "defaultNote": "If you do not decide, the existing arsenal will be modernised, no more.",
+      "timeoutNote": "The existing arsenal is modernised, no more."
+    },
+    "china": {
+      "title": "A bigger arsenal?",
+      "source": "Ministry of Foreign Affairs",
+      "briefing": "Your military chiefs want a major expansion of the nuclear arsenal. More warheads, more launchers, more certainty. Your diplomats say every capital in the world would read it as a turn for the worse.",
+      "options": [
+        {
+          "id": "build",
+          "label": "Approve the expansion",
+          "advice": "Central Military Commission: \"Strength is the only thing that keeps the peace.\"",
+          "outcome": {
+            "text": "The programme is approved. The money starts to flow, and the secret starts to leak.",
+            "effects": {
+              "arms": "start",
+              "support": 3
+            }
+          }
+        },
+        {
+          "id": "modernise",
+          "label": "Modernise what you have, no more",
+          "advice": "Premier: \"Keep it safe and reliable. Bigger is not better.\"",
+          "outcome": {
+            "text": "A quieter programme keeps the existing arsenal in good order.",
+            "effects": {
+              "economy": -1
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "label": "Decline",
+          "advice": "Foreign Minister: \"The moment we build, they build. Then we are all less safe.\"",
+          "outcome": {
+            "text": "The paper goes back in the drawer. The hawks will bring it out again.",
+            "effects": {
+              "support": -2,
+              "reputation": 1
+            }
+          }
+        }
+      ],
+      "defaultOption": "modernise",
+      "defaultNote": "If you do not decide, the existing arsenal will be modernised, no more.",
+      "timeoutNote": "The existing arsenal is modernised, no more."
+    }
+  }
+}
